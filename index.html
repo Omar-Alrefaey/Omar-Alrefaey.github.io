@@ -724,14 +724,13 @@
   <header class="sticky top-0 z-30 liquid-glass-nav">
     <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
       <a href="#sec-hero" class="flex items-center gap-3.5 shrink-0">
-        <div id="nav-logo-wrap" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#FF5500] to-[#C83D00] text-white flex items-center justify-center shadow-lg overflow-hidden shrink-0">
+        <div id="nav-logo-wrap" class="flex items-center justify-center shrink-0 bg-transparent border-0 shadow-none p-0">
           <!-- Minimalist Geometric Arabic Calligraphic SVG Logo for عمر الرفاعي -->
-          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <rect x="6" y="6" width="52" height="52" rx="14" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.35"/>
-            <path d="M22 22C17.5 22 14 25.5 14 30C14 34.5 17.5 38 22 38H44C47.5 38 50 35.5 50 32V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M28 28H38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-            <circle cx="22" cy="46" r="2.8" fill="currentColor"/>
-            <circle cx="30" cy="46" r="2.8" fill="currentColor"/>
+          <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 20C16.5 20 12 24.5 12 30C12 35.5 16.5 40 22 40H45C49 40 52 37 52 33V19" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M28 29H40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="22" cy="49" r="3.2" fill="currentColor"/>
+            <circle cx="31" cy="49" r="3.2" fill="currentColor"/>
           </svg>
         </div>
         <div class="leading-tight">
@@ -742,7 +741,13 @@
 
       <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-sm font-semibold"></nav>
 
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <a id="nav-behance-btn" href="https://www.behance.net" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 transition-all duration-200" aria-label="Behance Portfolio" title="Behance">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
+          </svg>
+          <span id="nav-behance-label" class="hidden sm:inline">Behance</span>
+        </a>
         <button id="lang-toggle" type="button" class="liquid-btn px-3.5 py-2 rounded-xl text-xs font-bold" aria-label="Toggle Language">EN</button>
         <button id="theme-toggle" type="button" class="liquid-btn p-2.5 rounded-xl" aria-label="Toggle Theme">
           <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -929,6 +934,7 @@
           <span id="shop-kicker" class="section-kicker">منتجات ومصادر رقمية</span>
           <h2 id="shop-heading" class="mt-2 font-display font-extrabold text-main">المتجر</h2>
         </div>
+        <div id="shop-coming-soon-box" class="hidden max-w-3xl mx-auto"></div>
         <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </div>
     </section>
@@ -1368,7 +1374,7 @@
                 <option value="collab">مشاريع مشتركة (Collabs)</option>
               </select>
               <select id="man-cat" class="glass-input px-3 py-2 rounded-xl text-xs"></select>
-              <input id="man-behance-url" type="url" dir="ltr" class="sm:col-span-2 glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط بيهانس أو الموقع (اختياري)" />
+              <input id="man-behance-url" type="url" dir="ltr" class="sm:col-span-2 glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط بيهانس أو المشروع (اختياري)" />
             </div>
             <textarea id="man-desc-ar" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="وصف المشروع"></textarea>
             <input id="man-images-input" type="file" accept="image/*" multiple class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
@@ -1378,13 +1384,35 @@
 
           <!-- Existing Projects Management -->
           <div class="space-y-2.5">
-            <h3 class="text-sm font-bold text-accent">المشاريع الحالية (نقل بين الخاصة والمشتركة / التصنيف / الترتيب)</h3>
+            <h3 class="text-sm font-bold text-accent">المشاريع الحالية (نقل القسم / ترتيب / حذف)</h3>
             <div id="dash-projects-list" class="space-y-2"></div>
           </div>
         </div>
 
-        <!-- TAB 5: DIGITAL STORE CRUD -->
+        <!-- TAB 5: DIGITAL STORE CRUD & COMING SOON MODE -->
         <div id="tab-shop" class="dash-panel hidden space-y-5">
+          <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-accent">وضع «قادم قريباً» (إغلاق المتجر مؤقتاً)</h3>
+                <p class="text-[11px] text-muted">فعّل هذا الخيار لإخفاء المنتجات وعرض رسالة «قريباً» للزوار مع بقاء منتجاتك محفوظة</p>
+              </div>
+              <input id="chk-shop-coming-soon" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)]" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[11px] text-muted block mb-1">عنوان رسالة قريباً (عربي)</label>
+                <input id="inp-shop-cs-ar-title" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="قريباً — المتجر الرقمي قيد التحضير" />
+              </div>
+              <div>
+                <label class="text-[11px] text-muted block mb-1">Coming Soon Title (EN)</label>
+                <input id="inp-shop-cs-en-title" type="text" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="Coming Soon — Digital Store" />
+              </div>
+            </div>
+            <textarea id="inp-shop-cs-ar-desc" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="رسالة تشويقية للزوار بالعربية..."></textarea>
+            <textarea id="inp-shop-cs-en-desc" rows="2" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="Teaser message for visitors in English..."></textarea>
+          </div>
+
           <div class="p-4 rounded-2xl liquid-glass space-y-3">
             <div class="flex items-center justify-between">
               <h3 class="text-sm font-bold text-accent">منتجات المتجر الرقمي</h3>
@@ -1694,6 +1722,13 @@
           { arTitle: 'باقة موك أبز الهوية البصرية', enTitle: 'Brand Identity Mockup Pack', price: '$29', descAr: '15 موك أب احترافي قابل للتعديل بضغطة زر.', descEn: '15 photorealistic PSD mockups ready in one click.', url: '' },
           { arTitle: 'قوالب عرض الهوية للعملاء', enTitle: 'Client Presentation Deck', price: '$19', descAr: 'قالب عرض متكامل لبيع مشاريع الهوية باحترافية.', descEn: 'Complete presentation template to pitch branding projects.', url: '' }
         ],
+        shopSettings: {
+          comingSoon: false,
+          arTitle: 'قريباً — المتجر الرقمي قيد التحضير',
+          enTitle: 'Coming Soon — Digital Store Under Preparation',
+          arDesc: 'نعمل حالياً على تجهيز باقات موك أبز احترافية، قوالب هوية بصرية، وأدوات تصميم حصرية. ترقّبوا الإطلاق قريباً!',
+          enDesc: 'We are currently crafting exclusive mockup packs, brand presentation decks, and design resources. Stay tuned for the launch!'
+        },
         socials: {
           whatsapp: '201000000000',
           email: 'omar@alrefaey.com',
@@ -1728,6 +1763,7 @@
         merged.hero = Object.assign({}, base.hero, saved.hero || {});
         merged.avatar = Object.assign({}, base.avatar, saved.avatar || {});
         merged.integratedCard = Object.assign({}, base.integratedCard, saved.integratedCard || {});
+        merged.shopSettings = Object.assign({}, base.shopSettings, saved.shopSettings || {});
         merged.socials = Object.assign({}, base.socials, saved.socials || {});
         if (keepDetected) {
           merged.theme = detectedTheme;
@@ -1966,15 +2002,14 @@
         const logoWrap = $('nav-logo-wrap');
         if (logoWrap) {
           if (state.logoImg) {
-            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="w-full h-full object-contain p-1" />`;
+            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="h-10 sm:h-12 w-auto max-w-[180px] sm:max-w-[230px] object-contain block" />`;
           } else {
             logoWrap.innerHTML = `
-              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <rect x="6" y="6" width="52" height="52" rx="14" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.35"/>
-                <path d="M22 22C17.5 22 14 25.5 14 30C14 34.5 17.5 38 22 38H44C47.5 38 50 35.5 50 32V20" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M28 28H38" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="22" cy="46" r="2.8" fill="currentColor"/>
-                <circle cx="30" cy="46" r="2.8" fill="currentColor"/>
+              <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 20C16.5 20 12 24.5 12 30C12 35.5 16.5 40 22 40H45C49 40 52 37 52 33V19" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M28 29H40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
+                <circle cx="22" cy="49" r="3.2" fill="currentColor"/>
+                <circle cx="31" cy="49" r="3.2" fill="currentColor"/>
               </svg>
             `;
           }
@@ -1982,6 +2017,17 @@
 
         $('nav-brand-name').textContent = isAr ? state.profile.nameAr : state.profile.nameEn;
         $('nav-brand-sub').textContent = isAr ? state.profile.roleAr : state.profile.roleEn;
+
+        const navBh = $('nav-behance-btn');
+        if (navBh) {
+          const bhUrl = ((state.socials && state.socials.behance) || '').trim();
+          if (bhUrl) {
+            navBh.href = bhUrl;
+            navBh.classList.remove('hidden');
+          } else {
+            navBh.classList.add('hidden');
+          }
+        }
 
         const navItems = [
           { id: 'about', ar: 'من أنا', en: 'About' },
@@ -2332,23 +2378,53 @@
         $('shop-kicker').textContent = isAr ? 'منتجات ومصادر رقمية' : 'Digital Products';
         $('shop-heading').textContent = isAr ? 'المتجر' : 'Store';
 
+        const shopCfg = state.shopSettings || {};
+        const csBox = $('shop-coming-soon-box');
+        const shopGrid = $('shop-grid');
         const waNum = (state.socials.whatsapp || '').replace(/[^\d]/g, '');
-        $('shop-grid').innerHTML = (state.shopItems || []).map((item, idx) => {
-          const title = isAr ? item.arTitle : (item.enTitle || item.arTitle);
-          const href = item.url || (waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent((isAr ? 'أرغب في طلب: ' : 'I want to order: ') + title)}` : '#sec-contact');
-          return `
-            <div class="liquid-glass spotlight-card sec-anim anim-tilt-lift rounded-3xl p-6 flex flex-col justify-between gap-4" style="--anim-delay: ${80 + idx * 90}ms;">
-              <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                  <h3 class="font-display font-bold text-lg text-main">${title}</h3>
-                  <span class="px-3 py-1 rounded-full bg-[var(--brand-orange)]/15 text-accent font-display font-extrabold text-xs">${item.price}</span>
+
+        if (shopCfg.comingSoon) {
+          if (shopGrid) shopGrid.classList.add('hidden');
+          if (csBox) {
+            csBox.classList.remove('hidden');
+            const csTitle = isAr ? (shopCfg.arTitle || 'قريباً — المتجر الرقمي قيد التحضير') : (shopCfg.enTitle || 'Coming Soon — Digital Store');
+            const csDesc = isAr ? (shopCfg.arDesc || '') : (shopCfg.enDesc || shopCfg.arDesc || '');
+            const csBadge = isAr ? '✦ قادم قريباً' : '✦ Coming Soon';
+            csBox.innerHTML = `
+              <div class="border-beam-wrap sec-anim anim-tilt-lift" style="--anim-delay: 100ms;">
+                <div class="border-beam-inner spotlight-card p-8 sm:p-12 text-center space-y-4">
+                  <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xs sm:text-sm font-extrabold">
+                    <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse"></span>
+                    <span>${csBadge}</span>
+                  </div>
+                  <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-main">${csTitle}</h3>
+                  ${csDesc ? `<p class="text-sm sm:text-base text-soft max-w-xl mx-auto leading-relaxed">${csDesc}</p>` : ''}
                 </div>
-                <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? item.descAr : (item.descEn || item.descAr)}</p>
               </div>
-              <a href="${href}" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary w-full py-3 rounded-xl text-xs font-bold">${isAr ? 'اطلب الآن' : 'Order Now'}</a>
-            </div>
-          `;
-        }).join('');
+            `;
+          }
+        } else {
+          if (csBox) csBox.classList.add('hidden');
+          if (shopGrid) {
+            shopGrid.classList.remove('hidden');
+            shopGrid.innerHTML = (state.shopItems || []).map((item, idx) => {
+              const title = isAr ? item.arTitle : (item.enTitle || item.arTitle);
+              const href = item.url || (waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent((isAr ? 'أرغب في طلب: ' : 'I want to order: ') + title)}` : '#sec-contact');
+              return `
+                <div class="liquid-glass spotlight-card sec-anim anim-tilt-lift rounded-3xl p-6 flex flex-col justify-between gap-4" style="--anim-delay: ${80 + idx * 90}ms;">
+                  <div class="space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="font-display font-bold text-lg text-main">${title}</h3>
+                      <span class="px-3 py-1 rounded-full bg-[var(--brand-orange)]/15 text-accent font-display font-extrabold text-xs">${item.price}</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? item.descAr : (item.descEn || item.descAr)}</p>
+                  </div>
+                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary w-full py-3 rounded-xl text-xs font-bold">${isAr ? 'اطلب الآن' : 'Order Now'}</a>
+                </div>
+              `;
+            }).join('');
+          }
+        }
 
         $('contact-kicker').textContent = isAr ? 'لنبدأ شيئاً مبهراً' : "Let's Build Something Iconic";
         $('contact-heading').textContent = isAr ? 'تواصل معي' : 'Get In Touch';
@@ -2685,6 +2761,13 @@
         $('inp-int-title-en').value = state.integratedCard.enTitle || '';
         $('inp-int-desc-ar').value = state.integratedCard.arDesc || '';
         $('inp-int-desc-en').value = state.integratedCard.enDesc || '';
+
+        const shopCfg = state.shopSettings || {};
+        $('chk-shop-coming-soon').checked = !!shopCfg.comingSoon;
+        $('inp-shop-cs-ar-title').value = shopCfg.arTitle || '';
+        $('inp-shop-cs-en-title').value = shopCfg.enTitle || '';
+        $('inp-shop-cs-ar-desc').value = shopCfg.arDesc || '';
+        $('inp-shop-cs-en-desc').value = shopCfg.enDesc || '';
 
         $('soc-whatsapp').value = state.socials.whatsapp || '';
         $('soc-email').value = state.socials.email || '';
@@ -3311,6 +3394,16 @@
         saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion();
       });
 
+      on('chk-shop-coming-soon', 'change', e => {
+        state.shopSettings.comingSoon = e.target.checked;
+        saveState(); renderShopAndContact(); bindSpotlights(); initSectionMotion();
+        showToast(e.target.checked ? 'تم تفعيل وضع «قادم قريباً» للمتجر' : 'تم إعادة فتح المتجر وعرض المنتجات');
+      });
+      on('inp-shop-cs-ar-title', 'input', e => { state.shopSettings.arTitle = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+      on('inp-shop-cs-en-title', 'input', e => { state.shopSettings.enTitle = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+      on('inp-shop-cs-ar-desc', 'input', e => { state.shopSettings.arDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+      on('inp-shop-cs-en-desc', 'input', e => { state.shopSettings.enDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+
       // Scope <-> Category Sync for Project Importers
       on('bh-scope', 'change', () => syncScopeCategorySelect('bh-scope', 'bh-cat'));
       on('url-scope', 'change', () => syncScopeCategorySelect('url-scope', 'url-cat'));
@@ -3443,7 +3536,13 @@
 
       // Socials, Security, GitHub & Export
       ['whatsapp', 'email', 'behance', 'linkedin', 'instagram', 'pinterest'].forEach(k => {
-        on('soc-' + k, 'input', e => { state.socials[k] = e.target.value.trim(); saveState(); renderShopAndContact(); initSectionMotion(); });
+        on('soc-' + k, 'input', e => {
+          state.socials[k] = e.target.value.trim();
+          saveState();
+          if (k === 'behance') renderNavbarAndAnnouncement();
+          renderShopAndContact();
+          initSectionMotion();
+        });
       });
       on('inp-sec-email', 'input', e => { state.security.adminEmail = e.target.value.trim(); saveState(); });
       on('chk-sec-shortcuts', 'change', e => { state.security.enableShortcuts = e.target.checked; saveState(); });
@@ -3495,6 +3594,18 @@
       });
 
       // Boot
+      function syncNavbarScrollState() {
+        const bhLabel = $('nav-behance-label');
+        const bhBtn = $('nav-behance-btn');
+        if (!bhLabel || !bhBtn) return;
+        const scrolled = window.scrollY > 80;
+        bhLabel.classList.toggle('sm:inline', !scrolled);
+        bhBtn.classList.toggle('sm:px-4', !scrolled);
+        bhBtn.classList.toggle('sm:px-3', scrolled);
+      }
+      window.addEventListener('scroll', syncNavbarScrollState, { passive: true });
+      syncNavbarScrollState();
+
       document.body.style.overflow = '';
       ensureSecurityHash();
       renderAll();
