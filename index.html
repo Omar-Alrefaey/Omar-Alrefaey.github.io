@@ -613,15 +613,16 @@
     }
 
     /* ========================================================================
-       PROJECTS: DUAL SCOPE SWITCHER + 1:1 SQUARE COVERS + 2-COL MOBILE GRID
+       PROJECTS: DUAL SCOPE SWITCHER (50/50 EQUAL) + 1:1 SQUARE CARD WITH WIDE COVER
        ======================================================================== */
     .scope-switcher-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.4rem;
-      padding: 0.38rem;
-      border-radius: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      max-width: 44rem;
+      gap: 0.45rem;
+      padding: 0.45rem;
+      border-radius: 1.35rem;
       background: var(--bg-surface);
       border: 1px solid var(--glass-border-strong);
       backdrop-filter: blur(18px);
@@ -629,13 +630,16 @@
       box-shadow: var(--shadow-card);
     }
     .scope-pill {
-      display: inline-flex;
+      display: flex;
       align-items: center;
+      justify-content: center;
+      width: 100%;
+      text-align: center;
       gap: 0.55rem;
-      padding: 0.72rem 1.4rem;
-      border-radius: 0.95rem;
+      padding: 0.9rem 0.85rem;
+      border-radius: 1rem;
       font-family: var(--font-heading);
-      font-size: 0.92rem;
+      font-size: clamp(0.95rem, 1.35vw, 1.18rem);
       font-weight: 800;
       color: var(--text-soft);
       background: transparent;
@@ -914,8 +918,8 @@
           <p id="projects-sub" class="mt-3 text-sm sm:text-base text-soft">مختارات من الهويات البصرية والحملات الإعلانية ومشاريع الإدارة الفنية.</p>
         </div>
 
-        <!-- Primary Dual-Scope Switcher: Personal Works vs Collaborative Projects -->
-        <div class="flex justify-center sec-anim anim-shutter-zoom" style="--anim-delay: 120ms;">
+        <!-- Primary Dual-Scope Switcher: Personal Works vs Collaborative Projects (50/50 Equal Split) -->
+        <div class="w-full flex justify-center sec-anim anim-shutter-zoom" style="--anim-delay: 120ms;">
           <div id="project-scope-switcher" class="scope-switcher-bar"></div>
         </div>
 
@@ -1033,6 +1037,115 @@
     </div>
   </div>
 
+  <!-- PROJECT FULL CUSTOMIZATION EDITOR MODAL (COVER, GALLERY ADD/REMOVE, TEXTS & SCOPE) -->
+  <div id="project-edit-modal" class="fixed inset-0 z-[55] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
+    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl border border-[var(--brand-orange)]/60 overflow-hidden flex flex-col shadow-2xl" style="background: var(--modal-bg);">
+      <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-glass shrink-0">
+        <div>
+          <h3 class="font-display text-base sm:text-lg font-extrabold text-main">تخصيص وتعديل المشروع</h3>
+          <p class="text-[11px] text-muted">عدّل الغلاف العريض، احذف أو أضف صوراً، وعدّل النصوص والتصنيف</p>
+        </div>
+        <button id="close-project-edit-modal" type="button" class="liquid-btn px-3 py-2 rounded-xl text-xs font-bold">إغلاق ✕</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Cover Image Customization -->
+        <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/40 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs sm:text-sm font-bold text-accent">غلاف المشروع الخارجي (عرضي 4:3 — مقاس بيهانس)</h4>
+            <span class="text-[10px] text-muted">يظهر في كارت المشروع من الخارج</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+            <div class="sm:col-span-5 aspect-[4/3] rounded-xl overflow-hidden border border-glass bg-black/40">
+              <img id="ed-pr-cover-preview" src="" alt="Project Cover" class="w-full h-full object-cover" />
+            </div>
+            <div class="sm:col-span-7 space-y-2">
+              <label class="liquid-btn-primary w-full py-2 px-3 rounded-xl text-xs cursor-pointer">
+                + رفع صورة غلاف مخصصة (تُضغط WebP)
+                <input id="ed-pr-cover-file" type="file" accept="image/*" class="hidden" />
+              </label>
+              <input id="ed-pr-cover-url" type="url" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="أو الصق رابط صورة الغلاف مباشرة..." />
+            </div>
+          </div>
+        </div>
+
+        <!-- Titles, Scope, Category & Metadata -->
+        <div class="p-4 rounded-2xl liquid-glass space-y-3">
+          <h4 class="text-xs sm:text-sm font-bold text-accent">بيانات المشروع والتصنيف</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] text-muted block mb-1">اسم المشروع (عربي)</label>
+              <input id="ed-pr-title-ar" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">Project Title (EN)</label>
+              <input id="ed-pr-title-en" type="text" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">القسم الرئيسي</label>
+              <select id="ed-pr-scope" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+                <option value="personal">مشاريعي الخاصة</option>
+                <option value="collab">مشاريع مشتركة (Collabs)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">التصنيف الفرعي</label>
+              <select id="ed-pr-cat" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">العميل / الجهة</label>
+              <input id="ed-pr-client" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="مثال: KAF Roastery" />
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">السنة</label>
+              <input id="ed-pr-year" type="text" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="2026" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[11px] text-muted block mb-1">رابط المشروع الخارجي (Behance / Website)</label>
+            <input id="ed-pr-url" type="url" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="https://www.behance.net/..." />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[11px] text-muted block mb-1">وصف المشروع (عربي)</label>
+              <textarea id="ed-pr-desc-ar" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">Description (EN)</label>
+              <textarea id="ed-pr-desc-en" rows="2" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Images Manager (Add / Remove / Reorder / Promote to Cover) -->
+        <div class="p-4 rounded-2xl liquid-glass space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h4 class="text-xs sm:text-sm font-bold text-accent">صور المشروع الداخلية (<span id="ed-pr-gallery-count">0</span> صورة)</h4>
+              <p class="text-[11px] text-muted">يمكنك حذف أي صورة، ترتيبها، تعيينها كغلاف، أو إضافة صور جديدة</p>
+            </div>
+            <label class="liquid-btn-primary px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+              + رفع صور إضافية
+              <input id="ed-pr-add-files" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <input id="ed-pr-add-url-inp" type="url" dir="ltr" class="glass-input flex-1 px-3 py-2 rounded-xl text-xs" placeholder="أو أضف رابط صورة جديدة (https://...)" />
+            <button id="btn-ed-pr-add-url" type="button" class="liquid-btn px-3.5 py-2 rounded-xl text-xs font-bold shrink-0">+ إضافة رابط</button>
+          </div>
+
+          <div id="ed-pr-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 pt-1"></div>
+        </div>
+      </div>
+
+      <div class="px-5 py-3.5 border-t border-glass flex items-center justify-end gap-2.5 shrink-0">
+        <button id="btn-cancel-project-edit" type="button" class="liquid-btn px-4 py-2.5 rounded-xl text-xs font-bold">إلغاء</button>
+        <button id="btn-save-project-edit" type="button" class="liquid-btn-primary px-6 py-2.5 rounded-xl text-xs font-bold">✓ حفظ التعديلات</button>
+      </div>
+    </div>
+  </div>
+
   <!-- HIDDEN ADMIN DASHBOARD OVERLAY (6 TABS WITH DYNAMIC SERVICES, FONTS & PARTNERS) -->
   <div id="dashboard-overlay" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex justify-end">
     <div class="w-full max-w-2xl h-full flex flex-col border-s border-glass shadow-2xl" style="background: var(--modal-bg);">
@@ -1061,46 +1174,86 @@
       <!-- Dashboard Body -->
       <div class="flex-1 overflow-y-auto p-5 space-y-6">
 
-        <!-- TAB 1: TYPOGRAPHY & FONTS (HEADING + BODY + CUSTOM UPLOAD), HERO & ANNOUNCEMENT -->
+        <!-- TAB 1: TYPOGRAPHY & FONTS (SEPARATE AR & EN HEADING + BODY), HERO & ANNOUNCEMENT -->
         <div id="tab-hero" class="dash-panel space-y-5">
-          <!-- TYPOGRAPHY & FONTS SECTION -->
+          <!-- TYPOGRAPHY & FONTS SECTION (ARABIC vs ENGLISH INDEPENDENT CONTROLS) -->
           <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-3.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-accent">الخطوط والطباعة (Typography &amp; Fonts)</h3>
-              <span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-orange)]/15 text-accent font-bold">عربي + English</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-accent">الخطوط والطباعة (عربي منفصل عن الإنجليزي)</h3>
+                <p class="text-[11px] text-muted">اختر أو ارفع خطاً وحجماً مستقلاً للعناوين والنصوص لكل لغة</p>
+              </div>
+              <button id="btn-sync-ar-en-fonts" type="button" class="liquid-btn px-2.5 py-1 rounded-lg text-[11px] font-bold">توحيد خطوط العربي والإنجليزي</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <!-- Heading Font -->
-              <div class="p-3 rounded-xl bg-black/20 border border-glass space-y-2">
-                <label class="text-[11px] font-bold text-main block">خط العناوين (Heading Font)</label>
-                <select id="sel-heading-font" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
-                <div class="flex items-center justify-between text-[11px] text-muted pt-1">
-                  <span>حجم العناوين</span>
-                  <span id="lbl-heading-scale" dir="ltr">100%</span>
+            <!-- Arabic Fonts Block -->
+            <div class="p-3 rounded-xl bg-black/25 border border-glass space-y-2.5">
+              <div class="text-xs font-extrabold text-accent">1. خطوط النسخة العربية (Arabic Typography)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2">
+                  <label class="text-[11px] font-bold text-main block">خط العناوين العربي (AR Heading)</label>
+                  <select id="sel-heading-font-ar" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                  <div class="flex items-center justify-between text-[11px] text-muted pt-0.5">
+                    <span>حجم العناوين العربي</span>
+                    <span id="lbl-heading-scale-ar" dir="ltr">100%</span>
+                  </div>
+                  <input id="rng-heading-scale-ar" type="range" min="0.85" max="1.35" step="0.02" class="w-full accent-[var(--brand-orange)]" />
+                  <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
+                    + رفع خط عناوين عربي (.ttf/.otf/.woff2)
+                    <input id="inp-upload-heading-font-ar" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+                  </label>
                 </div>
-                <input id="rng-heading-scale" type="range" min="0.85" max="1.35" step="0.02" class="w-full accent-[var(--brand-orange)]" />
-                <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
-                  + رفع ملف خط للعناوين (.ttf/.otf/.woff2)
-                  <input id="inp-upload-heading-font" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
-                </label>
-              </div>
 
-              <!-- Body Font -->
-              <div class="p-3 rounded-xl bg-black/20 border border-glass space-y-2">
-                <label class="text-[11px] font-bold text-main block">خط النصوص (Body Font)</label>
-                <select id="sel-body-font" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
-                <div class="flex items-center justify-between text-[11px] text-muted pt-1">
-                  <span>حجم النصوص</span>
-                  <span id="lbl-body-scale" dir="ltr">100%</span>
+                <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2">
+                  <label class="text-[11px] font-bold text-main block">خط النصوص العربي (AR Body)</label>
+                  <select id="sel-body-font-ar" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                  <div class="flex items-center justify-between text-[11px] text-muted pt-0.5">
+                    <span>حجم النصوص العربي</span>
+                    <span id="lbl-body-scale-ar" dir="ltr">100%</span>
+                  </div>
+                  <input id="rng-body-scale-ar" type="range" min="0.88" max="1.20" step="0.02" class="w-full accent-[var(--brand-orange)]" />
+                  <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
+                    + رفع خط نصوص عربي (.ttf/.otf/.woff2)
+                    <input id="inp-upload-body-font-ar" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+                  </label>
                 </div>
-                <input id="rng-body-scale" type="range" min="0.88" max="1.20" step="0.02" class="w-full accent-[var(--brand-orange)]" />
-                <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
-                  + رفع ملف خط للنصوص (.ttf/.otf/.woff2)
-                  <input id="inp-upload-body-font" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
-                </label>
               </div>
             </div>
+
+            <!-- English Fonts Block -->
+            <div class="p-3 rounded-xl bg-black/25 border border-glass space-y-2.5">
+              <div class="text-xs font-extrabold text-accent">2. خطوط النسخة الإنجليزية (English Typography)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2">
+                  <label class="text-[11px] font-bold text-main block">خط العناوين الإنجليزي (EN Heading)</label>
+                  <select id="sel-heading-font-en" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                  <div class="flex items-center justify-between text-[11px] text-muted pt-0.5">
+                    <span>حجم العناوين الإنجليزي</span>
+                    <span id="lbl-heading-scale-en" dir="ltr">100%</span>
+                  </div>
+                  <input id="rng-heading-scale-en" type="range" min="0.85" max="1.35" step="0.02" class="w-full accent-[var(--brand-orange)]" />
+                  <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
+                    + رفع خط عناوين EN (.ttf/.otf/.woff2)
+                    <input id="inp-upload-heading-font-en" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+                  </label>
+                </div>
+
+                <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2">
+                  <label class="text-[11px] font-bold text-main block">خط النصوص الإنجليزي (EN Body)</label>
+                  <select id="sel-body-font-en" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+                  <div class="flex items-center justify-between text-[11px] text-muted pt-0.5">
+                    <span>حجم النصوص الإنجليزي</span>
+                    <span id="lbl-body-scale-en" dir="ltr">100%</span>
+                  </div>
+                  <input id="rng-body-scale-en" type="range" min="0.88" max="1.20" step="0.02" class="w-full accent-[var(--brand-orange)]" />
+                  <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
+                    + رفع خط نصوص EN (.ttf/.otf/.woff2)
+                    <input id="inp-upload-body-font-en" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
+                  </label>
+                </div>
+              </div>
+            </div>
+
             <div id="custom-fonts-list" class="flex flex-wrap gap-1.5"></div>
           </div>
 
@@ -1346,7 +1499,7 @@
           <!-- Sub-tab B: Quick Add via Direct Image URLs -->
           <div id="ptab-urls" class="hidden p-4 rounded-2xl liquid-glass space-y-3">
             <p class="text-xs text-soft leading-relaxed">
-              أضف مشروعك بروابط الصور المباشرة بدون زيادة حجم الموقع (<strong>0 KB</strong>) — أول رابط هو الغلاف المربع (1:1) وباقي الروابط هي معرض المشروع:
+              أضف مشروعك بروابط الصور المباشرة بدون زيادة حجم الموقع (<strong>0 KB</strong>) — أول رابط هو الغلاف العرضي (4:3) وباقي الروابط هي معرض المشروع:
             </p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="url-title-ar" type="text" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="اسم المشروع (عربي)" />
@@ -1570,6 +1723,7 @@
         { label: 'Almarai (مقروئية عالية)', value: "'Almarai', 'Plus Jakarta Sans', sans-serif" },
         { label: 'Changa (مستقبلي)', value: "'Changa', 'Space Grotesk', sans-serif" },
         { label: 'Rubik (متوازن)', value: "'Rubik', 'Plus Jakarta Sans', sans-serif" },
+        { label: 'Plus Jakarta Sans (EN Modern)', value: "'Plus Jakarta Sans', 'Tajawal', sans-serif" },
         { label: 'Space Grotesk (EN Display)', value: "'Space Grotesk', 'Cairo', sans-serif" },
         { label: 'Syne (EN Editorial)', value: "'Syne', 'Alexandria', sans-serif" }
       ];
@@ -1623,6 +1777,14 @@
           bodyFont: "'Tajawal', 'Plus Jakarta Sans', sans-serif",
           headingScale: 1,
           bodyScale: 1,
+          headingFontAr: "'Cairo', 'Space Grotesk', sans-serif",
+          bodyFontAr: "'Tajawal', 'Plus Jakarta Sans', sans-serif",
+          headingScaleAr: 1,
+          bodyScaleAr: 1,
+          headingFontEn: "'Space Grotesk', 'Cairo', sans-serif",
+          bodyFontEn: "'Plus Jakarta Sans', 'Tajawal', sans-serif",
+          headingScaleEn: 1,
+          bodyScaleEn: 1,
           customFonts: []
         },
         security: {
@@ -1745,6 +1907,8 @@
       let activeScope = 'personal';
       let activeCat = 'all';
       let manualUploadBuffer = [];
+      let editingProjectIndex = -1;
+      let editingProjectDraft = null;
       let orbitRafId = null;
       let orbitAngle = 0;
       let orbitPaused = false;
@@ -1757,6 +1921,16 @@
         merged.motion = Object.assign({}, base.motion, saved.motion || {});
         merged.sectionBgColors = Object.assign({}, base.sectionBgColors, saved.sectionBgColors || {});
         merged.typography = Object.assign({}, base.typography, saved.typography || {});
+        if (saved.typography) {
+          if (!saved.typography.headingFontAr && saved.typography.headingFont) merged.typography.headingFontAr = saved.typography.headingFont;
+          if (!saved.typography.bodyFontAr && saved.typography.bodyFont) merged.typography.bodyFontAr = saved.typography.bodyFont;
+          if (saved.typography.headingScaleAr == null && saved.typography.headingScale != null) merged.typography.headingScaleAr = saved.typography.headingScale;
+          if (saved.typography.bodyScaleAr == null && saved.typography.bodyScale != null) merged.typography.bodyScaleAr = saved.typography.bodyScale;
+          if (!saved.typography.headingFontEn && saved.typography.headingFont) merged.typography.headingFontEn = saved.typography.headingFont;
+          if (!saved.typography.bodyFontEn && saved.typography.bodyFont) merged.typography.bodyFontEn = saved.typography.bodyFont;
+          if (saved.typography.headingScaleEn == null && saved.typography.headingScale != null) merged.typography.headingScaleEn = saved.typography.headingScale;
+          if (saved.typography.bodyScaleEn == null && saved.typography.bodyScale != null) merged.typography.bodyScaleEn = saved.typography.bodyScale;
+        }
         merged.security = Object.assign({}, base.security, saved.security || {});
         merged.announcement = Object.assign({}, base.announcement, saved.announcement || {});
         merged.profile = Object.assign({}, base.profile, saved.profile || {});
@@ -1798,7 +1972,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         TYPOGRAPHY & CUSTOM UPLOADED FONTS (@font-face)
+         TYPOGRAPHY & CUSTOM UPLOADED FONTS (@font-face — SEPARATE AR & EN)
          ---------------------------------------------------------------------- */
       function applyTypography() {
         const typo = state.typography || {};
@@ -1809,10 +1983,24 @@
             `@font-face { font-family: '${cf.name.replace(/'/g, '')}'; src: url('${cf.dataUrl}'); font-display: swap; }`
           ).join('\n');
         }
-        document.documentElement.style.setProperty('--font-heading', typo.headingFont || "'Cairo', 'Space Grotesk', sans-serif");
-        document.documentElement.style.setProperty('--font-body', typo.bodyFont || "'Tajawal', 'Plus Jakarta Sans', sans-serif");
-        document.documentElement.style.setProperty('--heading-scale', String(typo.headingScale || 1));
-        document.documentElement.style.setProperty('--body-scale', String(typo.bodyScale || 1));
+        const isAr = state.lang === 'ar';
+        const hFont = isAr
+          ? (typo.headingFontAr || typo.headingFont || "'Cairo', 'Space Grotesk', sans-serif")
+          : (typo.headingFontEn || typo.headingFont || "'Space Grotesk', 'Cairo', sans-serif");
+        const bFont = isAr
+          ? (typo.bodyFontAr || typo.bodyFont || "'Tajawal', 'Plus Jakarta Sans', sans-serif")
+          : (typo.bodyFontEn || typo.bodyFont || "'Plus Jakarta Sans', 'Tajawal', sans-serif");
+        const hScale = isAr
+          ? (typo.headingScaleAr ?? typo.headingScale ?? 1)
+          : (typo.headingScaleEn ?? typo.headingScale ?? 1);
+        const bScale = isAr
+          ? (typo.bodyScaleAr ?? typo.bodyScale ?? 1)
+          : (typo.bodyScaleEn ?? typo.bodyScale ?? 1);
+
+        document.documentElement.style.setProperty('--font-heading', hFont);
+        document.documentElement.style.setProperty('--font-body', bFont);
+        document.documentElement.style.setProperty('--heading-scale', String(hScale));
+        document.documentElement.style.setProperty('--body-scale', String(bScale));
       }
 
       /* ----------------------------------------------------------------------
@@ -2335,16 +2523,17 @@
           const catObj = findCategoryObj(p.cat, p.scope || 'personal');
           const metaLine = [p.client, p.year].filter(Boolean).join(' • ');
           return `
-            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card sec-anim anim-shutter-zoom rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col" style="--anim-delay: ${(idx % 8) * 60}ms;">
-              <div class="w-full aspect-square overflow-hidden bg-black/30 shrink-0">
-                <img src="${p.cover || 'https://placehold.co/800x800/18181B/FF5500?text=Project'}" alt="${p.titleAr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card sec-anim anim-shutter-zoom sm:aspect-square rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col" style="--anim-delay: ${(idx % 8) * 60}ms;">
+              <!-- Wide 4:3 Cover Image (Classic Behance Ratio) Inside a Balanced Square Card -->
+              <div class="w-full aspect-[4/3] overflow-hidden bg-black/30 shrink-0">
+                <img src="${p.cover || 'https://placehold.co/800x600/18181B/FF5500?text=Project'}" alt="${p.titleAr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
-              <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-1.5">
-                <div class="space-y-1">
-                  <span class="inline-block text-[10px] sm:text-[11px] font-bold text-accent">${isAr ? catObj.ar : catObj.en}</span>
-                  <h3 class="font-display font-bold text-xs sm:text-sm md:text-base text-main line-clamp-2 leading-snug">${isAr ? p.titleAr : (p.titleEn || p.titleAr)}</h3>
+              <div class="p-2.5 sm:p-3 flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-hidden">
+                <div class="space-y-0.5 min-h-0">
+                  <span class="block text-[10px] sm:text-[11px] font-bold text-accent truncate">${isAr ? catObj.ar : catObj.en}</span>
+                  <h3 class="font-display font-bold text-xs sm:text-sm text-main line-clamp-2 leading-snug">${isAr ? p.titleAr : (p.titleEn || p.titleAr)}</h3>
                 </div>
-                ${metaLine ? `<div class="text-[10px] sm:text-[11px] text-muted pt-1 border-t border-glass truncate">${metaLine}</div>` : ''}
+                ${metaLine ? `<div class="hidden sm:block text-[10px] text-muted pt-1 border-t border-glass truncate">${metaLine}</div>` : ''}
               </div>
             </article>
           `;
@@ -2516,9 +2705,9 @@
       }
 
       /* ----------------------------------------------------------------------
-         UPGRADED BEHANCE BOOKMARKLET (REAL OG:TITLE + HIGH-RES IMAGES + COPY BTN)
+         UPGRADED BEHANCE BOOKMARKLET (STRICT PROJECT-ONLY IMAGES + OG:TITLE)
          ---------------------------------------------------------------------- */
-      const BEHANCE_EXTRACTOR_JS = `(function(){try{if(!/behance\\.net/i.test(location.hostname)){alert('افتح صفحة المشروع على موقع Behance.net أولاً ثم اضغط على هذا الزر من شريط المفضلة.');return;}var ogTitle=(document.querySelector('meta[property="og:title"]')||{}).content||'';var h1El=document.querySelector('main h1, [class*="Project-title"], h1');var rawTitle=ogTitle|| (h1El?h1El.innerText:'') || document.title;var cleanTitle=rawTitle.replace(/\\s*::\\s*Behance.*$/i,'').replace(/\\s*on Behance.*$/i,'').trim();if(!cleanTitle||/^Omar Alrefaey$/i.test(cleanTitle)){cleanTitle=(document.title||'').replace(/\\s*::\\s*Behance.*$/i,'').trim();}var ogDesc=(document.querySelector('meta[property="og:description"]')||document.querySelector('meta[name="description"]')||{}).content||'';var imgs=[];var seen={};[].slice.call(document.querySelectorAll('img')).forEach(function(img){var src=img.currentSrc||img.src||img.getAttribute('data-src')||'';if(!src||seen[src])return;if(!/behance\\.net/i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/50\\/|\\/115\\/|\\/138\\/|\\/230\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<220)return;seen[src]=1;imgs.push(src);});var payload=JSON.stringify({title:cleanTitle,desc:ogDesc,cover:imgs[0]||'',gallery:imgs.slice(1,25),behanceUrl:location.href},null,2);var old=document.getElementById('omar-bh-modal');if(old)old.remove();var box=document.createElement('div');box.id='omar-bh-modal';box.style.cssText='position:fixed;top:24px;right:24px;z-index:2147483647;width:390px;max-width:92vw;background:#09090B;color:#FAFAFA;border:2px solid #FF5500;border-radius:20px;padding:18px;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.78);direction:rtl;text-align:right;';box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#FF5500;font-size:15px;">⚡ تم استخراج المشروع ('+imgs.length+' صورة)</strong><button id="omar-bh-x" style="background:none;border:none;color:#FFF;cursor:pointer;font-size:18px;">✕</button></div><div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#FFDFD2;">'+cleanTitle+'</div><button id="omar-bh-copy" style="width:100%;padding:10px;border-radius:12px;border:none;background:#FF5500;color:#FFF;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;">📋 انسخ كود المشروع الآن</button><textarea id="omar-bh-ta" readonly style="width:100%;height:110px;background:#141418;color:#E4E4E7;border:1px solid rgba(255,85,0,.45);border-radius:10px;padding:8px;font-size:11px;direction:ltr;"></textarea>';document.body.appendChild(box);var ta=document.getElementById('omar-bh-ta');ta.value=payload;document.getElementById('omar-bh-x').onclick=function(){box.remove();};var copyBtn=document.getElementById('omar-bh-copy');copyBtn.onclick=function(){ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).catch(function(){});}copyBtn.textContent='✅ تم النسخ! ارجع لموقعك والصق الكود';copyBtn.style.background='#16A34A';};}catch(err){console.error(err);}})();`;
+      const BEHANCE_EXTRACTOR_JS = `(function(){try{if(!/behance\\.net/i.test(location.hostname)){alert('افتح صفحة المشروع على موقع Behance.net أولاً ثم اضغط على هذا الزر من شريط المفضلة.');return;}var ogTitle=(document.querySelector('meta[property="og:title"]')||{}).content||'';var h1El=document.querySelector('#project-canvas h1, [class*="Project-title"], main h1, h1');var rawTitle=ogTitle||(h1El?h1El.innerText:'')||document.title;var cleanTitle=rawTitle.replace(/\\s*::\\s*Behance.*$/i,'').replace(/\\s*on Behance.*$/i,'').trim();if(!cleanTitle||/^Omar Alrefaey$/i.test(cleanTitle)){cleanTitle=(document.title||'').replace(/\\s*::\\s*Behance.*$/i,'').trim();}var ogDesc=(document.querySelector('meta[property="og:description"]')||document.querySelector('meta[name="description"]')||{}).content||'';var root=document.querySelector('#project-canvas, [class*="Project-projectModules"], [class*="project-modules"], [data-testid="project-modules"]')||document.querySelector('main')||document.body;var imgs=[];var seen={};function bestSrc(img){var ss=img.getAttribute('srcset')||'';if(ss){var parts=ss.split(',').map(function(s){return s.trim().split(/\\s+/);}).filter(function(p){return p[0];});if(parts.length){var last=parts[parts.length-1][0];if(last&&/behance\\.net/i.test(last))return last;}}return img.currentSrc||img.src||img.getAttribute('data-src')||'';}function isExcluded(el){return !!el.closest('footer, aside, nav, header, [class*="Footer"], [class*="Recommended"], [class*="MoreProjects"], [class*="Related"], [class*="Comments"], [class*="Owner"], [class*="Appreciation"], [class*="Profile"]');}[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src])return;if(!/behance\\.net\\/project_modules\\//i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/50\\/|\\/115\\/|\\/138\\/|\\/230\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<260)return;seen[src]=1;imgs.push(src);});if(!imgs.length){[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src]||!/behance\\.net/i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/projects\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<320)return;seen[src]=1;imgs.push(src);});}var payload=JSON.stringify({title:cleanTitle,desc:ogDesc,cover:imgs[0]||'',gallery:imgs.slice(1,30),behanceUrl:location.href},null,2);var old=document.getElementById('omar-bh-modal');if(old)old.remove();var box=document.createElement('div');box.id='omar-bh-modal';box.style.cssText='position:fixed;top:24px;right:24px;z-index:2147483647;width:390px;max-width:92vw;background:#09090B;color:#FAFAFA;border:2px solid #FF5500;border-radius:20px;padding:18px;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.78);direction:rtl;text-align:right;';box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#FF5500;font-size:15px;">⚡ تم استخراج المشروع ('+imgs.length+' صورة من المشروع فقط)</strong><button id="omar-bh-x" style="background:none;border:none;color:#FFF;cursor:pointer;font-size:18px;">✕</button></div><div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#FFDFD2;">'+cleanTitle+'</div><button id="omar-bh-copy" style="width:100%;padding:10px;border-radius:12px;border:none;background:#FF5500;color:#FFF;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;">📋 انسخ كود المشروع الآن</button><textarea id="omar-bh-ta" readonly style="width:100%;height:110px;background:#141418;color:#E4E4E7;border:1px solid rgba(255,85,0,.45);border-radius:10px;padding:8px;font-size:11px;direction:ltr;"></textarea>';document.body.appendChild(box);var ta=document.getElementById('omar-bh-ta');ta.value=payload;document.getElementById('omar-bh-x').onclick=function(){box.remove();};var copyBtn=document.getElementById('omar-bh-copy');copyBtn.onclick=function(){ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).catch(function(){});}copyBtn.textContent='✅ تم النسخ! ارجع لموقعك والصق الكود';copyBtn.style.background='#16A34A';};}catch(err){console.error(err);}})();`;
 
       /* ----------------------------------------------------------------------
          GITHUB PAGES DIRECT PUBLISH LIVE ENGINE (PRESERVES CREDENTIALS)
@@ -2697,7 +2886,8 @@
       }
 
       function populateFontSelects() {
-        const customOpts = (state.typography.customFonts || []).map(cf => ({
+        const typo = state.typography;
+        const customOpts = (typo.customFonts || []).map(cf => ({
           label: `★ ${cf.name} (خط مرفوع)`,
           value: `'${cf.name}', 'Cairo', sans-serif`
         }));
@@ -2706,17 +2896,32 @@
           `<option value="${o.value.replace(/"/g, '&quot;')}" ${o.value === current ? 'selected' : ''}>${o.label}</option>`
         ).join('');
 
-        $('sel-heading-font').innerHTML = buildOpts(state.typography.headingFont);
-        $('sel-body-font').innerHTML = buildOpts(state.typography.bodyFont);
+        const hAr = typo.headingFontAr || typo.headingFont;
+        const bAr = typo.bodyFontAr || typo.bodyFont;
+        const hEn = typo.headingFontEn || typo.headingFont;
+        const bEn = typo.bodyFontEn || typo.bodyFont;
 
-        const hScale = Math.round((state.typography.headingScale || 1) * 100);
-        const bScale = Math.round((state.typography.bodyScale || 1) * 100);
-        $('rng-heading-scale').value = state.typography.headingScale || 1;
-        $('rng-body-scale').value = state.typography.bodyScale || 1;
-        $('lbl-heading-scale').textContent = hScale + '%';
-        $('lbl-body-scale').textContent = bScale + '%';
+        $('sel-heading-font-ar').innerHTML = buildOpts(hAr);
+        $('sel-body-font-ar').innerHTML = buildOpts(bAr);
+        $('sel-heading-font-en').innerHTML = buildOpts(hEn);
+        $('sel-body-font-en').innerHTML = buildOpts(bEn);
 
-        $('custom-fonts-list').innerHTML = (state.typography.customFonts || []).map((cf, idx) => `
+        const hScaleAr = typo.headingScaleAr ?? typo.headingScale ?? 1;
+        const bScaleAr = typo.bodyScaleAr ?? typo.bodyScale ?? 1;
+        const hScaleEn = typo.headingScaleEn ?? typo.headingScale ?? 1;
+        const bScaleEn = typo.bodyScaleEn ?? typo.bodyScale ?? 1;
+
+        $('rng-heading-scale-ar').value = hScaleAr;
+        $('rng-body-scale-ar').value = bScaleAr;
+        $('rng-heading-scale-en').value = hScaleEn;
+        $('rng-body-scale-en').value = bScaleEn;
+
+        $('lbl-heading-scale-ar').textContent = Math.round(hScaleAr * 100) + '%';
+        $('lbl-body-scale-ar').textContent = Math.round(bScaleAr * 100) + '%';
+        $('lbl-heading-scale-en').textContent = Math.round(hScaleEn * 100) + '%';
+        $('lbl-body-scale-en').textContent = Math.round(bScaleEn * 100) + '%';
+
+        $('custom-fonts-list').innerHTML = (typo.customFonts || []).map((cf, idx) => `
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-black/25 border border-glass text-[11px]">
             <span>${cf.name}</span>
             <button type="button" data-del-font="${idx}" class="text-red-400 font-bold">✕</button>
@@ -2940,18 +3145,23 @@
           </div>
         `).join('');
 
-        // Projects (with Scope & Category Selectors)
+        // Projects (with Full Edit Button, Scope & Category Selectors)
         $('dash-projects-list').innerHTML = (state.projects || []).map((p, i) => {
           const pScope = p.scope || 'personal';
           const catOpts = getCategoriesForScope(pScope).filter(c => c.id !== 'all');
+          const imgCount = (p.cover ? 1 : 0) + (Array.isArray(p.gallery) ? p.gallery.length : 0);
           return `
             <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2 text-xs">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  <img src="${p.cover || ''}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-black/40" />
-                  <div class="truncate font-semibold">${p.titleAr}</div>
+                  <img src="${p.cover || ''}" alt="" class="w-12 aspect-[4/3] rounded-lg object-cover shrink-0 bg-black/40 border border-glass" />
+                  <div class="min-w-0">
+                    <div class="truncate font-semibold text-main">${p.titleAr}</div>
+                    <div class="text-[10px] text-muted">${imgCount} صور</div>
+                  </div>
                 </div>
                 <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-pr-edit="${i}" class="liquid-btn-primary px-2.5 py-1 rounded-lg text-[11px]">✏️ تعديل</button>
                   <button type="button" data-pr-up="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↑</button>
                   <button type="button" data-pr-dn="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↓</button>
                   <button type="button" data-pr-del="${i}" class="text-red-400 px-2 py-1 text-xs font-bold">✕</button>
@@ -2986,6 +3196,7 @@
       }
 
       function bindDynamicDashEvents() {
+        // Per-Section Background Colors
         document.querySelectorAll('[data-sec-bg-color]').forEach(el => el.oninput = () => {
           const id = el.dataset.secBgColor;
           state.sectionBgColors[id] = el.value;
@@ -3003,26 +3214,30 @@
           saveState(); applySectionsOrder(); renderDashLists();
         });
 
+        // Sections Order & Visibility
         document.querySelectorAll('[data-sec-vis]').forEach(el => el.onchange = () => { state.sectionsOrder[+el.dataset.secVis].visible = el.checked; saveState(); applySectionsOrder(); });
         document.querySelectorAll('[data-sec-up]').forEach(el => el.onclick = () => { const i = +el.dataset.secUp; if (i > 0) { [state.sectionsOrder[i - 1], state.sectionsOrder[i]] = [state.sectionsOrder[i], state.sectionsOrder[i - 1]]; saveState(); applySectionsOrder(); renderDashLists(); } });
         document.querySelectorAll('[data-sec-dn]').forEach(el => el.onclick = () => { const i = +el.dataset.secDn; if (i < state.sectionsOrder.length - 1) { [state.sectionsOrder[i + 1], state.sectionsOrder[i]] = [state.sectionsOrder[i], state.sectionsOrder[i + 1]]; saveState(); applySectionsOrder(); renderDashLists(); } });
 
+        // Stats
         document.querySelectorAll('[data-st-val]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stVal].val = el.value; saveState(); renderAbout(); initSectionMotion(); });
         document.querySelectorAll('[data-st-ar]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stAr].ar = el.value; saveState(); renderAbout(); initSectionMotion(); });
         document.querySelectorAll('[data-st-en]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stEn].en = el.value; saveState(); renderAbout(); initSectionMotion(); });
         document.querySelectorAll('[data-st-del]').forEach(el => el.onclick = () => { state.stats.splice(+el.dataset.stDel, 1); saveState(); renderAbout(); renderDashLists(); initSectionMotion(); });
 
+        // Software & AI Tools
         document.querySelectorAll('[data-sw-chk]').forEach(el => el.onchange = () => { state.software[+el.dataset.swChk].active = el.checked; saveState(); renderAbout(); initSectionMotion(); });
         document.querySelectorAll('[data-ai-chk]').forEach(el => el.onchange = () => { state.aiTools[+el.dataset.aiChk].active = el.checked; saveState(); renderAbout(); initSectionMotion(); });
 
-        // Creative Services Bindings
+        // Dynamic Creative Services CRUD + Icon Upload
         document.querySelectorAll('[data-sv-f]').forEach(el => el.oninput = () => {
           state.services[+el.dataset.svI][el.dataset.svF] = el.value;
           saveState(); renderServicesPartnersNetwork(); initSectionMotion();
         });
         document.querySelectorAll('[data-sv-file]').forEach(el => el.onchange = async () => {
           const f = el.files[0]; if (!f) return;
-          state.services[+el.dataset.svFile].iconImg = await readFileCompressed(f, 256, 0.88);
+          const idx = +el.dataset.svFile;
+          state.services[idx].iconImg = await readFileCompressed(f, 256, 0.88);
           saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
           showToast('تم رفع أيقونة الخدمة بنجاح');
         });
@@ -3036,11 +3251,17 @@
         });
         document.querySelectorAll('[data-sv-up]').forEach(el => el.onclick = () => {
           const i = +el.dataset.svUp;
-          if (i > 0) { [state.services[i - 1], state.services[i]] = [state.services[i], state.services[i - 1]]; saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); }
+          if (i > 0) {
+            [state.services[i - 1], state.services[i]] = [state.services[i], state.services[i - 1]];
+            saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          }
         });
         document.querySelectorAll('[data-sv-dn]').forEach(el => el.onclick = () => {
           const i = +el.dataset.svDn;
-          if (i < state.services.length - 1) { [state.services[i + 1], state.services[i]] = [state.services[i], state.services[i + 1]]; saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); }
+          if (i < state.services.length - 1) {
+            [state.services[i + 1], state.services[i]] = [state.services[i], state.services[i + 1]];
+            saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          }
         });
         document.querySelectorAll('[data-sv-del]').forEach(el => el.onclick = () => {
           state.services.splice(+el.dataset.svDel, 1);
@@ -3048,27 +3269,28 @@
           showToast('تم حذف الخدمة');
         });
 
-        document.querySelectorAll('[data-pt-name]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptName].name = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
-        document.querySelectorAll('[data-pt-sub]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptSub].sub = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
-        document.querySelectorAll('[data-pt-mode]').forEach(el => el.onchange = () => { state.partners[+el.dataset.ptMode].displayMode = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+        // Success Partners
+        document.querySelectorAll('[data-pt-name]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptName].name = el.value; saveState(); renderServicesPartnersNetwork(); });
+        document.querySelectorAll('[data-pt-sub]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptSub].sub = el.value; saveState(); renderServicesPartnersNetwork(); });
+        document.querySelectorAll('[data-pt-mode]').forEach(el => el.onchange = () => { state.partners[+el.dataset.ptMode].displayMode = el.value; saveState(); renderServicesPartnersNetwork(); });
         document.querySelectorAll('[data-pt-file]').forEach(el => el.onchange = async () => {
           const f = el.files[0]; if (!f) return;
           const idx = +el.dataset.ptFile;
           state.partners[idx].logo = await readFileCompressed(f, 360, 0.86);
           if (!state.partners[idx].displayMode) state.partners[idx].displayMode = 'both';
-          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists();
         });
         document.querySelectorAll('[data-pt-url]').forEach(el => el.oninput = () => {
-          const idx = +el.dataset.ptUrl;
-          state.partners[idx].logo = el.value.trim();
-          saveState(); renderServicesPartnersNetwork(); initSectionMotion();
+          state.partners[+el.dataset.ptUrl].logo = el.value.trim();
+          saveState(); renderServicesPartnersNetwork();
         });
         document.querySelectorAll('[data-pt-clear-logo]').forEach(el => el.onclick = () => {
           state.partners[+el.dataset.ptClearLogo].logo = '';
-          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists();
         });
-        document.querySelectorAll('[data-pt-del]').forEach(el => el.onclick = () => { state.partners.splice(+el.dataset.ptDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); });
+        document.querySelectorAll('[data-pt-del]').forEach(el => el.onclick = () => { state.partners.splice(+el.dataset.ptDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); });
 
+        // Creative Network
         document.querySelectorAll('[data-net-f]').forEach(el => el.oninput = () => { state.network[+el.dataset.netI][el.dataset.netF] = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
         document.querySelectorAll('[data-net-file]').forEach(el => el.onchange = async () => {
           const f = el.files[0]; if (!f) return;
@@ -3087,7 +3309,8 @@
         });
         document.querySelectorAll('[data-net-del]').forEach(el => el.onclick = () => { state.network.splice(+el.dataset.netDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); });
 
-        // Projects Scope & Category Reassignment
+        // Projects Scope, Category Reassignment & Full Editor Trigger
+        document.querySelectorAll('[data-pr-edit]').forEach(el => el.onclick = () => openProjectEditor(+el.dataset.prEdit));
         document.querySelectorAll('[data-pr-up]').forEach(el => el.onclick = () => { const i = +el.dataset.prUp; if (i > 0) { [state.projects[i - 1], state.projects[i]] = [state.projects[i], state.projects[i - 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); } });
         document.querySelectorAll('[data-pr-dn]').forEach(el => el.onclick = () => { const i = +el.dataset.prDn; if (i < state.projects.length - 1) { [state.projects[i + 1], state.projects[i]] = [state.projects[i], state.projects[i + 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); } });
         document.querySelectorAll('[data-pr-del]').forEach(el => el.onclick = () => { state.projects.splice(+el.dataset.prDel, 1); saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); });
@@ -3108,6 +3331,105 @@
 
         document.querySelectorAll('[data-sh-f]').forEach(el => el.oninput = () => { state.shopItems[+el.dataset.shI][el.dataset.shF] = el.value; saveState(); renderShopAndContact(); initSectionMotion(); });
         document.querySelectorAll('[data-sh-del]').forEach(el => el.onclick = () => { state.shopItems.splice(+el.dataset.shDel, 1); saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion(); });
+      }
+
+      /* ----------------------------------------------------------------------
+         FULL PROJECT CUSTOMIZATION EDITOR (COVER + GALLERY + TEXTS)
+         ---------------------------------------------------------------------- */
+      function renderProjectEditorGallery() {
+        if (!editingProjectDraft) return;
+        const gal = editingProjectDraft.gallery || [];
+        $('ed-pr-gallery-count').textContent = String(gal.length);
+        $('ed-pr-cover-preview').src = editingProjectDraft.cover || 'https://placehold.co/800x600/18181B/FF5500?text=No+Cover';
+
+        if (!gal.length) {
+          $('ed-pr-gallery-grid').innerHTML = `<div class="col-span-full text-center text-xs text-muted py-4 border border-dashed border-glass rounded-xl">لا توجد صور إضافية داخل المعرض — يمكنك رفع صور أو إضافة روابط أعلاه.</div>`;
+          return;
+        }
+
+        $('ed-pr-gallery-grid').innerHTML = gal.map((src, idx) => `
+          <div class="rounded-xl overflow-hidden border border-glass bg-black/30 flex flex-col">
+            <div class="aspect-[4/3] w-full overflow-hidden bg-black/50">
+              <img src="${src}" alt="Gallery ${idx + 1}" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-1.5 flex items-center justify-between gap-1 bg-black/40 text-[10px]">
+              <button type="button" data-ed-gal-cover="${idx}" class="px-2 py-1 rounded-md bg-[var(--brand-orange)]/20 text-accent font-bold hover:bg-[var(--brand-orange)] hover:text-white transition">تعيين كغلاف</button>
+              <div class="flex items-center gap-0.5">
+                <button type="button" data-ed-gal-up="${idx}" class="liquid-btn px-1.5 py-0.5 rounded">↑</button>
+                <button type="button" data-ed-gal-dn="${idx}" class="liquid-btn px-1.5 py-0.5 rounded">↓</button>
+                <button type="button" data-ed-gal-del="${idx}" class="text-red-400 font-bold px-1.5 py-0.5" title="حذف الصورة">✕</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-ed-gal-cover]').forEach(btn => {
+          btn.onclick = () => {
+            const idx = +btn.dataset.edGalCover;
+            const prevCover = editingProjectDraft.cover;
+            editingProjectDraft.cover = editingProjectDraft.gallery[idx];
+            if (prevCover) editingProjectDraft.gallery[idx] = prevCover;
+            else editingProjectDraft.gallery.splice(idx, 1);
+            $('ed-pr-cover-url').value = editingProjectDraft.cover.startsWith('data:') ? '' : editingProjectDraft.cover;
+            renderProjectEditorGallery();
+            showToast('تم تعيين الصورة كغلاف للمشروع');
+          };
+        });
+        document.querySelectorAll('[data-ed-gal-up]').forEach(btn => {
+          btn.onclick = () => {
+            const i = +btn.dataset.edGalUp;
+            if (i > 0) {
+              [editingProjectDraft.gallery[i - 1], editingProjectDraft.gallery[i]] = [editingProjectDraft.gallery[i], editingProjectDraft.gallery[i - 1]];
+              renderProjectEditorGallery();
+            }
+          };
+        });
+        document.querySelectorAll('[data-ed-gal-dn]').forEach(btn => {
+          btn.onclick = () => {
+            const i = +btn.dataset.edGalDn;
+            if (i < editingProjectDraft.gallery.length - 1) {
+              [editingProjectDraft.gallery[i + 1], editingProjectDraft.gallery[i]] = [editingProjectDraft.gallery[i], editingProjectDraft.gallery[i + 1]];
+              renderProjectEditorGallery();
+            }
+          };
+        });
+        document.querySelectorAll('[data-ed-gal-del]').forEach(btn => {
+          btn.onclick = () => {
+            editingProjectDraft.gallery.splice(+btn.dataset.edGalDel, 1);
+            renderProjectEditorGallery();
+          };
+        });
+      }
+
+      function openProjectEditor(idx) {
+        const orig = (state.projects || [])[idx];
+        if (!orig) return;
+        editingProjectIndex = idx;
+        editingProjectDraft = JSON.parse(JSON.stringify(orig));
+        editingProjectDraft.gallery = Array.isArray(editingProjectDraft.gallery) ? editingProjectDraft.gallery : [];
+
+        const pScope = editingProjectDraft.scope || 'personal';
+        $('ed-pr-scope').value = pScope;
+        syncScopeCategorySelect('ed-pr-scope', 'ed-pr-cat', editingProjectDraft.cat);
+
+        $('ed-pr-title-ar').value = editingProjectDraft.titleAr || '';
+        $('ed-pr-title-en').value = editingProjectDraft.titleEn || '';
+        $('ed-pr-client').value = editingProjectDraft.client || '';
+        $('ed-pr-year').value = editingProjectDraft.year || '';
+        $('ed-pr-url').value = editingProjectDraft.behanceUrl || '';
+        $('ed-pr-desc-ar').value = editingProjectDraft.descAr || '';
+        $('ed-pr-desc-en').value = editingProjectDraft.descEn || '';
+        $('ed-pr-cover-url').value = (editingProjectDraft.cover && !editingProjectDraft.cover.startsWith('data:')) ? editingProjectDraft.cover : '';
+        $('ed-pr-add-url-inp').value = '';
+
+        renderProjectEditorGallery();
+        $('project-edit-modal').classList.remove('hidden');
+      }
+
+      function closeProjectEditor() {
+        $('project-edit-modal').classList.add('hidden');
+        editingProjectIndex = -1;
+        editingProjectDraft = null;
       }
 
       function openDashboard() {
@@ -3137,6 +3459,8 @@
           if (dash) dash.classList.add('hidden');
           const pModal = clone.querySelector('#project-modal');
           if (pModal) pModal.classList.add('hidden');
+          const eModal = clone.querySelector('#project-edit-modal');
+          if (eModal) eModal.classList.add('hidden');
           const gate = clone.querySelector('#passcode-modal');
           if (gate) gate.classList.add('hidden');
           const b = clone.querySelector('body');
@@ -3169,6 +3493,70 @@
       on('mobile-menu-btn', 'click', () => $('mobile-menu').classList.toggle('hidden'));
       on('close-project-modal', 'click', () => { $('project-modal').classList.add('hidden'); document.body.style.overflow = ''; });
       on('close-dashboard-btn', 'click', closeDashboard);
+      on('close-project-edit-modal', 'click', closeProjectEditor);
+      on('btn-cancel-project-edit', 'click', closeProjectEditor);
+
+      on('ed-pr-scope', 'change', () => syncScopeCategorySelect('ed-pr-scope', 'ed-pr-cat'));
+      on('ed-pr-cover-file', 'change', async e => {
+        const f = e.target.files[0];
+        if (!f || !editingProjectDraft) return;
+        editingProjectDraft.cover = await readFileCompressed(f, 1400, 0.84);
+        $('ed-pr-cover-url').value = '';
+        renderProjectEditorGallery();
+        showToast('تم تحديث صورة الغلاف');
+      });
+      on('ed-pr-cover-url', 'input', e => {
+        if (!editingProjectDraft) return;
+        const val = e.target.value.trim();
+        if (val) {
+          editingProjectDraft.cover = val;
+          $('ed-pr-cover-preview').src = val;
+        }
+      });
+      on('ed-pr-add-files', 'change', async e => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length || !editingProjectDraft) return;
+        for (const f of files) {
+          const compressed = await readFileCompressed(f, 1400, 0.82);
+          if (compressed) {
+            if (!editingProjectDraft.cover) editingProjectDraft.cover = compressed;
+            else editingProjectDraft.gallery.push(compressed);
+          }
+        }
+        e.target.value = '';
+        renderProjectEditorGallery();
+        showToast(`تمت إضافة ${files.length} صورة للمشروع`);
+      });
+      on('btn-ed-pr-add-url', 'click', () => {
+        if (!editingProjectDraft) return;
+        const u = ($('ed-pr-add-url-inp').value || '').trim();
+        if (!u) return;
+        if (!editingProjectDraft.cover) editingProjectDraft.cover = u;
+        else editingProjectDraft.gallery.push(u);
+        $('ed-pr-add-url-inp').value = '';
+        renderProjectEditorGallery();
+      });
+      on('btn-save-project-edit', 'click', () => {
+        if (editingProjectIndex < 0 || !editingProjectDraft) return;
+        editingProjectDraft.titleAr = ($('ed-pr-title-ar').value || '').trim() || 'مشروع بدون عنوان';
+        editingProjectDraft.titleEn = ($('ed-pr-title-en').value || '').trim() || editingProjectDraft.titleAr;
+        editingProjectDraft.scope = $('ed-pr-scope').value || 'personal';
+        editingProjectDraft.cat = $('ed-pr-cat').value || 'branding';
+        editingProjectDraft.client = ($('ed-pr-client').value || '').trim();
+        editingProjectDraft.year = ($('ed-pr-year').value || '').trim();
+        editingProjectDraft.behanceUrl = ($('ed-pr-url').value || '').trim();
+        editingProjectDraft.descAr = ($('ed-pr-desc-ar').value || '').trim();
+        editingProjectDraft.descEn = ($('ed-pr-desc-en').value || '').trim() || editingProjectDraft.descAr;
+
+        state.projects[editingProjectIndex] = editingProjectDraft;
+        saveState();
+        renderProjects();
+        buildOrbitCards();
+        renderDashLists();
+        initSectionMotion();
+        closeProjectEditor();
+        showToast('تم حفظ تعديلات المشروع بنجاح!');
+      });
 
       document.querySelectorAll('.dash-tab').forEach(tab => tab.addEventListener('click', () => switchDashTab(tab.dataset.tab)));
       document.querySelectorAll('.proj-subtab').forEach(btn => {
@@ -3252,18 +3640,57 @@
         }
       });
 
-      // Typography Controls
-      on('sel-heading-font', 'change', e => { state.typography.headingFont = e.target.value; saveState(); applyTypography(); });
-      on('sel-body-font', 'change', e => { state.typography.bodyFont = e.target.value; saveState(); applyTypography(); });
-      on('rng-heading-scale', 'input', e => {
-        state.typography.headingScale = parseFloat(e.target.value);
-        $('lbl-heading-scale').textContent = Math.round(state.typography.headingScale * 100) + '%';
+      // Typography Controls (Separate Arabic & English Heading + Body)
+      on('sel-heading-font-ar', 'change', e => {
+        state.typography.headingFontAr = e.target.value;
+        state.typography.headingFont = e.target.value;
         saveState(); applyTypography();
       });
-      on('rng-body-scale', 'input', e => {
-        state.typography.bodyScale = parseFloat(e.target.value);
-        $('lbl-body-scale').textContent = Math.round(state.typography.bodyScale * 100) + '%';
+      on('sel-body-font-ar', 'change', e => {
+        state.typography.bodyFontAr = e.target.value;
+        state.typography.bodyFont = e.target.value;
         saveState(); applyTypography();
+      });
+      on('sel-heading-font-en', 'change', e => {
+        state.typography.headingFontEn = e.target.value;
+        saveState(); applyTypography();
+      });
+      on('sel-body-font-en', 'change', e => {
+        state.typography.bodyFontEn = e.target.value;
+        saveState(); applyTypography();
+      });
+
+      on('rng-heading-scale-ar', 'input', e => {
+        state.typography.headingScaleAr = parseFloat(e.target.value);
+        state.typography.headingScale = state.typography.headingScaleAr;
+        $('lbl-heading-scale-ar').textContent = Math.round(state.typography.headingScaleAr * 100) + '%';
+        saveState(); applyTypography();
+      });
+      on('rng-body-scale-ar', 'input', e => {
+        state.typography.bodyScaleAr = parseFloat(e.target.value);
+        state.typography.bodyScale = state.typography.bodyScaleAr;
+        $('lbl-body-scale-ar').textContent = Math.round(state.typography.bodyScaleAr * 100) + '%';
+        saveState(); applyTypography();
+      });
+      on('rng-heading-scale-en', 'input', e => {
+        state.typography.headingScaleEn = parseFloat(e.target.value);
+        $('lbl-heading-scale-en').textContent = Math.round(state.typography.headingScaleEn * 100) + '%';
+        saveState(); applyTypography();
+      });
+      on('rng-body-scale-en', 'input', e => {
+        state.typography.bodyScaleEn = parseFloat(e.target.value);
+        $('lbl-body-scale-en').textContent = Math.round(state.typography.bodyScaleEn * 100) + '%';
+        saveState(); applyTypography();
+      });
+
+      on('btn-sync-ar-en-fonts', 'click', () => {
+        const typo = state.typography;
+        typo.headingFontEn = typo.headingFontAr || typo.headingFont;
+        typo.bodyFontEn = typo.bodyFontAr || typo.bodyFont;
+        typo.headingScaleEn = typo.headingScaleAr ?? typo.headingScale ?? 1;
+        typo.bodyScaleEn = typo.bodyScaleAr ?? typo.bodyScale ?? 1;
+        saveState(); applyTypography(); populateFontSelects();
+        showToast('تم توحيد خطوط وأحجام العربي والإنجليزي');
       });
 
       function handleFontUpload(file, target) {
@@ -3274,15 +3701,26 @@
           state.typography.customFonts = state.typography.customFonts || [];
           state.typography.customFonts.push({ name: cleanName, dataUrl: ev.target.result });
           const stack = `'${cleanName}', 'Cairo', sans-serif`;
-          if (target === 'heading') state.typography.headingFont = stack;
-          else state.typography.bodyFont = stack;
+          if (target === 'heading-ar') {
+            state.typography.headingFontAr = stack;
+            state.typography.headingFont = stack;
+          } else if (target === 'body-ar') {
+            state.typography.bodyFontAr = stack;
+            state.typography.bodyFont = stack;
+          } else if (target === 'heading-en') {
+            state.typography.headingFontEn = stack;
+          } else if (target === 'body-en') {
+            state.typography.bodyFontEn = stack;
+          }
           saveState(); applyTypography(); populateFontSelects();
           showToast(`تم تفعيل الخط "${cleanName}" بنجاح`);
         };
         reader.readAsDataURL(file);
       }
-      on('inp-upload-heading-font', 'change', e => handleFontUpload(e.target.files[0], 'heading'));
-      on('inp-upload-body-font', 'change', e => handleFontUpload(e.target.files[0], 'body'));
+      on('inp-upload-heading-font-ar', 'change', e => handleFontUpload(e.target.files[0], 'heading-ar'));
+      on('inp-upload-body-font-ar', 'change', e => handleFontUpload(e.target.files[0], 'body-ar'));
+      on('inp-upload-heading-font-en', 'change', e => handleFontUpload(e.target.files[0], 'heading-en'));
+      on('inp-upload-body-font-en', 'change', e => handleFontUpload(e.target.files[0], 'body-en'));
 
       // Dashboard Live Field Bindings
       on('chk-ann-show', 'change', e => { state.announcement.show = e.target.checked; saveState(); renderNavbarAndAnnouncement(); });
@@ -3467,7 +3905,8 @@
           $('bh-override-title').value = '';
           $('bh-preview-badge').classList.add('hidden');
           saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion();
-          showToast(`تم استيراد المشروع بنجاح (${imgs.length} صورة)!`);
+          showToast(`تم استيراد المشروع (${imgs.length} صورة) — يمكنك تخصيصه الآن`);
+          openProjectEditor(0);
         } catch (e) {
           showToast('تأكد من لصق كود JSON الصحيح المنسوخ من بيهانس');
         }
