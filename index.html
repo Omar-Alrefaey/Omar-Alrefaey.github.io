@@ -313,6 +313,12 @@
       .anim-slide-end { transform: translate3d(-18px, 0, 0) scale(0.97); }
     }
 
+    /* 3. Services: 3D Flip-Up Reveal */
+    .anim-flip-up {
+      transform: perspective(900px) rotateX(12deg) translate3d(0, 32px, 0) scale(0.96);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
     /* 4. Partners: Horizontal Curtain Unfold */
     .anim-curtain-wide {
       transform: scaleX(0.91) translate3d(0, 20px, 0);
@@ -664,6 +670,65 @@
     }
 
     /* ========================================================================
+       CREATIVE NETWORK: SLOW DUAL-ROW OPPOSITE MARQUEE (RTL/LTR AWARE)
+       ======================================================================== */
+    .network-marquee-viewport {
+      direction: ltr !important;
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    }
+    .network-marquee-scroller {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation-duration: 56s;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+    }
+    .network-marquee-viewport:hover .network-marquee-scroller,
+    .network-marquee-viewport:active .network-marquee-scroller,
+    .network-marquee-viewport.is-paused .network-marquee-scroller {
+      animation-play-state: paused !important;
+    }
+    .network-marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding-right: 0.75rem;
+      flex-shrink: 0;
+    }
+    @media (min-width: 640px) {
+      .network-marquee-group {
+        gap: 1rem;
+        padding-right: 1rem;
+      }
+    }
+    /* LTR: Top moves Right-to-Left, Bottom moves Left-to-Right */
+    html[dir="ltr"] .network-row-top .network-marquee-scroller {
+      animation-name: netScrollLeft;
+    }
+    html[dir="ltr"] .network-row-bottom .network-marquee-scroller {
+      animation-name: netScrollRight;
+    }
+    /* RTL (Arabic): Reversed — Top moves Left-to-Right, Bottom moves Right-to-Left */
+    html[dir="rtl"] .network-row-top .network-marquee-scroller {
+      animation-name: netScrollRight;
+    }
+    html[dir="rtl"] .network-row-bottom .network-marquee-scroller {
+      animation-name: netScrollLeft;
+    }
+    @keyframes netScrollLeft {
+      0%   { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    @keyframes netScrollRight {
+      0%   { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    /* ========================================================================
        PROJECTS: DUAL SCOPE SWITCHER (50/50 EQUAL) + 1:1 SQUARE CARD WITH WIDE COVER
        ======================================================================== */
     .scope-switcher-bar {
@@ -973,7 +1038,7 @@
           <h2 id="network-heading" class="mt-2 font-display font-extrabold text-main">شبكة المبدعين</h2>
           <p id="network-sub" class="mt-3 text-sm sm:text-base text-soft">مصورون ومطورو ويب واستوديوهات إنتاج أتعاون معهم شخصياً لتقديم تجربة متكاملة.</p>
         </div>
-        <div id="network-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3.5"></div>
+        <div id="network-grid" class="w-full"></div>
       </div>
     </section>
 
@@ -1086,8 +1151,8 @@
   </footer>
 
   <!-- PROJECT CASE STUDY LIGHTBOX MODAL -->
-  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-4xl max-h-[90vh] rounded-3xl border border-glass overflow-hidden flex flex-col shadow-2xl" style="background: var(--modal-bg);">
+  <div id="project-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 cursor-pointer">
+    <div class="w-full max-w-4xl max-h-[90vh] rounded-3xl border border-glass overflow-hidden flex flex-col shadow-2xl cursor-default" style="background: var(--modal-bg);">
       <div class="flex items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-glass">
         <div>
           <span id="pm-category" class="text-xs font-bold text-accent"></span>
@@ -1109,8 +1174,8 @@
   </div>
 
   <!-- PROJECT FULL CUSTOMIZATION EDITOR MODAL (COVER, GALLERY ADD/REMOVE, TEXTS & SCOPE) -->
-  <div id="project-edit-modal" class="fixed inset-0 z-[55] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6">
-    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl border border-[var(--brand-orange)]/60 overflow-hidden flex flex-col shadow-2xl" style="background: var(--modal-bg);">
+  <div id="project-edit-modal" class="fixed inset-0 z-[55] hidden bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 cursor-pointer">
+    <div class="w-full max-w-3xl max-h-[92vh] rounded-3xl border border-[var(--brand-orange)]/60 overflow-hidden flex flex-col shadow-2xl cursor-default" style="background: var(--modal-bg);">
       <div class="flex items-center justify-between gap-3 px-5 py-4 border-b border-glass shrink-0">
         <div>
           <h3 class="font-display text-base sm:text-lg font-extrabold text-main">تخصيص وتعديل المشروع</h3>
@@ -1736,8 +1801,8 @@
   </div>
 
   <!-- HIDDEN LIQUID GLASS PASSCODE GATE MODAL -->
-  <div id="passcode-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4">
-    <div id="passcode-card" class="w-full max-w-sm rounded-3xl p-6 sm:p-7 border border-[var(--brand-orange)]/60 space-y-5 shadow-2xl" style="background: var(--modal-bg);">
+  <div id="passcode-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-md flex items-center justify-center p-4 cursor-pointer">
+    <div id="passcode-card" class="w-full max-w-sm rounded-3xl p-6 sm:p-7 border border-[var(--brand-orange)]/60 space-y-5 shadow-2xl cursor-default" style="background: var(--modal-bg);">
       <div class="flex items-center justify-between gap-3">
         <div>
           <h3 id="gate-title" class="font-display text-base font-bold text-main">دخول لوحة التحكم</h3>
@@ -2445,10 +2510,12 @@
             ? `<img src="${sv.iconImg}" alt="${isAr ? sv.arTitle : sv.enTitle}" class="w-7 h-7 object-contain" />`
             : `<span>${sv.icon || '✦'}</span>`;
           return `
-            <div class="liquid-glass spotlight-card sec-anim anim-flip-up rounded-3xl p-6 space-y-3 hover:-translate-y-1" style="--anim-delay: ${80 + idx * 85}ms;">
-              <div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center overflow-hidden p-2">${iconVisual}</div>
-              <h3 class="font-display text-lg font-bold text-main">${isAr ? sv.arTitle : sv.enTitle}</h3>
-              <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? sv.arDesc : sv.enDesc}</p>
+            <div class="liquid-glass spotlight-card sec-anim anim-flip-up rounded-3xl p-6 space-y-3 hover:-translate-y-1" style="--anim-delay: ${80 + idx * 80}ms;">
+              <div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center overflow-hidden p-2">
+                ${iconVisual}
+              </div>
+              <h3 class="font-display text-lg font-bold text-main">${isAr ? sv.arTitle : (sv.enTitle || sv.arTitle)}</h3>
+              <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? sv.arDesc : (sv.enDesc || sv.arDesc)}</p>
             </div>
           `;
         }).join('');
@@ -2489,20 +2556,25 @@
         $('partners-group-1').innerHTML = partnerCardsHtml;
         $('partners-group-2').innerHTML = partnerCardsHtml;
 
-        // Creative Network
-        $('network-kicker').textContent = isAr ? 'شركاء التنفيذ' : 'Execution Partners';
-        // Creative Network (Compact Square Cards + Inline SVG Arrow)
+        // Creative Network (Adaptive: Centered Static Grid <= 6 | Slow Opposite Dual-Row Marquee > 6)
         $('network-kicker').textContent = isAr ? 'شركاء التنفيذ' : 'Execution Partners';
         $('network-heading').textContent = isAr ? 'شبكة المبدعين' : 'Creative Network';
         $('network-sub').textContent = isAr ? 'مصورون ومطورو ويب واستوديوهات إنتاج أتعاون معهم شخصياً لتقديم تجربة متكاملة.' : 'Photographers, web developers, and studios I personally partner with.';
 
-        $('network-grid').innerHTML = (state.network || []).map((n, idx) => {
+        const netItems = state.network || [];
+        const netContainer = $('network-grid');
+
+        const buildNetworkCard = (n, idx, isMarquee) => {
           const displayName = isAr ? n.name : (n.nameEn || n.name);
           const avatarHtml = n.photo
             ? `<img src="${n.photo}" alt="${displayName}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl object-cover border border-[var(--brand-orange)]/45 shrink-0" />`
             : `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent font-display font-bold text-base sm:text-lg flex items-center justify-center shrink-0">${n.icon || displayName.slice(0, 2)}</div>`;
+          const sizeClasses = isMarquee
+            ? 'w-[152px] h-[152px] sm:w-[180px] sm:h-[180px] shrink-0'
+            : 'w-[calc(50%-0.4rem)] max-w-[175px] sm:w-[170px] lg:w-[180px] aspect-square sec-anim anim-spring-pop';
+          const animStyle = isMarquee ? '' : `style="--anim-delay: ${80 + idx * 70}ms;"`;
           return `
-            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" class="liquid-glass spotlight-card sec-anim anim-spring-pop aspect-square rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2 hover:border-[var(--brand-orange)] hover:-translate-y-1 group relative" style="--anim-delay: ${80 + idx * 70}ms;">
+            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" dir="${isAr ? 'rtl' : 'ltr'}" class="liquid-glass spotlight-card ${sizeClasses} rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center text-center gap-1.5 sm:gap-2 hover:border-[var(--brand-orange)] hover:-translate-y-1 group relative" ${animStyle}>
               <span class="absolute top-2.5 end-2.5 text-muted group-hover:text-accent transition">${ARROW_UP_RIGHT_SVG}</span>
               ${avatarHtml}
               <div class="w-full min-w-0 space-y-0.5">
@@ -2512,7 +2584,47 @@
               <span class="inline-block px-2 py-0.5 rounded-full bg-white/5 border border-glass text-[9px] sm:text-[10px] text-muted truncate max-w-full">${isAr ? n.countryAr : (n.countryEn || n.countryAr)}</span>
             </a>
           `;
-        }).join('');
+        };
+
+        if (netItems.length <= 6) {
+          netContainer.innerHTML = `
+            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-3.5">
+              ${netItems.map((n, idx) => buildNetworkCard(n, idx, false)).join('')}
+            </div>
+          `;
+        } else {
+          const mid = Math.ceil(netItems.length / 2);
+          const topHalf = netItems.slice(0, mid);
+          const bottomHalf = netItems.slice(mid);
+
+          const buildMarqueeRow = (list, rowClass) => {
+            const minCount = Math.max(10, list.length * 2);
+            const expanded = [];
+            while (expanded.length < minCount) expanded.push(...list);
+            const cardsHtml = expanded.map((n, idx) => buildNetworkCard(n, idx, true)).join('');
+            return `
+              <div class="network-marquee-viewport ${rowClass} py-1.5">
+                <div class="network-marquee-scroller">
+                  <div class="network-marquee-group">${cardsHtml}</div>
+                  <div class="network-marquee-group" aria-hidden="true">${cardsHtml}</div>
+                </div>
+              </div>
+            `;
+          };
+
+          netContainer.innerHTML = `
+            <div class="space-y-3 sm:space-y-4">
+              ${buildMarqueeRow(topHalf, 'network-row-top')}
+              ${buildMarqueeRow(bottomHalf, 'network-row-bottom')}
+            </div>
+          `;
+
+          netContainer.querySelectorAll('.network-marquee-viewport').forEach(vp => {
+            vp.addEventListener('touchstart', () => vp.classList.add('is-paused'), { passive: true });
+            vp.addEventListener('touchend', () => setTimeout(() => vp.classList.remove('is-paused'), 350), { passive: true });
+            vp.addEventListener('touchcancel', () => vp.classList.remove('is-paused'), { passive: true });
+          });
+        }
       }
 
       /* ----------------------------------------------------------------------
@@ -3563,19 +3675,32 @@
       on('lang-toggle', 'click', () => { state.lang = state.lang === 'ar' ? 'en' : 'ar'; saveState(); renderAll(); });
       on('theme-toggle', 'click', () => { state.theme = state.theme === 'dark' ? 'light' : 'dark'; saveState(); renderAll(); });
       on('mobile-menu-btn', 'click', () => $('mobile-menu').classList.toggle('hidden'));
-      on('close-project-modal', 'click', () => { $('project-modal').classList.add('hidden'); document.body.style.overflow = ''; });
+      function closeProjectModal() {
+        $('project-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      on('close-project-modal', 'click', closeProjectModal);
+      on('project-modal', 'click', e => {
+        if (e.target === $('project-modal')) closeProjectModal();
+      });
       on('close-dashboard-btn', 'click', closeDashboard);
       on('close-project-edit-modal', 'click', closeProjectEditor);
       on('btn-cancel-project-edit', 'click', closeProjectEditor);
-
+      on('project-edit-modal', 'click', e => {
+        if (e.target === $('project-edit-modal')) closeProjectEditor();
+      });
       on('ed-pr-scope', 'change', () => syncScopeCategorySelect('ed-pr-scope', 'ed-pr-cat'));
       on('ed-pr-cover-file', 'change', async e => {
         const f = e.target.files[0];
         if (!f || !editingProjectDraft) return;
-        editingProjectDraft.cover = await readFileCompressed(f, 1400, 0.84);
-        $('ed-pr-cover-url').value = '';
-        renderProjectEditorGallery();
-        showToast('تم تحديث صورة الغلاف');
+        const compressed = await readFileCompressed(f, 1200, 0.82);
+        if (compressed) {
+          editingProjectDraft.cover = compressed;
+          $('ed-pr-cover-preview').src = compressed;
+          $('ed-pr-cover-url').value = '';
+          showToast('تم تحديث صورة الغلاف بنجاح');
+        }
+        e.target.value = '';
       });
       on('ed-pr-cover-url', 'input', e => {
         if (!editingProjectDraft) return;
@@ -3683,6 +3808,16 @@
         if (e.altKey && e.shiftKey && e.code === 'KeyO') {
           e.preventDefault();
           openPasscodeGate();
+          return;
+        }
+        if (e.key === 'Escape') {
+          if ($('project-edit-modal') && !$('project-edit-modal').classList.contains('hidden')) {
+            closeProjectEditor();
+          } else if ($('project-modal') && !$('project-modal').classList.contains('hidden')) {
+            closeProjectModal();
+          } else if ($('passcode-modal') && !$('passcode-modal').classList.contains('hidden')) {
+            $('passcode-modal').classList.add('hidden');
+          }
         }
       });
 
@@ -3697,6 +3832,9 @@
 
       on('close-passcode-modal', 'click', () => $('passcode-modal').classList.add('hidden'));
       on('gate-cancel-btn', 'click', () => $('passcode-modal').classList.add('hidden'));
+      on('passcode-modal', 'click', e => {
+        if (e.target === $('passcode-modal')) $('passcode-modal').classList.add('hidden');
+      });
       on('passcode-form', 'submit', async e => {
         e.preventDefault();
         await ensureSecurityHash();
