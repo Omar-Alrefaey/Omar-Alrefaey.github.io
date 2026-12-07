@@ -106,11 +106,41 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
+    /* ========================================================================
+       ENLARGED TYPOGRAPHY HIERARCHY (HERO NAME, SECTION HEADINGS & KICKERS)
+       ======================================================================== */
     h1, h2, h3, h4, .font-display {
       font-family: var(--font-heading);
     }
-    h1 { font-size: calc(clamp(2.25rem, 4.4vw, 4.1rem) * var(--heading-scale)); }
-    h2 { font-size: calc(clamp(1.75rem, 3vw, 2.75rem) * var(--heading-scale)); }
+
+    #hero-title, h1 {
+      font-size: calc(clamp(3.15rem, 6.2vw, 5.5rem) * var(--heading-scale)) !important;
+      line-height: 1.24 !important;
+      letter-spacing: -0.02em;
+    }
+
+    #hero-subtitle {
+      font-size: calc(clamp(1.4rem, 2.4vw, 2.15rem) * var(--heading-scale)) !important;
+      line-height: 1.4 !important;
+    }
+
+    main section h2, h2 {
+      font-size: calc(clamp(2.3rem, 4.2vw, 3.75rem) * var(--heading-scale)) !important;
+      line-height: 1.26 !important;
+      letter-spacing: -0.015em;
+    }
+
+    /* Prominent Section Kickers / Eyebrows (ما أقدمه، ثقة مستمرة، معرض الأعمال...) */
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: var(--font-heading);
+      font-size: calc(clamp(1.05rem, 1.55vw, 1.45rem) * var(--heading-scale)) !important;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--brand-orange);
+    }
 
     .text-main { color: var(--text-main); }
     .text-soft { color: var(--text-soft); }
@@ -224,6 +254,74 @@
 
     body.motion-paused .mesh-orb { animation-play-state: paused; }
     body.rings-hidden .stroke-rings-layer { display: none; }
+
+    /* ========================================================================
+       TAILORED SECTION-BY-SECTION ENTRANCE MOTION (DISTINCT CHOREOGRAPHY)
+       ======================================================================== */
+    .sec-anim {
+      opacity: 0;
+      will-change: transform, opacity;
+      transition-delay: var(--anim-delay, 0ms);
+    }
+
+    /* 1. Hero Staggered Cinematic Unmask */
+    .anim-hero-rise {
+      transform: translate3d(0, 32px, 0) scale(0.98);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* 2. About Me: Converging Lateral Glide */
+    .anim-slide-start {
+      transform: translate3d(44px, 0, 0) scale(0.96);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.84s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .anim-slide-end {
+      transform: translate3d(-44px, 0, 0) scale(0.96);
+      transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.84s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 3. Services: 3D Perspective Card Flip-Up */
+    .anim-flip-up {
+      transform: perspective(900px) rotateX(15deg) translate3d(0, 38px, 0) scale(0.96);
+      transform-origin: bottom center;
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 4. Partners: Horizontal Curtain Unfold */
+    .anim-curtain-wide {
+      transform: scaleX(0.91) translate3d(0, 20px, 0);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 5. Creators Network: Elastic Spring Pop */
+    .anim-spring-pop {
+      transform: scale(0.84) translate3d(0, 26px, 0);
+      transition: opacity 0.65s ease-out, transform 0.78s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* 6. Projects: Shutter Zoom-In */
+    .anim-shutter-zoom {
+      transform: scale(0.9) translate3d(0, 30px, 0);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 7. Store: Elevated Showcase Tilt-Lift */
+    .anim-tilt-lift {
+      transform: translate3d(0, 46px, 0) rotate(-1.5deg) scale(0.95);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 8. Contact: Magnetic Dock Up */
+    .anim-dock-up {
+      transform: translate3d(0, 38px, 0) scale(0.97);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .sec-anim.in-view,
+    body.section-motion-off .sec-anim {
+      opacity: 1 !important;
+      transform: perspective(900px) rotateX(0deg) rotate(0deg) translate3d(0, 0, 0) scale(1) scaleX(1) !important;
+    }
 
     /* ========================================================================
        LIQUID GLASS SURFACES, SPOTLIGHT & BORDER BEAM
@@ -515,8 +613,46 @@
     }
 
     /* ========================================================================
-       PROJECTS GRID: FIXED 1:1 SQUARE COVERS + 2-COLUMN MOBILE BEHANCE LAYOUT
+       PROJECTS: DUAL SCOPE SWITCHER + 1:1 SQUARE COVERS + 2-COL MOBILE GRID
        ======================================================================== */
+    .scope-switcher-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.38rem;
+      border-radius: 1.25rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--glass-border-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: var(--shadow-card);
+    }
+    .scope-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.72rem 1.4rem;
+      border-radius: 0.95rem;
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--text-soft);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scope-pill:hover {
+      color: var(--text-main);
+    }
+    .scope-pill.active {
+      background: linear-gradient(135deg, var(--brand-orange) 0%, #E04400 100%);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.25);
+      box-shadow: 0 10px 24px -8px rgba(255, 85, 0, 0.6);
+    }
+
     .projects-behance-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -643,23 +779,23 @@
         <div class="hero-scrim"></div>
 
         <div class="hero-content-layer relative z-10 w-full site-container max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
-          <div class="max-w-3xl">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-[#FFDFD2] mb-5">
+          <div class="max-w-4xl">
+            <div class="sec-anim anim-hero-rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-[#FFDFD2] mb-5" style="--anim-delay: 40ms;">
               <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse"></span>
               <span id="hero-badge">متاح لمشاريع جديدة وإدارة فنية</span>
             </div>
 
-            <h1 id="hero-title" class="font-display font-extrabold text-[#FFF7F2] leading-[1.42] tracking-tight">
+            <h1 id="hero-title" class="sec-anim anim-hero-rise font-display font-extrabold text-[#FFF7F2] tracking-tight" style="--anim-delay: 120ms;">
               عمر الرفاعي
             </h1>
-            <p id="hero-subtitle" class="mt-4 sm:mt-5 font-display text-xl sm:text-2xl lg:text-3xl font-semibold text-[#FF5500] leading-[1.55]">
+            <p id="hero-subtitle" class="sec-anim anim-hero-rise mt-3 sm:mt-4 font-display font-bold text-[#FF5500]" style="--anim-delay: 200ms;">
               مصمم جرافيك ومدير فني
             </p>
-            <p id="hero-desc" class="mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFDFD2]/90 leading-relaxed max-w-2xl">
+            <p id="hero-desc" class="sec-anim anim-hero-rise mt-3.5 sm:mt-4 text-sm sm:text-base lg:text-lg text-[#FFDFD2]/90 leading-relaxed max-w-2xl" style="--anim-delay: 280ms;">
               أحوّل الأفكار الطموحة إلى هويات بصرية خالدة، حملات إعلانية مؤثرة، وتجارب تصميم عصرية تمزج بين الإبداع الدقيق وأحدث أدوات الذكاء الاصطناعي.
             </p>
 
-            <div class="mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5">
+            <div class="sec-anim anim-hero-rise mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5" style="--anim-delay: 360ms;">
               <a href="#sec-projects" id="hero-cta-work" class="liquid-btn-primary px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base">
                 استكشف أعمالي
               </a>
@@ -678,7 +814,7 @@
         <div class="border-beam-wrap">
           <div class="border-beam-inner spotlight-card p-6 sm:p-8 lg:p-12">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              <div class="lg:col-span-5">
+              <div class="lg:col-span-5 sec-anim anim-slide-start" style="--anim-delay: 60ms;">
                 <div id="avatar-orbit-stage" class="avatar-orbit-stage">
                   <div class="avatar-rim-glow"></div>
                   <div id="orbit-cards-layer" class="absolute inset-0"></div>
@@ -686,9 +822,9 @@
                 </div>
               </div>
 
-              <div class="lg:col-span-7 space-y-6">
+              <div class="lg:col-span-7 space-y-6 sec-anim anim-slide-end" style="--anim-delay: 160ms;">
                 <div>
-                  <span id="about-kicker" class="inline-block text-xs font-bold uppercase tracking-widest text-accent mb-2">نبذة وتعريف</span>
+                  <span id="about-kicker" class="section-kicker mb-2">نبذة وتعريف</span>
                   <h2 id="about-heading" class="font-display font-extrabold text-main">من أنا</h2>
                   <p id="about-bio" class="mt-3.5 text-sm sm:text-base text-soft leading-relaxed"></p>
                 </div>
@@ -711,8 +847,8 @@
     <!-- 4. SERVICES + NEGATIVE ORANGE INTEGRATED PRODUCTION CARD -->
     <section id="sec-services" data-section="services" class="py-16 sm:py-24">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <div class="text-center max-w-2xl mx-auto">
-          <span id="services-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">ما أقدمه</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-flip-up" style="--anim-delay: 40ms;">
+          <span id="services-kicker" class="section-kicker">ما أقدمه</span>
           <h2 id="services-heading" class="mt-2 font-display font-extrabold text-main">الخدمات الإبداعية</h2>
           <p id="services-sub" class="mt-3 text-sm sm:text-base text-soft">حلول تصميم استراتيجية تبني حضوراً بصرياً قوياً ومتميزاً لعلامتك التجارية.</p>
         </div>
@@ -720,7 +856,7 @@
         <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
 
         <!-- Highlighted Negative Orange Card -->
-        <div class="negative-orange-card spotlight-card rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="negative-orange-card spotlight-card sec-anim anim-flip-up rounded-3xl p-6 sm:p-8 lg:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6" style="--anim-delay: 240ms;">
           <div class="space-y-2.5 max-w-3xl">
             <span id="integrated-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1E0800]/15 text-[#1E0800] text-xs font-extrabold">
               ✦ باقة استوديو متكاملة
@@ -739,11 +875,11 @@
     <!-- 5. SUCCESS PARTNERS MARQUEE ("شركاء النجاح" — LOGO + NAME + TRUE SEAMLESS LOOP) -->
     <section id="sec-partners" data-section="partners" class="py-14 sm:py-20">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        <div class="text-center">
-          <span id="partners-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">ثقة مستمرة</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-curtain-wide" style="--anim-delay: 40ms;">
+          <span id="partners-kicker" class="section-kicker">ثقة مستمرة</span>
           <h2 id="partners-heading" class="mt-2 font-display font-extrabold text-main">شركاء النجاح</h2>
         </div>
-        <div class="marquee-viewport py-2">
+        <div class="marquee-viewport py-2 sec-anim anim-curtain-wide" style="--anim-delay: 160ms;">
           <div id="partners-scroller" class="marquee-scroller">
             <div id="partners-group-1" class="marquee-group"></div>
             <div id="partners-group-2" class="marquee-group" aria-hidden="true"></div>
@@ -755,8 +891,8 @@
     <!-- 6. CREATIVE NETWORK ("شبكة المبدعين") -->
     <section id="sec-network" data-section="network" class="py-16 sm:py-24">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <div class="text-center max-w-2xl mx-auto">
-          <span id="network-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">شركاء التنفيذ</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-spring-pop" style="--anim-delay: 40ms;">
+          <span id="network-kicker" class="section-kicker">شركاء التنفيذ</span>
           <h2 id="network-heading" class="mt-2 font-display font-extrabold text-main">شبكة المبدعين</h2>
           <p id="network-sub" class="mt-3 text-sm sm:text-base text-soft">مصورون ومطورو ويب واستوديوهات إنتاج أتعاون معهم شخصياً لتقديم تجربة متكاملة.</p>
         </div>
@@ -764,16 +900,24 @@
       </div>
     </section>
 
-    <!-- 7. PROJECTS PORTFOLIO ("المشاريع" — FIXED 1:1 SQUARE COVERS + 2-COL MOBILE BEHANCE GRID) -->
+    <!-- 7. PROJECTS PORTFOLIO ("معرض الأعمال / المشاريع" — PERSONAL vs COLLABS + DYNAMIC FILTERS + 1:1 GRID) -->
     <section id="sec-projects" data-section="projects" class="py-16 sm:py-24">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
-        <div class="text-center max-w-2xl mx-auto">
-          <span id="projects-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">معرض الأعمال</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-shutter-zoom" style="--anim-delay: 40ms;">
+          <span id="projects-kicker" class="section-kicker">معرض الأعمال</span>
           <h2 id="projects-heading" class="mt-2 font-display font-extrabold text-main">المشاريع</h2>
           <p id="projects-sub" class="mt-3 text-sm sm:text-base text-soft">مختارات من الهويات البصرية والحملات الإعلانية ومشاريع الإدارة الفنية.</p>
         </div>
 
-        <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2"></div>
+        <!-- Primary Dual-Scope Switcher: Personal Works vs Collaborative Projects -->
+        <div class="flex justify-center sec-anim anim-shutter-zoom" style="--anim-delay: 120ms;">
+          <div id="project-scope-switcher" class="scope-switcher-bar"></div>
+        </div>
+
+        <!-- Secondary Category Filters (Dynamically Switches Based on Selected Scope) -->
+        <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2 sec-anim anim-shutter-zoom" style="--anim-delay: 180ms;"></div>
+
+        <!-- Projects Grid -->
         <div id="projects-grid" class="projects-behance-grid"></div>
       </div>
     </section>
@@ -781,8 +925,8 @@
     <!-- 8. DIGITAL STORE ("المتجر") -->
     <section id="sec-shop" data-section="shop" class="py-16 sm:py-24">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <div class="text-center max-w-2xl mx-auto">
-          <span id="shop-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">منتجات ومصادر رقمية</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-tilt-lift" style="--anim-delay: 40ms;">
+          <span id="shop-kicker" class="section-kicker">منتجات ومصادر رقمية</span>
           <h2 id="shop-heading" class="mt-2 font-display font-extrabold text-main">المتجر</h2>
         </div>
         <div id="shop-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -792,14 +936,14 @@
     <!-- 9. CONTACT SECTION (WITH HIDDEN ADMIN ENTRY) -->
     <section id="sec-contact" data-section="contact" class="py-16 sm:py-24">
       <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
-        <div class="text-center max-w-2xl mx-auto">
-          <span id="contact-kicker" class="text-xs font-bold uppercase tracking-widest text-accent">لنبدأ شيئاً مبهراً</span>
+        <div class="text-center max-w-3xl mx-auto sec-anim anim-dock-up" style="--anim-delay: 40ms;">
+          <span id="contact-kicker" class="section-kicker">لنبدأ شيئاً مبهراً</span>
           <h2 id="contact-heading" class="mt-2 font-display font-extrabold text-main">تواصل معي</h2>
           <p id="contact-sub" class="mt-3 text-sm sm:text-base text-soft">جاهز لمناقشة مشروعك القادم أو الشراكة في حملة إبداعية جديدة.</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div class="lg:col-span-5 space-y-5">
+          <div class="lg:col-span-5 space-y-5 sec-anim anim-slide-start" style="--anim-delay: 120ms;">
             <div class="liquid-glass spotlight-card rounded-3xl p-6 sm:p-8 space-y-5">
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#25D366]/15 text-[#25D366] text-xs font-bold">
                 <span class="w-2 h-2 rounded-full bg-[#25D366] animate-pulse"></span>
@@ -821,7 +965,7 @@
             </div>
           </div>
 
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-7 sec-anim anim-slide-end" style="--anim-delay: 200ms;">
             <form id="contact-form" class="liquid-glass spotlight-card rounded-3xl p-6 sm:p-8 space-y-4">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
@@ -883,7 +1027,7 @@
     </div>
   </div>
 
-  <!-- HIDDEN ADMIN DASHBOARD OVERLAY (6 TABS WITH RESTORED FONTS & PARTNERS LOGO MANAGER) -->
+  <!-- HIDDEN ADMIN DASHBOARD OVERLAY (6 TABS WITH DYNAMIC SERVICES, FONTS & PARTNERS) -->
   <div id="dashboard-overlay" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex justify-end">
     <div class="w-full max-w-2xl h-full flex flex-col border-s border-glass shadow-2xl" style="background: var(--modal-bg);">
       <!-- Sticky Dashboard Header -->
@@ -913,10 +1057,10 @@
 
         <!-- TAB 1: TYPOGRAPHY & FONTS (HEADING + BODY + CUSTOM UPLOAD), HERO & ANNOUNCEMENT -->
         <div id="tab-hero" class="dash-panel space-y-5">
-          <!-- RESTORED TYPOGRAPHY & FONTS SECTION -->
+          <!-- TYPOGRAPHY & FONTS SECTION -->
           <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-3.5">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-accent">الخطوط والطباعة (Typography & Fonts)</h3>
+              <h3 class="text-sm font-bold text-accent">الخطوط والطباعة (Typography &amp; Fonts)</h3>
               <span class="text-[10px] px-2 py-0.5 rounded-full bg-[var(--brand-orange)]/15 text-accent font-bold">عربي + English</span>
             </div>
 
@@ -929,7 +1073,7 @@
                   <span>حجم العناوين</span>
                   <span id="lbl-heading-scale" dir="ltr">100%</span>
                 </div>
-                <input id="rng-heading-scale" type="range" min="0.85" max="1.25" step="0.02" class="w-full accent-[var(--brand-orange)]" />
+                <input id="rng-heading-scale" type="range" min="0.85" max="1.35" step="0.02" class="w-full accent-[var(--brand-orange)]" />
                 <label class="liquid-btn w-full py-1.5 rounded-lg text-[11px] cursor-pointer">
                   + رفع ملف خط للعناوين (.ttf/.otf/.woff2)
                   <input id="inp-upload-heading-font" type="file" accept=".ttf,.otf,.woff,.woff2" class="hidden" />
@@ -1019,7 +1163,7 @@
 
           <!-- Logo & Motion -->
           <div class="p-4 rounded-2xl liquid-glass space-y-3">
-            <h3 class="text-sm font-bold text-accent">الشعار وأيقونة التاب وحركة الخلفية</h3>
+            <h3 class="text-sm font-bold text-accent">الشعار وأيقونة التاب والحركة (Motion)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
                 <label class="text-[11px] text-muted block mb-1">شعار الموقع (ينعكس تلقائياً في التاب)</label>
@@ -1036,6 +1180,7 @@
             </div>
             <label class="flex items-center justify-between text-xs cursor-pointer pt-1"><span>إظهار دايرتين الـ Stroke المتحركتين</span><input id="chk-mot-rings" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)]" /></label>
             <label class="flex items-center justify-between text-xs cursor-pointer"><span>حركة كتل الإضاءة بالخلفية</span><input id="chk-mot-orbs" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)]" /></label>
+            <label class="flex items-center justify-between text-xs cursor-pointer"><span>حركات ظهور الأقسام المتنوعة أثناء التمرير (Section Motion)</span><input id="chk-mot-sections" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)]" /></label>
           </div>
 
           <!-- Per-Section Background Colors Customizer -->
@@ -1100,8 +1245,21 @@
           </div>
         </div>
 
-        <!-- TAB 3: SERVICES, SUCCESS PARTNERS (LOGO + NAME + DISPLAY MODE), CREATORS NETWORK -->
+        <!-- TAB 3: DYNAMIC SERVICES (ADD/DELETE/ICON), INTEGRATED CARD, PARTNERS & CREATORS NETWORK -->
         <div id="tab-services" class="dash-panel hidden space-y-5">
+          <!-- Dynamic Creative Services CRUD + Icon Upload -->
+          <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-bold text-accent">الخدمات الإبداعية (إضافة / حذف / رفع أيقونة)</h3>
+                <p class="text-[11px] text-muted">ارفع أيقونة PNG / SVG / WebP أو اكتب رمزاً لكل خدمة</p>
+              </div>
+              <button id="btn-add-service" type="button" class="liquid-btn-primary px-3 py-1.5 rounded-xl text-xs">+ إضافة خدمة</button>
+            </div>
+            <div id="dash-services-list" class="space-y-3"></div>
+          </div>
+
+          <!-- Integrated Orange Card -->
           <div class="p-4 rounded-2xl liquid-glass space-y-3">
             <h3 class="text-sm font-bold text-accent">كارت "حلول الإنتاج المتكامل" (البرتقالي المميز)</h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1134,7 +1292,7 @@
           </div>
         </div>
 
-        <!-- TAB 4: PROJECTS & UPGRADED BEHANCE IMPORTER -->
+        <!-- TAB 4: PROJECTS (PERSONAL vs COLLABS) & UPGRADED BEHANCE IMPORTER -->
         <div id="tab-projects" class="dash-panel hidden space-y-5">
           <div class="grid grid-cols-3 gap-2">
             <button type="button" class="proj-subtab active py-2.5 px-2 rounded-xl text-[11px] sm:text-xs border border-glass" data-ptab="behance">1. سحب من بيهانس</button>
@@ -1156,20 +1314,21 @@
               <button id="btn-copy-extractor" type="button" class="liquid-btn px-3.5 py-2 rounded-xl text-xs">نسخ كود الاستخراج (Console)</button>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="text-[11px] text-muted block mb-1">تصنيف المشروع</label>
-                <select id="bh-cat" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
-                  <option value="branding">هوية بصرية / Branding</option>
-                  <option value="social">سوشيال ميديا / Social Media</option>
-                  <option value="print">مطبوعات وتغليف / Print</option>
-                  <option value="motion">موشن / Motion</option>
-                  <option value="art">إدارة فنية / Art Direction</option>
+                <label class="text-[11px] text-muted block mb-1">القسم الرئيسي</label>
+                <select id="bh-scope" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+                  <option value="personal">مشاريعي الخاصة</option>
+                  <option value="collab">مشاريع مشتركة (Collabs)</option>
                 </select>
               </div>
               <div>
-                <label class="text-[11px] text-muted block mb-1">تعديل العنوان قبل الإضافة (اختياري)</label>
-                <input id="bh-override-title" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="يُترك فارغاً لاستخدام عنوان بيهانس" />
+                <label class="text-[11px] text-muted block mb-1">تصنيف المشروع</label>
+                <select id="bh-cat" class="glass-input w-full px-3 py-2 rounded-xl text-xs"></select>
+              </div>
+              <div>
+                <label class="text-[11px] text-muted block mb-1">تعديل العنوان (اختياري)</label>
+                <input id="bh-override-title" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="يُترك فارغاً لعنوان بيهانس" />
               </div>
             </div>
 
@@ -1186,17 +1345,15 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="url-title-ar" type="text" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="اسم المشروع (عربي)" />
               <input id="url-title-en" type="text" dir="ltr" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="Project Title (EN)" />
-              <select id="url-cat" class="glass-input px-3 py-2 rounded-xl text-xs">
-                <option value="branding">هوية بصرية / Branding</option>
-                <option value="social">سوشيال ميديا / Social Media</option>
-                <option value="print">مطبوعات وتغليف / Print</option>
-                <option value="motion">موشن / Motion</option>
-                <option value="art">إدارة فنية / Art Direction</option>
+              <select id="url-scope" class="glass-input px-3 py-2 rounded-xl text-xs">
+                <option value="personal">مشاريعي الخاصة</option>
+                <option value="collab">مشاريع مشتركة (Collabs)</option>
               </select>
-              <input id="url-behance-link" type="url" dir="ltr" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط المشروع على بيهانس (اختياري)" />
+              <select id="url-cat" class="glass-input px-3 py-2 rounded-xl text-xs"></select>
+              <input id="url-behance-link" type="url" dir="ltr" class="sm:col-span-2 glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط المشروع على بيهانس أو الموقع (اختياري)" />
             </div>
             <textarea id="url-desc-ar" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="وصف مختصر للمشروع"></textarea>
-            <textarea id="url-images-list" rows="4" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs font-mono" placeholder="https://mir-s3-cdn-cf.behance.net/project_modules/...\nhttps://mir-s3-cdn-cf.behance.net/project_modules/..."></textarea>
+            <textarea id="url-images-list" rows="4" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs font-mono" placeholder="https://mir-s3-cdn-cf.behance.net/project_modules/...&#10;https://mir-s3-cdn-cf.behance.net/project_modules/..."></textarea>
             <button id="btn-add-url-proj" type="button" class="liquid-btn-primary w-full py-2.5 rounded-xl text-xs font-bold">+ إضافة المشروع بالروابط</button>
           </div>
 
@@ -1206,14 +1363,12 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="man-title-ar" type="text" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="اسم المشروع (عربي)" />
               <input id="man-title-en" type="text" dir="ltr" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="Project Title (EN)" />
-              <select id="man-cat" class="glass-input px-3 py-2 rounded-xl text-xs">
-                <option value="branding">هوية بصرية / Branding</option>
-                <option value="social">سوشيال ميديا / Social Media</option>
-                <option value="print">مطبوعات وتغليف / Print</option>
-                <option value="motion">موشن / Motion</option>
-                <option value="art">إدارة فنية / Art Direction</option>
+              <select id="man-scope" class="glass-input px-3 py-2 rounded-xl text-xs">
+                <option value="personal">مشاريعي الخاصة</option>
+                <option value="collab">مشاريع مشتركة (Collabs)</option>
               </select>
-              <input id="man-behance-url" type="url" dir="ltr" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط بيهانس (اختياري)" />
+              <select id="man-cat" class="glass-input px-3 py-2 rounded-xl text-xs"></select>
+              <input id="man-behance-url" type="url" dir="ltr" class="sm:col-span-2 glass-input px-3 py-2 rounded-xl text-xs" placeholder="رابط بيهانس أو الموقع (اختياري)" />
             </div>
             <textarea id="man-desc-ar" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="وصف المشروع"></textarea>
             <input id="man-images-input" type="file" accept="image/*" multiple class="glass-input w-full px-3 py-2 rounded-xl text-xs" />
@@ -1223,7 +1378,7 @@
 
           <!-- Existing Projects Management -->
           <div class="space-y-2.5">
-            <h3 class="text-sm font-bold text-accent">المشاريع الحالية (ترتيب / حذف)</h3>
+            <h3 class="text-sm font-bold text-accent">المشاريع الحالية (نقل بين الخاصة والمشتركة / التصنيف / الترتيب)</h3>
             <div id="dash-projects-list" class="space-y-2"></div>
           </div>
         </div>
@@ -1391,7 +1546,8 @@
         { label: 'Syne (EN Editorial)', value: "'Syne', 'Alexandria', sans-serif" }
       ];
 
-      const CATEGORIES = [
+      /* Personal vs Collaborative Categories */
+      const PERSONAL_CATEGORIES = [
         { id: 'all', ar: 'الكل', en: 'All' },
         { id: 'branding', ar: 'هوية بصرية', en: 'Branding' },
         { id: 'social', ar: 'سوشيال ميديا', en: 'Social Media' },
@@ -1400,10 +1556,28 @@
         { id: 'art', ar: 'إدارة فنية', en: 'Art Direction' }
       ];
 
+      const COLLAB_CATEGORIES = [
+        { id: 'all', ar: 'الكل', en: 'All' },
+        { id: 'web', ar: 'تصميم مواقع', en: 'Web Design' },
+        { id: 'photo', ar: 'تصوير فوتوغرافي', en: 'Photography' },
+        { id: 'montage', ar: 'مونتاج وفيديو', en: 'Video & Montage' },
+        { id: '3d', ar: 'ثري دي 3D', en: '3D & CGI' },
+        { id: 'campaign', ar: 'حملات متكاملة', en: 'Integrated Campaigns' }
+      ];
+
+      function getCategoriesForScope(scope) {
+        return scope === 'collab' ? COLLAB_CATEGORIES : PERSONAL_CATEGORIES;
+      }
+
+      function findCategoryObj(catId, scope) {
+        const list = getCategoriesForScope(scope);
+        return list.find(c => c.id === catId) || [...PERSONAL_CATEGORIES, ...COLLAB_CATEGORIES].find(c => c.id === catId) || list[0];
+      }
+
       const DEFAULT_STATE = {
         theme: detectedTheme,
         lang: detectedLang,
-        motion: { bgOrbs: true, strokeRings: true },
+        motion: { bgOrbs: true, strokeRings: true, sectionReveal: true },
         logoImg: '',
         faviconImg: '',
         sectionBgColors: {
@@ -1421,7 +1595,7 @@
           bodyFont: "'Tajawal', 'Plus Jakarta Sans', sans-serif",
           headingScale: 1,
           bodyScale: 1,
-          customFonts: [] // [{ name, dataUrl }]
+          customFonts: []
         },
         security: {
           adminEmail: 'omar@alrefaey.com',
@@ -1481,10 +1655,10 @@
           { name: 'Midjourney', active: false }
         ],
         services: [
-          { icon: '✦', arTitle: 'الهوية البصرية الكاملة', enTitle: 'Brand Identity', arDesc: 'تصميم الشعار، الألوان، الخطوط، ودليل الهوية الشامل لبناء علامة لا تُنسى.', enDesc: 'Logos, typography, color systems, and full brand guidelines built to last.' },
-          { icon: '◈', arTitle: 'حملات السوشيال ميديا', enTitle: 'Social Campaigns', arDesc: 'بوسترات وتصاميم إعلانية مبتكرة ترفع التفاعل وتبرز منتجك بوضوح.', enDesc: 'Scroll-stopping ad creatives and visual systems tailored for engagement.' },
-          { icon: '⬡', arTitle: 'المطبوعات والتغليف', enTitle: 'Print & Packaging', arDesc: 'تصميم عبوات ومنتجات ومطبوعات فاخرة جاهزة للطباعة بأعلى دقة.', enDesc: 'Premium packaging and print collateral engineered for shelf impact.' },
-          { icon: '◎', arTitle: 'الإدارة الفنية (Art Direction)', enTitle: 'Art Direction', arDesc: 'قيادة الرؤية البصرية للحملات وجلسات التصوير وإنتاج الفيديو.', enDesc: 'Leading visual direction across shoots, campaigns, and digital launches.' }
+          { icon: '✦', iconImg: '', arTitle: 'الهوية البصرية الكاملة', enTitle: 'Brand Identity', arDesc: 'تصميم الشعار، الألوان، الخطوط، ودليل الهوية الشامل لبناء علامة لا تُنسى.', enDesc: 'Logos, typography, color systems, and full brand guidelines built to last.' },
+          { icon: '◈', iconImg: '', arTitle: 'حملات السوشيال ميديا', enTitle: 'Social Campaigns', arDesc: 'بوسترات وتصاميم إعلانية مبتكرة ترفع التفاعل وتبرز منتجك بوضوح.', enDesc: 'Scroll-stopping ad creatives and visual systems tailored for engagement.' },
+          { icon: '⬡', iconImg: '', arTitle: 'المطبوعات والتغليف', enTitle: 'Print & Packaging', arDesc: 'تصميم عبوات ومنتجات ومطبوعات فاخرة جاهزة للطباعة بأعلى دقة.', enDesc: 'Premium packaging and print collateral engineered for shelf impact.' },
+          { icon: '◎', iconImg: '', arTitle: 'الإدارة الفنية (Art Direction)', enTitle: 'Art Direction', arDesc: 'قيادة الرؤية البصرية للحملات وجلسات التصوير وإنتاج الفيديو.', enDesc: 'Leading visual direction across shoots, campaigns, and digital launches.' }
         ],
         integratedCard: {
           arTitle: 'حلول الإنتاج المتكامل',
@@ -1507,14 +1681,14 @@
           { name: 'ياسمين عادل', nameEn: 'Yasmine Adel', roleAr: 'كتابة محتوى واستراتيجية', roleEn: 'Brand Copy & Strategy', countryAr: 'مصر', countryEn: 'Egypt', url: 'https://linkedin.com', photo: '', icon: '✍️' }
         ],
         projects: [
-          { id: 'p1', cat: 'branding', client: 'KAF Roastery', year: '2026', titleAr: 'هوية محمصة كاف المختصة', titleEn: 'KAF Specialty Roastery Identity', descAr: 'هوية بصرية دافئة وعصرية لمحمصة قهوة مختصة تشمل الشعار والتغليف.', descEn: 'Warm futuristic brand identity and packaging system for a specialty coffee roastery.', cover: 'https://placehold.co/800x800/18181B/FF5500?text=KAF+Roastery', gallery: ['https://placehold.co/1200x800/09090B/FFDFD2?text=KAF+Guidelines'], behanceUrl: 'https://www.behance.net' },
-          { id: 'p2', cat: 'social', client: 'Veloce Wear', year: '2026', titleAr: 'حملة إطلاق فيلوتشي الرياضية', titleEn: 'Veloce Sportswear Launch', descAr: 'سلسلة تصاميم سوشيال ميديا ديناميكية لإطلاق كوليكشن الشتاء.', descEn: 'High-energy social media campaign creatives for Veloce winter launch.', cover: 'https://placehold.co/800x800/FF5500/FFFFFF?text=VELOCE+Campaign', gallery: [], behanceUrl: 'https://www.behance.net' },
-          { id: 'p3', cat: 'print', client: 'Athar Perfumes', year: '2025', titleAr: 'تغليف عطور أثر الفاخرة', titleEn: 'Athar Luxury Perfumes', descAr: 'تصميم عبوات عطور فاخرة بخطوط هندسية ولمسات نحاسية دافئة.', descEn: 'Luxury perfume packaging with minimal geometric typography.', cover: 'https://placehold.co/800x800/27272A/FFDFD2?text=ATHAR+Perfume', gallery: [], behanceUrl: 'https://www.behance.net' },
-          { id: 'p4', cat: 'motion', client: 'Mada Tech', year: '2025', titleAr: 'هوية متحركة لمؤتمر مدى', titleEn: 'Mada Tech Summit Motion', descAr: 'نظام بصري متحرك وشاشات عرض لمؤتمر التقنية والإبداع.', descEn: 'Kinetic brand visuals and stage motion graphics.', cover: 'https://placehold.co/800x800/111115/FF5500?text=MADA+Motion', gallery: [], behanceUrl: '' },
-          { id: 'p5', cat: 'art', client: 'Noor Studio', year: '2025', titleAr: 'إدارة فنية وجلسة تصوير نور', titleEn: 'Noor Editorial Direction', descAr: 'إخراج بصري كامل للجلسة التصويرية وتنسيق الإضاءة والألوان.', descEn: 'Full art direction and color grading for Noor editorial.', cover: 'https://placehold.co/800x800/3F2316/FFF6F1?text=NOOR+Editorial', gallery: [], behanceUrl: 'https://www.behance.net' },
-          { id: 'p6', cat: 'branding', client: 'Ofoq Studio', year: '2025', titleAr: 'هوية استوديو أفق المعماري', titleEn: 'Ofoq Architecture Studio', descAr: 'هوية مينيمال مستوحاة من الخطوط المعمارية والظلال الدافئة.', descEn: 'Architectural minimal identity inspired by clean structural grids.', cover: 'https://placehold.co/800x800/1F1F23/FFDFD2?text=OFOQ+Studio', gallery: [], behanceUrl: 'https://www.behance.net' },
-          { id: 'p7', cat: 'social', client: 'Aura Roasters', year: '2025', titleAr: 'حملة براند أورا للقهوة', titleEn: 'Aura Coffee Campaign', descAr: 'بوسترات وتصاميم إعلانية بلمسة مستقبلية.', descEn: 'Futuristic campaign posters and product visuals.', cover: 'https://placehold.co/800x800/0D0D10/FF5500?text=AURA+Coffee', gallery: [], behanceUrl: '' },
-          { id: 'p8', cat: 'art', client: 'Qimma Group', year: '2025', titleAr: 'تصميم واجهة قمة العقارية', titleEn: 'Qimma Real Estate Direction', descAr: 'إدارة فنية وتصميم واجهة مستخدم بالتعاون مع فريق تطوير ويب.', descEn: 'Art direction and UI visual system in collaboration with web engineers.', cover: 'https://placehold.co/800x800/261710/FFDFD2?text=QIMMA+Web', gallery: [], behanceUrl: 'https://www.behance.net' }
+          { id: 'p1', scope: 'personal', cat: 'branding', client: 'KAF Roastery', year: '2026', titleAr: 'هوية محمصة كاف المختصة', titleEn: 'KAF Specialty Roastery Identity', descAr: 'هوية بصرية دافئة وعصرية لمحمصة قهوة مختصة تشمل الشعار والتغليف.', descEn: 'Warm futuristic brand identity and packaging system for a specialty coffee roastery.', cover: 'https://placehold.co/800x800/18181B/FF5500?text=KAF+Roastery', gallery: ['https://placehold.co/1200x800/09090B/FFDFD2?text=KAF+Guidelines'], behanceUrl: 'https://www.behance.net' },
+          { id: 'p2', scope: 'personal', cat: 'social', client: 'Veloce Wear', year: '2026', titleAr: 'حملة إطلاق فيلوتشي الرياضية', titleEn: 'Veloce Sportswear Launch', descAr: 'سلسلة تصاميم سوشيال ميديا ديناميكية لإطلاق كوليكشن الشتاء.', descEn: 'High-energy social media campaign creatives for Veloce winter launch.', cover: 'https://placehold.co/800x800/FF5500/FFFFFF?text=VELOCE+Campaign', gallery: [], behanceUrl: 'https://www.behance.net' },
+          { id: 'p3', scope: 'personal', cat: 'print', client: 'Athar Perfumes', year: '2025', titleAr: 'تغليف عطور أثر الفاخرة', titleEn: 'Athar Luxury Perfumes', descAr: 'تصميم عبوات عطور فاخرة بخطوط هندسية ولمسات نحاسية دافئة.', descEn: 'Luxury perfume packaging with minimal geometric typography.', cover: 'https://placehold.co/800x800/27272A/FFDFD2?text=ATHAR+Perfume', gallery: [], behanceUrl: 'https://www.behance.net' },
+          { id: 'p4', scope: 'personal', cat: 'motion', client: 'Mada Tech', year: '2025', titleAr: 'هوية متحركة لمؤتمر مدى', titleEn: 'Mada Tech Summit Motion', descAr: 'نظام بصري متحرك وشاشات عرض لمؤتمر التقنية والإبداع.', descEn: 'Kinetic brand visuals and stage motion graphics.', cover: 'https://placehold.co/800x800/111115/FF5500?text=MADA+Motion', gallery: [], behanceUrl: '' },
+          { id: 'p5', scope: 'collab', cat: 'photo', client: 'Noor Studio', year: '2025', titleAr: 'إدارة فنية وجلسة تصوير نور', titleEn: 'Noor Editorial Photoshoot', descAr: 'إخراج بصري كامل للجلسة التصويرية بالتعاون مع مصور منتجات متخصص.', descEn: 'Full art direction and commercial photography collaboration.', cover: 'https://placehold.co/800x800/3F2316/FFF6F1?text=NOOR+Photo', gallery: [], behanceUrl: 'https://www.behance.net' },
+          { id: 'p6', scope: 'personal', cat: 'branding', client: 'Ofoq Studio', year: '2025', titleAr: 'هوية استوديو أفق المعماري', titleEn: 'Ofoq Architecture Studio', descAr: 'هوية مينيمال مستوحاة من الخطوط المعمارية والظلال الدافئة.', descEn: 'Architectural minimal identity inspired by clean structural grids.', cover: 'https://placehold.co/800x800/1F1F23/FFDFD2?text=OFOQ+Studio', gallery: [], behanceUrl: 'https://www.behance.net' },
+          { id: 'p7', scope: 'collab', cat: 'montage', client: 'Aura Roasters', year: '2025', titleAr: 'إعلان فيديو ومونتاج أورا للقهوة', titleEn: 'Aura Commercial Film & Montage', descAr: 'إخراج فني ومونتاج فيلم إعلاني متكامل بالتعاون مع فريق الإنتاج.', descEn: 'Creative direction and commercial video montage production.', cover: 'https://placehold.co/800x800/0D0D10/FF5500?text=AURA+Video', gallery: [], behanceUrl: '' },
+          { id: 'p8', scope: 'collab', cat: 'web', client: 'Qimma Group', year: '2025', titleAr: 'تصميم وتطوير موقع قمة العقارية', titleEn: 'Qimma Real Estate Web Design', descAr: 'تصميم واجهة وتجربة مستخدم بالتعاون مع استوديو تطوير ويب.', descEn: 'Web design and UI/UX experience built in collaboration with web developers.', cover: 'https://placehold.co/800x800/261710/FFDFD2?text=QIMMA+Web', gallery: [], behanceUrl: 'https://www.behance.net' }
         ],
         shopItems: [
           { arTitle: 'باقة موك أبز الهوية البصرية', enTitle: 'Brand Identity Mockup Pack', price: '$29', descAr: '15 موك أب احترافي قابل للتعديل بضغطة زر.', descEn: '15 photorealistic PSD mockups ready in one click.', url: '' },
@@ -1533,11 +1707,13 @@
       const STORAGE_KEY = 'omar_portfolio_data_v1';
       const LEGACY_KEYS = ['omar_portfolio_v6'];
       const GH_CONFIG_KEY = 'omar_gh_config';
+      let activeScope = 'personal';
       let activeCat = 'all';
       let manualUploadBuffer = [];
       let orbitRafId = null;
       let orbitAngle = 0;
       let orbitPaused = false;
+      let sectionObserver = null;
 
       function mergeState(saved, keepDetected) {
         const base = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1656,6 +1832,9 @@
         return new Promise(resolve => {
           const reader = new FileReader();
           reader.onload = async e => {
+            if (file.type === 'image/svg+xml' || /\.svg$/i.test(file.name)) {
+              return resolve(e.target.result);
+            }
             const compressed = await compressDataUrl(e.target.result, maxW || 1400, quality || 0.82);
             resolve(compressed);
           };
@@ -1672,6 +1851,11 @@
         if (obj.avatar && Array.isArray(obj.avatar.orbitImages)) {
           for (let i = 0; i < obj.avatar.orbitImages.length; i++) {
             obj.avatar.orbitImages[i] = await compressDataUrl(obj.avatar.orbitImages[i], 520, 0.78);
+          }
+        }
+        if (Array.isArray(obj.services)) {
+          for (const sv of obj.services) {
+            if (sv.iconImg) sv.iconImg = await compressDataUrl(sv.iconImg, 256, 0.88);
           }
         }
         if (Array.isArray(obj.partners)) {
@@ -1697,6 +1881,36 @@
       }
 
       /* ----------------------------------------------------------------------
+         SECTION ENTRANCE CHOREOGRAPHY OBSERVER
+         ---------------------------------------------------------------------- */
+      function initSectionMotion() {
+        const targets = document.querySelectorAll('.sec-anim');
+        if (state.motion.sectionReveal === false || !('IntersectionObserver' in window)) {
+          targets.forEach(el => el.classList.add('in-view'));
+          return;
+        }
+
+        if (sectionObserver) sectionObserver.disconnect();
+        sectionObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              sectionObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+
+        targets.forEach(el => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
+            requestAnimationFrame(() => el.classList.add('in-view'));
+          } else {
+            sectionObserver.observe(el);
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
          RENDERING ENGINE
          ---------------------------------------------------------------------- */
       function applyThemeAndLang() {
@@ -1717,6 +1931,7 @@
 
         document.body.classList.toggle('motion-paused', state.motion.bgOrbs === false);
         document.body.classList.toggle('rings-hidden', state.motion.strokeRings === false);
+        document.body.classList.toggle('section-motion-off', state.motion.sectionReveal === false);
       }
 
       function applyFavicon() {
@@ -1877,8 +2092,8 @@
         $('about-avatar-img').src = state.avatar.image || DEFAULT_AVATAR_SVG;
         buildOrbitCards();
 
-        $('about-stats-grid').innerHTML = (state.stats || []).map(st => `
-          <div class="liquid-glass rounded-2xl p-3.5 text-center">
+        $('about-stats-grid').innerHTML = (state.stats || []).map((st, idx) => `
+          <div class="liquid-glass sec-anim anim-spring-pop rounded-2xl p-3.5 text-center" style="--anim-delay: ${180 + idx * 70}ms;">
             <div class="font-display text-xl sm:text-2xl font-extrabold text-accent" dir="ltr">${st.val}</div>
             <div class="text-xs text-soft mt-0.5">${isAr ? st.ar : st.en}</div>
           </div>
@@ -1911,7 +2126,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         SERVICES, SEAMLESS INFINITE PARTNERS MARQUEE (LOGO + NAME), & NETWORK
+         SERVICES (WITH CUSTOM ICONS), SEAMLESS INFINITE PARTNERS MARQUEE & NETWORK
          ---------------------------------------------------------------------- */
       function renderServicesPartnersNetwork() {
         const isAr = state.lang === 'ar';
@@ -1919,13 +2134,18 @@
         $('services-heading').textContent = isAr ? 'الخدمات الإبداعية' : 'Creative Services';
         $('services-sub').textContent = isAr ? 'حلول تصميم استراتيجية تبني حضوراً بصرياً قوياً ومتميزاً لعلامتك التجارية.' : 'Strategic design solutions crafted to elevate your brand presence.';
 
-        $('services-grid').innerHTML = (state.services || []).map(sv => `
-          <div class="liquid-glass spotlight-card rounded-3xl p-6 space-y-3 hover:-translate-y-1">
-            <div class="w-11 h-11 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center">${sv.icon || '✦'}</div>
-            <h3 class="font-display text-lg font-bold text-main">${isAr ? sv.arTitle : sv.enTitle}</h3>
-            <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? sv.arDesc : sv.enDesc}</p>
-          </div>
-        `).join('');
+        $('services-grid').innerHTML = (state.services || []).map((sv, idx) => {
+          const iconVisual = sv.iconImg
+            ? `<img src="${sv.iconImg}" alt="${isAr ? sv.arTitle : sv.enTitle}" class="w-7 h-7 object-contain" />`
+            : `<span>${sv.icon || '✦'}</span>`;
+          return `
+            <div class="liquid-glass spotlight-card sec-anim anim-flip-up rounded-3xl p-6 space-y-3 hover:-translate-y-1" style="--anim-delay: ${80 + idx * 85}ms;">
+              <div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center overflow-hidden p-2">${iconVisual}</div>
+              <h3 class="font-display text-lg font-bold text-main">${isAr ? sv.arTitle : sv.enTitle}</h3>
+              <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? sv.arDesc : sv.enDesc}</p>
+            </div>
+          `;
+        }).join('');
 
         $('integrated-badge').textContent = isAr ? '✦ باقة استوديو متكاملة' : '✦ All-in-One Studio Solution';
         $('integrated-title').textContent = isAr ? state.integratedCard.arTitle : state.integratedCard.enTitle;
@@ -1937,7 +2157,6 @@
         $('partners-heading').textContent = isAr ? 'شركاء النجاح' : 'Success Partners';
 
         const rawPartners = (state.partners && state.partners.length) ? state.partners : DEFAULT_STATE.partners;
-        // Repeat items enough times so a single track always exceeds 130vw (preventing any blank gap)
         const minItems = Math.max(12, rawPartners.length * 2);
         const expandedPartners = [];
         while (expandedPartners.length < minItems) {
@@ -1969,13 +2188,13 @@
         $('network-heading').textContent = isAr ? 'شبكة المبدعين' : 'Creative Network';
         $('network-sub').textContent = isAr ? 'مصورون ومطورو ويب واستوديوهات إنتاج أتعاون معهم شخصياً لتقديم تجربة متكاملة.' : 'Photographers, web developers, and studios I personally partner with.';
 
-        $('network-grid').innerHTML = (state.network || []).map(n => {
+        $('network-grid').innerHTML = (state.network || []).map((n, idx) => {
           const displayName = isAr ? n.name : (n.nameEn || n.name);
           const avatarHtml = n.photo
             ? `<img src="${n.photo}" alt="${displayName}" class="w-12 h-12 rounded-2xl object-cover border border-[var(--brand-orange)]/45 shrink-0" />`
             : `<div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent font-display font-bold text-lg flex items-center justify-center shrink-0">${n.icon || displayName.slice(0, 2)}</div>`;
           return `
-            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" class="liquid-glass spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--brand-orange)] hover:-translate-y-1 group">
+            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" class="liquid-glass spotlight-card sec-anim anim-spring-pop rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-[var(--brand-orange)] hover:-translate-y-1 group" style="--anim-delay: ${80 + idx * 80}ms;">
               <div class="flex items-start justify-between gap-2">
                 ${avatarHtml}
                 <span class="text-xs text-muted group-hover:text-accent transition">↗</span>
@@ -1991,15 +2210,53 @@
       }
 
       /* ----------------------------------------------------------------------
-         PROJECTS: FIXED 1:1 SQUARE COVERS + 2-COLUMN MOBILE BEHANCE LAYOUT
+         PROJECTS: DUAL SCOPE (PERSONAL vs COLLABS) + DYNAMIC FILTERS + 1:1 GRID
          ---------------------------------------------------------------------- */
       function renderProjects() {
         const isAr = state.lang === 'ar';
         $('projects-kicker').textContent = isAr ? 'معرض الأعمال' : 'Selected Works';
         $('projects-heading').textContent = isAr ? 'المشاريع' : 'Projects';
-        $('projects-sub').textContent = isAr ? 'مختارات من الهويات البصرية والحملات الإعلانية ومشاريع الإدارة الفنية.' : 'A curated showcase of brand identities, campaigns, and art direction.';
+        $('projects-sub').textContent = isAr
+          ? (activeScope === 'collab'
+              ? 'مشاريع إبداعية مشتركة (تصوير، مواقع، مونتاج وإنتاج) نُفّذت بالتعاون مع شركائي وتحت إشرافي الفني.'
+              : 'مختارات من الهويات البصرية والحملات الإعلانية والتصاميم المنفذة شخصياً.')
+          : (activeScope === 'collab'
+              ? 'Collaborative works (web design, photography, video montage & 3D) directed with trusted partners.'
+              : 'A curated showcase of personal brand identities, campaigns, and visual designs.');
 
-        $('project-filters').innerHTML = CATEGORIES.map(c => `
+        const allProjects = state.projects || [];
+        const personalCount = allProjects.filter(p => (p.scope || 'personal') === 'personal').length;
+        const collabCount = allProjects.filter(p => p.scope === 'collab').length;
+
+        const scopes = [
+          { id: 'personal', ar: 'مشاريعي الخاصة', en: 'Personal Works', count: personalCount },
+          { id: 'collab', ar: 'مشاريع مشتركة (Collabs)', en: 'Collaborative Works', count: collabCount }
+        ];
+
+        const scopeWrap = $('project-scope-switcher');
+        scopeWrap.innerHTML = scopes.map(sc => `
+          <button type="button" data-scope="${sc.id}" class="scope-pill ${activeScope === sc.id ? 'active' : ''}">
+            <span>${isAr ? sc.ar : sc.en}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] ${activeScope === sc.id ? 'bg-white/20 text-white' : 'bg-white/10 text-muted'}">${sc.count}</span>
+          </button>
+        `).join('');
+
+        scopeWrap.querySelectorAll('.scope-pill').forEach(btn => {
+          btn.addEventListener('click', () => {
+            if (activeScope !== btn.dataset.scope) {
+              activeScope = btn.dataset.scope;
+              activeCat = 'all';
+              renderProjects();
+              bindSpotlights();
+              initSectionMotion();
+            }
+          });
+        });
+
+        const currentCats = getCategoriesForScope(activeScope);
+        if (!currentCats.some(c => c.id === activeCat)) activeCat = 'all';
+
+        $('project-filters').innerHTML = currentCats.map(c => `
           <button type="button" data-cat="${c.id}" class="filter-pill ${activeCat === c.id ? 'active' : ''} liquid-btn px-4 py-2 rounded-xl text-xs font-semibold">
             ${isAr ? c.ar : c.en}
           </button>
@@ -2009,20 +2266,33 @@
           btn.addEventListener('click', () => {
             activeCat = btn.dataset.cat;
             renderProjects();
+            bindSpotlights();
+            initSectionMotion();
           });
         });
 
-        const filtered = (state.projects || []).filter(p => activeCat === 'all' || p.cat === activeCat);
-        $('projects-grid').innerHTML = filtered.map(p => {
-          const catObj = CATEGORIES.find(c => c.id === p.cat) || CATEGORIES[0];
+        const scopedProjects = allProjects.filter(p => (p.scope || 'personal') === activeScope);
+        const filtered = scopedProjects.filter(p => activeCat === 'all' || p.cat === activeCat);
+
+        if (!filtered.length) {
+          $('projects-grid').innerHTML = `
+            <div class="col-span-full liquid-glass rounded-3xl p-10 text-center space-y-2">
+              <div class="text-2xl text-accent">✦</div>
+              <p class="text-sm font-bold text-main">${isAr ? 'لا توجد مشاريع في هذا التصنيف حالياً' : 'No projects in this category yet'}</p>
+              <p class="text-xs text-muted">${isAr ? 'يمكنك إضافة مشاريع جديدة من لوحة التحكم وتحديد قسمها وتصنيفها.' : 'Add new projects from the dashboard and assign their scope & category.'}</p>
+            </div>
+          `;
+          return;
+        }
+
+        $('projects-grid').innerHTML = filtered.map((p, idx) => {
+          const catObj = findCategoryObj(p.cat, p.scope || 'personal');
           const metaLine = [p.client, p.year].filter(Boolean).join(' • ');
           return `
-            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col">
-              <!-- Fixed 1:1 Square Cover Aspect Ratio on Both Mobile and Desktop -->
+            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card sec-anim anim-shutter-zoom rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col" style="--anim-delay: ${(idx % 8) * 60}ms;">
               <div class="w-full aspect-square overflow-hidden bg-black/30 shrink-0">
                 <img src="${p.cover || 'https://placehold.co/800x800/18181B/FF5500?text=Project'}" alt="${p.titleAr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
-              <!-- Structured Info Footer (Makes Card Slightly Taller & Clean on 2-Col Mobile) -->
               <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between gap-1.5">
                 <div class="space-y-1">
                   <span class="inline-block text-[10px] sm:text-[11px] font-bold text-accent">${isAr ? catObj.ar : catObj.en}</span>
@@ -2043,7 +2313,7 @@
         const p = (state.projects || []).find(x => x.id === id);
         if (!p) return;
         const isAr = state.lang === 'ar';
-        const catObj = CATEGORIES.find(c => c.id === p.cat) || CATEGORIES[0];
+        const catObj = findCategoryObj(p.cat, p.scope || 'personal');
         $('pm-category').textContent = isAr ? catObj.ar : catObj.en;
         $('pm-title').textContent = isAr ? p.titleAr : (p.titleEn || p.titleAr);
         $('pm-desc').textContent = isAr ? (p.descAr || '') : (p.descEn || p.descAr || '');
@@ -2063,11 +2333,11 @@
         $('shop-heading').textContent = isAr ? 'المتجر' : 'Store';
 
         const waNum = (state.socials.whatsapp || '').replace(/[^\d]/g, '');
-        $('shop-grid').innerHTML = (state.shopItems || []).map(item => {
+        $('shop-grid').innerHTML = (state.shopItems || []).map((item, idx) => {
           const title = isAr ? item.arTitle : (item.enTitle || item.arTitle);
           const href = item.url || (waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent((isAr ? 'أرغب في طلب: ' : 'I want to order: ') + title)}` : '#sec-contact');
           return `
-            <div class="liquid-glass spotlight-card rounded-3xl p-6 flex flex-col justify-between gap-4">
+            <div class="liquid-glass spotlight-card sec-anim anim-tilt-lift rounded-3xl p-6 flex flex-col justify-between gap-4" style="--anim-delay: ${80 + idx * 90}ms;">
               <div class="space-y-2">
                 <div class="flex items-center justify-between gap-2">
                   <h3 class="font-display font-bold text-lg text-main">${title}</h3>
@@ -2166,6 +2436,7 @@
         renderShopAndContact();
         applySectionsOrder();
         bindSpotlights();
+        initSectionMotion();
       }
 
       /* ----------------------------------------------------------------------
@@ -2339,6 +2610,16 @@
         else badge.textContent = 'المقاس المثالي: 3000 × 1000 px';
       }
 
+      function syncScopeCategorySelect(scopeSelectId, catSelectId, selectedCat) {
+        const scopeEl = $(scopeSelectId);
+        const catEl = $(catSelectId);
+        if (!scopeEl || !catEl) return;
+        const cats = getCategoriesForScope(scopeEl.value).filter(c => c.id !== 'all');
+        catEl.innerHTML = cats.map(c =>
+          `<option value="${c.id}" ${c.id === selectedCat ? 'selected' : ''}>${c.ar} / ${c.en}</option>`
+        ).join('');
+      }
+
       function populateFontSelects() {
         const customOpts = (state.typography.customFonts || []).map(cf => ({
           label: `★ ${cf.name} (خط مرفوع)`,
@@ -2395,6 +2676,7 @@
 
         $('chk-mot-rings').checked = !!state.motion.strokeRings;
         $('chk-mot-orbs').checked = !!state.motion.bgOrbs;
+        $('chk-mot-sections').checked = state.motion.sectionReveal !== false;
 
         $('inp-bio-ar').value = state.profile.bioAr || '';
         $('inp-bio-en').value = state.profile.bioEn || '';
@@ -2424,6 +2706,10 @@
         $('gh-token').value = gh.token || '';
 
         $('behance-bookmarklet-btn').href = 'javascript:' + encodeURIComponent(BEHANCE_EXTRACTOR_JS);
+
+        syncScopeCategorySelect('bh-scope', 'bh-cat');
+        syncScopeCategorySelect('url-scope', 'url-cat');
+        syncScopeCategorySelect('man-scope', 'man-cat');
 
         renderDashLists();
       }
@@ -2486,6 +2772,37 @@
           </label>
         `).join('');
 
+        // Dynamic Creative Services (Add / Delete / Reorder / Upload Icon)
+        $('dash-services-list').innerHTML = (state.services || []).map((sv, i) => `
+          <div class="p-3 rounded-xl bg-black/20 border border-glass space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent flex items-center justify-center overflow-hidden p-1.5 shrink-0">
+                  ${sv.iconImg ? `<img src="${sv.iconImg}" alt="" class="w-full h-full object-contain" />` : `<span class="text-base">${sv.icon || '✦'}</span>`}
+                </div>
+                <label class="liquid-btn px-2.5 py-1 rounded-lg text-[11px] cursor-pointer">
+                  رفع أيقونة
+                  <input type="file" accept="image/*,.svg" data-sv-file="${i}" class="hidden" />
+                </label>
+                ${sv.iconImg ? `<button type="button" data-sv-clear-icon="${i}" class="text-[11px] text-muted hover:text-red-400">حذف الأيقونة</button>` : ''}
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" data-sv-up="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↑</button>
+                <button type="button" data-sv-dn="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↓</button>
+                <button type="button" data-sv-del="${i}" class="text-red-400 px-1.5 text-xs font-bold" title="حذف الخدمة">✕</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+              <input type="text" value="${sv.arTitle || ''}" data-sv-f="arTitle" data-sv-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="عنوان الخدمة (عربي)" />
+              <input type="text" dir="ltr" value="${sv.enTitle || ''}" data-sv-f="enTitle" data-sv-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="Service Title (EN)" />
+              <input type="text" value="${sv.icon || ''}" data-sv-f="icon" data-sv-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="رمز بديل (مثلاً ✦ أو 🎨)" />
+              <input type="url" dir="ltr" value="${sv.iconImg && !sv.iconImg.startsWith('data:') ? sv.iconImg : ''}" data-sv-icon-url="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="أو رابط أيقونة مباشر..." />
+            </div>
+            <textarea rows="2" data-sv-f="arDesc" data-sv-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="وصف الخدمة (عربي)">${sv.arDesc || ''}</textarea>
+            <textarea rows="2" dir="ltr" data-sv-f="enDesc" data-sv-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="Service Description (EN)">${sv.enDesc || ''}</textarea>
+          </div>
+        `).join('');
+
         // Success Partners (Name + Logo Upload / URL + Display Mode)
         $('dash-partners-list').innerHTML = (state.partners || []).map((p, i) => `
           <div class="p-3 rounded-xl bg-black/20 border border-glass space-y-2">
@@ -2540,20 +2857,35 @@
           </div>
         `).join('');
 
-        // Projects
-        $('dash-projects-list').innerHTML = (state.projects || []).map((p, i) => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-black/20 border border-glass text-xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <img src="${p.cover || ''}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-black/40" />
-              <div class="truncate font-semibold">${p.titleAr}</div>
+        // Projects (with Scope & Category Selectors)
+        $('dash-projects-list').innerHTML = (state.projects || []).map((p, i) => {
+          const pScope = p.scope || 'personal';
+          const catOpts = getCategoriesForScope(pScope).filter(c => c.id !== 'all');
+          return `
+            <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <img src="${p.cover || ''}" alt="" class="w-10 h-10 rounded-lg object-cover shrink-0 bg-black/40" />
+                  <div class="truncate font-semibold">${p.titleAr}</div>
+                </div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-pr-up="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↑</button>
+                  <button type="button" data-pr-dn="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↓</button>
+                  <button type="button" data-pr-del="${i}" class="text-red-400 px-2 py-1 text-xs font-bold">✕</button>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <select data-pr-scope="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px]">
+                  <option value="personal" ${pScope === 'personal' ? 'selected' : ''}>مشاريعي الخاصة</option>
+                  <option value="collab" ${pScope === 'collab' ? 'selected' : ''}>مشاريع مشتركة (Collabs)</option>
+                </select>
+                <select data-pr-cat="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px]">
+                  ${catOpts.map(c => `<option value="${c.id}" ${p.cat === c.id ? 'selected' : ''}>${c.ar}</option>`).join('')}
+                </select>
+              </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" data-pr-up="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↑</button>
-              <button type="button" data-pr-dn="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↓</button>
-              <button type="button" data-pr-del="${i}" class="text-red-400 px-2 py-1 text-xs font-bold">✕</button>
-            </div>
-          </div>
-        `).join('');
+          `;
+        }).join('');
 
         // Shop
         $('dash-shop-list').innerHTML = (state.shopItems || []).map((s, i) => `
@@ -2592,59 +2924,107 @@
         document.querySelectorAll('[data-sec-up]').forEach(el => el.onclick = () => { const i = +el.dataset.secUp; if (i > 0) { [state.sectionsOrder[i - 1], state.sectionsOrder[i]] = [state.sectionsOrder[i], state.sectionsOrder[i - 1]]; saveState(); applySectionsOrder(); renderDashLists(); } });
         document.querySelectorAll('[data-sec-dn]').forEach(el => el.onclick = () => { const i = +el.dataset.secDn; if (i < state.sectionsOrder.length - 1) { [state.sectionsOrder[i + 1], state.sectionsOrder[i]] = [state.sectionsOrder[i], state.sectionsOrder[i + 1]]; saveState(); applySectionsOrder(); renderDashLists(); } });
 
-        document.querySelectorAll('[data-st-val]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stVal].val = el.value; saveState(); renderAbout(); });
-        document.querySelectorAll('[data-st-ar]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stAr].ar = el.value; saveState(); renderAbout(); });
-        document.querySelectorAll('[data-st-en]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stEn].en = el.value; saveState(); renderAbout(); });
-        document.querySelectorAll('[data-st-del]').forEach(el => el.onclick = () => { state.stats.splice(+el.dataset.stDel, 1); saveState(); renderAbout(); renderDashLists(); });
+        document.querySelectorAll('[data-st-val]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stVal].val = el.value; saveState(); renderAbout(); initSectionMotion(); });
+        document.querySelectorAll('[data-st-ar]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stAr].ar = el.value; saveState(); renderAbout(); initSectionMotion(); });
+        document.querySelectorAll('[data-st-en]').forEach(el => el.oninput = () => { state.stats[+el.dataset.stEn].en = el.value; saveState(); renderAbout(); initSectionMotion(); });
+        document.querySelectorAll('[data-st-del]').forEach(el => el.onclick = () => { state.stats.splice(+el.dataset.stDel, 1); saveState(); renderAbout(); renderDashLists(); initSectionMotion(); });
 
-        document.querySelectorAll('[data-sw-chk]').forEach(el => el.onchange = () => { state.software[+el.dataset.swChk].active = el.checked; saveState(); renderAbout(); });
-        document.querySelectorAll('[data-ai-chk]').forEach(el => el.onchange = () => { state.aiTools[+el.dataset.aiChk].active = el.checked; saveState(); renderAbout(); });
+        document.querySelectorAll('[data-sw-chk]').forEach(el => el.onchange = () => { state.software[+el.dataset.swChk].active = el.checked; saveState(); renderAbout(); initSectionMotion(); });
+        document.querySelectorAll('[data-ai-chk]').forEach(el => el.onchange = () => { state.aiTools[+el.dataset.aiChk].active = el.checked; saveState(); renderAbout(); initSectionMotion(); });
 
-        document.querySelectorAll('[data-pt-name]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptName].name = el.value; saveState(); renderServicesPartnersNetwork(); });
-        document.querySelectorAll('[data-pt-sub]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptSub].sub = el.value; saveState(); renderServicesPartnersNetwork(); });
-        document.querySelectorAll('[data-pt-mode]').forEach(el => el.onchange = () => { state.partners[+el.dataset.ptMode].displayMode = el.value; saveState(); renderServicesPartnersNetwork(); });
+        // Creative Services Bindings
+        document.querySelectorAll('[data-sv-f]').forEach(el => el.oninput = () => {
+          state.services[+el.dataset.svI][el.dataset.svF] = el.value;
+          saveState(); renderServicesPartnersNetwork(); initSectionMotion();
+        });
+        document.querySelectorAll('[data-sv-file]').forEach(el => el.onchange = async () => {
+          const f = el.files[0]; if (!f) return;
+          state.services[+el.dataset.svFile].iconImg = await readFileCompressed(f, 256, 0.88);
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          showToast('تم رفع أيقونة الخدمة بنجاح');
+        });
+        document.querySelectorAll('[data-sv-icon-url]').forEach(el => el.oninput = () => {
+          state.services[+el.dataset.svIconUrl].iconImg = el.value.trim();
+          saveState(); renderServicesPartnersNetwork(); initSectionMotion();
+        });
+        document.querySelectorAll('[data-sv-clear-icon]').forEach(el => el.onclick = () => {
+          state.services[+el.dataset.svClearIcon].iconImg = '';
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+        });
+        document.querySelectorAll('[data-sv-up]').forEach(el => el.onclick = () => {
+          const i = +el.dataset.svUp;
+          if (i > 0) { [state.services[i - 1], state.services[i]] = [state.services[i], state.services[i - 1]]; saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); }
+        });
+        document.querySelectorAll('[data-sv-dn]').forEach(el => el.onclick = () => {
+          const i = +el.dataset.svDn;
+          if (i < state.services.length - 1) { [state.services[i + 1], state.services[i]] = [state.services[i], state.services[i + 1]]; saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); }
+        });
+        document.querySelectorAll('[data-sv-del]').forEach(el => el.onclick = () => {
+          state.services.splice(+el.dataset.svDel, 1);
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+          showToast('تم حذف الخدمة');
+        });
+
+        document.querySelectorAll('[data-pt-name]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptName].name = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+        document.querySelectorAll('[data-pt-sub]').forEach(el => el.oninput = () => { state.partners[+el.dataset.ptSub].sub = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+        document.querySelectorAll('[data-pt-mode]').forEach(el => el.onchange = () => { state.partners[+el.dataset.ptMode].displayMode = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
         document.querySelectorAll('[data-pt-file]').forEach(el => el.onchange = async () => {
           const f = el.files[0]; if (!f) return;
           const idx = +el.dataset.ptFile;
           state.partners[idx].logo = await readFileCompressed(f, 360, 0.86);
           if (!state.partners[idx].displayMode) state.partners[idx].displayMode = 'both';
-          saveState(); renderServicesPartnersNetwork(); renderDashLists();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
         });
         document.querySelectorAll('[data-pt-url]').forEach(el => el.oninput = () => {
           const idx = +el.dataset.ptUrl;
           state.partners[idx].logo = el.value.trim();
-          saveState(); renderServicesPartnersNetwork();
+          saveState(); renderServicesPartnersNetwork(); initSectionMotion();
         });
         document.querySelectorAll('[data-pt-clear-logo]').forEach(el => el.onclick = () => {
           state.partners[+el.dataset.ptClearLogo].logo = '';
-          saveState(); renderServicesPartnersNetwork(); renderDashLists();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
         });
-        document.querySelectorAll('[data-pt-del]').forEach(el => el.onclick = () => { state.partners.splice(+el.dataset.ptDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); });
+        document.querySelectorAll('[data-pt-del]').forEach(el => el.onclick = () => { state.partners.splice(+el.dataset.ptDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); });
 
-        document.querySelectorAll('[data-net-f]').forEach(el => el.oninput = () => { state.network[+el.dataset.netI][el.dataset.netF] = el.value; saveState(); renderServicesPartnersNetwork(); });
+        document.querySelectorAll('[data-net-f]').forEach(el => el.oninput = () => { state.network[+el.dataset.netI][el.dataset.netF] = el.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
         document.querySelectorAll('[data-net-file]').forEach(el => el.onchange = async () => {
           const f = el.files[0]; if (!f) return;
           const idx = +el.dataset.netFile;
           state.network[idx].photo = await readFileCompressed(f, 320, 0.84);
-          saveState(); renderServicesPartnersNetwork(); renderDashLists();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
           showToast('تم رفع صورة المبدع بنجاح');
         });
         document.querySelectorAll('[data-net-photo-url]').forEach(el => el.oninput = () => {
           state.network[+el.dataset.netPhotoUrl].photo = el.value.trim();
-          saveState(); renderServicesPartnersNetwork();
+          saveState(); renderServicesPartnersNetwork(); initSectionMotion();
         });
         document.querySelectorAll('[data-net-clear-photo]').forEach(el => el.onclick = () => {
           state.network[+el.dataset.netClearPhoto].photo = '';
-          saveState(); renderServicesPartnersNetwork(); renderDashLists();
+          saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
         });
-        document.querySelectorAll('[data-net-del]').forEach(el => el.onclick = () => { state.network.splice(+el.dataset.netDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); });
+        document.querySelectorAll('[data-net-del]').forEach(el => el.onclick = () => { state.network.splice(+el.dataset.netDel, 1); saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion(); });
 
-        document.querySelectorAll('[data-pr-up]').forEach(el => el.onclick = () => { const i = +el.dataset.prUp; if (i > 0) { [state.projects[i - 1], state.projects[i]] = [state.projects[i], state.projects[i - 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); } });
-        document.querySelectorAll('[data-pr-dn]').forEach(el => el.onclick = () => { const i = +el.dataset.prDn; if (i < state.projects.length - 1) { [state.projects[i + 1], state.projects[i]] = [state.projects[i], state.projects[i + 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); } });
-        document.querySelectorAll('[data-pr-del]').forEach(el => el.onclick = () => { state.projects.splice(+el.dataset.prDel, 1); saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); });
+        // Projects Scope & Category Reassignment
+        document.querySelectorAll('[data-pr-up]').forEach(el => el.onclick = () => { const i = +el.dataset.prUp; if (i > 0) { [state.projects[i - 1], state.projects[i]] = [state.projects[i], state.projects[i - 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); } });
+        document.querySelectorAll('[data-pr-dn]').forEach(el => el.onclick = () => { const i = +el.dataset.prDn; if (i < state.projects.length - 1) { [state.projects[i + 1], state.projects[i]] = [state.projects[i], state.projects[i + 1]]; saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); } });
+        document.querySelectorAll('[data-pr-del]').forEach(el => el.onclick = () => { state.projects.splice(+el.dataset.prDel, 1); saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion(); });
+        document.querySelectorAll('[data-pr-scope]').forEach(el => el.onchange = () => {
+          const idx = +el.dataset.prScope;
+          const newScope = el.value;
+          state.projects[idx].scope = newScope;
+          const validCats = getCategoriesForScope(newScope).filter(c => c.id !== 'all');
+          if (!validCats.some(c => c.id === state.projects[idx].cat)) {
+            state.projects[idx].cat = validCats[0].id;
+          }
+          saveState(); renderProjects(); renderDashLists(); initSectionMotion();
+        });
+        document.querySelectorAll('[data-pr-cat]').forEach(el => el.onchange = () => {
+          state.projects[+el.dataset.prCat].cat = el.value;
+          saveState(); renderProjects(); initSectionMotion();
+        });
 
-        document.querySelectorAll('[data-sh-f]').forEach(el => el.oninput = () => { state.shopItems[+el.dataset.shI][el.dataset.shF] = el.value; saveState(); renderShopAndContact(); });
-        document.querySelectorAll('[data-sh-del]').forEach(el => el.onclick = () => { state.shopItems.splice(+el.dataset.shDel, 1); saveState(); renderShopAndContact(); renderDashLists(); });
+        document.querySelectorAll('[data-sh-f]').forEach(el => el.oninput = () => { state.shopItems[+el.dataset.shI][el.dataset.shF] = el.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+        document.querySelectorAll('[data-sh-del]').forEach(el => el.onclick = () => { state.shopItems.splice(+el.dataset.shDel, 1); saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion(); });
       }
 
       function openDashboard() {
@@ -2868,15 +3248,16 @@
 
       on('chk-mot-rings', 'change', e => { state.motion.strokeRings = e.target.checked; saveState(); applyThemeAndLang(); });
       on('chk-mot-orbs', 'change', e => { state.motion.bgOrbs = e.target.checked; saveState(); applyThemeAndLang(); });
+      on('chk-mot-sections', 'change', e => { state.motion.sectionReveal = e.target.checked; saveState(); applyThemeAndLang(); initSectionMotion(); });
 
-      on('inp-bio-ar', 'input', e => { state.profile.bioAr = e.target.value; saveState(); renderAbout(); });
-      on('inp-bio-en', 'input', e => { state.profile.bioEn = e.target.value; saveState(); renderAbout(); });
+      on('inp-bio-ar', 'input', e => { state.profile.bioAr = e.target.value; saveState(); renderAbout(); initSectionMotion(); });
+      on('inp-bio-en', 'input', e => { state.profile.bioEn = e.target.value; saveState(); renderAbout(); initSectionMotion(); });
       on('inp-avatar-img', 'change', async e => {
         const f = e.target.files[0]; if (!f) return;
         state.avatar.image = await readFileCompressed(f, 950, 0.84);
-        saveState(); renderAbout(); showToast('تم تحديث الأفاتار بنجاح');
+        saveState(); renderAbout(); initSectionMotion(); showToast('تم تحديث الأفاتار بنجاح');
       });
-      on('btn-clear-avatar', 'click', () => { state.avatar.image = ''; saveState(); renderAbout(); });
+      on('btn-clear-avatar', 'click', () => { state.avatar.image = ''; saveState(); renderAbout(); initSectionMotion(); });
       on('inp-orbit-imgs', 'change', async e => {
         const files = Array.from(e.target.files || []);
         const imgs = [];
@@ -2886,35 +3267,54 @@
       });
       on('btn-clear-orbit', 'click', () => { state.avatar.orbitImages = []; saveState(); buildOrbitCards(); });
 
-      on('btn-add-stat', 'click', () => { state.stats.push({ val: '+10', ar: 'إنجاز جديد', en: 'New Stat' }); saveState(); renderAbout(); renderDashLists(); });
+      on('btn-add-stat', 'click', () => { state.stats.push({ val: '+10', ar: 'إنجاز جديد', en: 'New Stat' }); saveState(); renderAbout(); renderDashLists(); initSectionMotion(); });
       on('btn-add-software', 'click', () => {
         const v = ($('inp-new-software').value || '').trim(); if (!v) return;
         state.software.push({ name: v, code: v.slice(0, 2), active: true });
-        $('inp-new-software').value = ''; saveState(); renderAbout(); renderDashLists();
+        $('inp-new-software').value = ''; saveState(); renderAbout(); renderDashLists(); initSectionMotion();
       });
       on('btn-add-ai', 'click', () => {
         const v = ($('inp-new-ai').value || '').trim(); if (!v) return;
         state.aiTools.push({ name: v, active: true });
-        $('inp-new-ai').value = ''; saveState(); renderAbout(); renderDashLists();
+        $('inp-new-ai').value = ''; saveState(); renderAbout(); renderDashLists(); initSectionMotion();
       });
 
-      on('inp-int-title-ar', 'input', e => { state.integratedCard.arTitle = e.target.value; saveState(); renderServicesPartnersNetwork(); });
-      on('inp-int-title-en', 'input', e => { state.integratedCard.enTitle = e.target.value; saveState(); renderServicesPartnersNetwork(); });
-      on('inp-int-desc-ar', 'input', e => { state.integratedCard.arDesc = e.target.value; saveState(); renderServicesPartnersNetwork(); });
-      on('inp-int-desc-en', 'input', e => { state.integratedCard.enDesc = e.target.value; saveState(); renderServicesPartnersNetwork(); });
+      // Dynamic Services Add Button
+      on('btn-add-service', 'click', () => {
+        state.services.push({
+          icon: '✦',
+          iconImg: '',
+          arTitle: 'خدمة إبداعية جديدة',
+          enTitle: 'New Creative Service',
+          arDesc: 'وصف مختصر للخدمة الإبداعية وما تقدمه للعميل.',
+          enDesc: 'Short description of the creative service.'
+        });
+        saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
+        showToast('تمت إضافة خدمة جديدة');
+      });
+
+      on('inp-int-title-ar', 'input', e => { state.integratedCard.arTitle = e.target.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+      on('inp-int-title-en', 'input', e => { state.integratedCard.enTitle = e.target.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+      on('inp-int-desc-ar', 'input', e => { state.integratedCard.arDesc = e.target.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
+      on('inp-int-desc-en', 'input', e => { state.integratedCard.enDesc = e.target.value; saveState(); renderServicesPartnersNetwork(); initSectionMotion(); });
 
       on('btn-add-partner', 'click', () => {
         state.partners.push({ name: 'New Brand', sub: 'Cairo', logo: '', displayMode: 'both' });
-        saveState(); renderServicesPartnersNetwork(); renderDashLists();
+        saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
       });
       on('btn-add-network', 'click', () => {
         state.network.push({ name: 'شريك جديد', nameEn: 'New Partner', roleAr: 'تخصص إبداعي', roleEn: 'Creative Role', countryAr: 'مصر', countryEn: 'Egypt', url: 'https://behance.net', photo: '', icon: '✦' });
-        saveState(); renderServicesPartnersNetwork(); renderDashLists();
+        saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
       });
       on('btn-add-shop', 'click', () => {
         state.shopItems.push({ arTitle: 'منتج رقمي جديد', enTitle: 'New Product', price: '$15', descAr: 'وصف مختصر للمنتج.', descEn: 'Short product description.', url: '' });
-        saveState(); renderShopAndContact(); renderDashLists();
+        saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion();
       });
+
+      // Scope <-> Category Sync for Project Importers
+      on('bh-scope', 'change', () => syncScopeCategorySelect('bh-scope', 'bh-cat'));
+      on('url-scope', 'change', () => syncScopeCategorySelect('url-scope', 'url-cat'));
+      on('man-scope', 'change', () => syncScopeCategorySelect('man-scope', 'man-cat'));
 
       // Upgraded Behance Importer Validation & Preview
       on('btn-copy-extractor', 'click', () => {
@@ -2958,6 +3358,7 @@
 
           state.projects.unshift({
             id: 'bh_' + Date.now(),
+            scope: $('bh-scope').value || 'personal',
             cat: $('bh-cat').value || 'branding',
             client: 'Behance',
             year: String(new Date().getFullYear()),
@@ -2972,7 +3373,7 @@
           $('bh-paste-input').value = '';
           $('bh-override-title').value = '';
           $('bh-preview-badge').classList.add('hidden');
-          saveState(); renderProjects(); buildOrbitCards(); renderDashLists();
+          saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion();
           showToast(`تم استيراد المشروع بنجاح (${imgs.length} صورة)!`);
         } catch (e) {
           showToast('تأكد من لصق كود JSON الصحيح المنسوخ من بيهانس');
@@ -2989,6 +3390,7 @@
         }
         state.projects.unshift({
           id: 'url_' + Date.now(),
+          scope: $('url-scope').value || 'personal',
           cat: $('url-cat').value || 'branding',
           client: '',
           year: String(new Date().getFullYear()),
@@ -3001,7 +3403,7 @@
           behanceUrl: ($('url-behance-link').value || '').trim()
         });
         $('url-title-ar').value = ''; $('url-title-en').value = ''; $('url-desc-ar').value = ''; $('url-images-list').value = ''; $('url-behance-link').value = '';
-        saveState(); renderProjects(); buildOrbitCards(); renderDashLists();
+        saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion();
         showToast('تم إضافة المشروع بالروابط بنجاح (0 KB)');
       });
 
@@ -3021,6 +3423,7 @@
         }
         state.projects.unshift({
           id: 'man_' + Date.now(),
+          scope: $('man-scope').value || 'personal',
           cat: $('man-cat').value || 'branding',
           client: '',
           year: String(new Date().getFullYear()),
@@ -3034,13 +3437,13 @@
         });
         manualUploadBuffer = [];
         $('man-title-ar').value = ''; $('man-title-en').value = ''; $('man-desc-ar').value = ''; $('man-behance-url').value = ''; $('man-images-preview').innerHTML = '';
-        saveState(); renderProjects(); buildOrbitCards(); renderDashLists();
+        saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion();
         showToast('تم حفظ وإضافة المشروع بنجاح!');
       });
 
       // Socials, Security, GitHub & Export
       ['whatsapp', 'email', 'behance', 'linkedin', 'instagram', 'pinterest'].forEach(k => {
-        on('soc-' + k, 'input', e => { state.socials[k] = e.target.value.trim(); saveState(); renderShopAndContact(); });
+        on('soc-' + k, 'input', e => { state.socials[k] = e.target.value.trim(); saveState(); renderShopAndContact(); initSectionMotion(); });
       });
       on('inp-sec-email', 'input', e => { state.security.adminEmail = e.target.value.trim(); saveState(); });
       on('chk-sec-shortcuts', 'change', e => { state.security.enableShortcuts = e.target.checked; saveState(); });
