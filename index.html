@@ -84,6 +84,9 @@
     html {
       scroll-behavior: smooth;
       font-size: calc(16px * var(--body-scale));
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     /* 24-Inch & 2K Monitor Scaling (+10% to +12% balanced scale & wider container) */
@@ -98,12 +101,23 @@
 
     body {
       margin: 0;
+      width: 100%;
+      max-width: 100%;
       min-height: 100vh;
       font-family: var(--font-body);
       background-color: var(--bg-base);
       color: var(--text-main);
-      overflow-x: hidden;
+      overflow-x: clip;
       transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    main,
+    main > section,
+    header,
+    footer {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     /* ========================================================================
@@ -114,7 +128,7 @@
     }
 
     #hero-title, h1 {
-      font-size: calc(clamp(3.15rem, 6.2vw, 5.5rem) * var(--heading-scale)) !important;
+      font-size: calc(clamp(2.35rem, 6.2vw, 5.5rem) * var(--heading-scale)) !important;
       line-height: 1.24 !important;
       letter-spacing: -0.02em;
     }
@@ -279,12 +293,9 @@
       transform: translate3d(-44px, 0, 0) scale(0.96);
       transition: opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1), transform 0.84s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    /* 3. Services: 3D Perspective Card Flip-Up */
-    .anim-flip-up {
-      transform: perspective(900px) rotateX(15deg) translate3d(0, 38px, 0) scale(0.96);
-      transform-origin: bottom center;
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+    @media (max-width: 767px) {
+      .anim-slide-start { transform: translate3d(18px, 0, 0) scale(0.97); }
+      .anim-slide-end { transform: translate3d(-18px, 0, 0) scale(0.97); }
     }
 
     /* 4. Partners: Horizontal Curtain Unfold */
@@ -450,7 +461,7 @@
     @keyframes tickerMoveRtl { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
 
     /* ========================================================================
-       HERO COVER (3:1 / 16:9 / AUTO)
+       HERO COVER (3:1 / 16:9 / AUTO — FULL-FILL STACKED MOBILE FIX)
        ======================================================================== */
     .hero-cover {
       position: relative;
@@ -465,16 +476,39 @@
     @media (min-width: 1024px) {
       .hero-mode-3-1 { aspect-ratio: 3 / 1; min-height: 380px; }
       .hero-mode-16-9 { aspect-ratio: 16 / 9; max-height: 84vh; min-height: 480px; }
+      .hero-mode-auto { aspect-ratio: auto; min-height: 360px; }
+      .hero-mode-auto .hero-bg-img {
+        position: relative; width: 100%; height: auto; display: block; object-fit: contain; opacity: 0.72;
+      }
+      .hero-mode-auto .hero-content-layer {
+        position: absolute; inset: 0; display: flex; align-items: center;
+      }
     }
     @media (max-width: 1023px) {
-      .hero-mode-3-1, .hero-mode-16-9 { min-height: 390px; }
-    }
-    .hero-mode-auto { aspect-ratio: auto; min-height: 360px; }
-    .hero-mode-auto .hero-bg-img {
-      position: relative; width: 100%; height: auto; display: block; object-fit: contain; opacity: 0.72;
-    }
-    .hero-mode-auto .hero-content-layer {
-      position: absolute; inset: 0; display: flex; align-items: center;
+      .hero-cover,
+      .hero-mode-3-1,
+      .hero-mode-16-9,
+      .hero-mode-auto {
+        aspect-ratio: auto !important;
+        height: auto !important;
+        min-height: 460px;
+      }
+      .hero-cover .hero-bg-img,
+      .hero-mode-auto .hero-bg-img {
+        position: absolute !important;
+        inset: 0 !important;
+        width: 100% !important;
+        height: 100% !important;
+        object-fit: cover !important;
+        opacity: 0.52;
+      }
+      .hero-cover .hero-content-layer,
+      .hero-mode-auto .hero-content-layer {
+        position: relative !important;
+        inset: auto !important;
+        display: block;
+        width: 100%;
+      }
     }
     .hero-bg-img {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -718,42 +752,42 @@
   </div>
 
   <!-- 0. ANNOUNCEMENT BAR (TOP TICKER) -->
-  <div id="announcement-bar" class="hidden w-full bg-[#FF5500] text-white text-xs sm:text-sm font-bold py-2 overflow-hidden relative z-40">
+  <div id="announcement-bar" class="hidden w-full max-w-full bg-[#FF5500] text-white text-xs sm:text-sm font-bold py-2 overflow-hidden relative z-40">
     <a id="announcement-link" href="#sec-contact" class="block w-full overflow-hidden">
       <div id="announcement-track" class="ticker-track whitespace-nowrap"></div>
     </a>
   </div>
 
   <!-- 1. STICKY LIQUID GLASS NAVBAR (CUSTOM GEOMETRIC CALLIGRAPHIC SVG LOGO, NO DASHBOARD BUTTON) -->
-  <header class="sticky top-0 z-30 liquid-glass-nav">
-    <div class="site-container max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-4">
-      <a href="#sec-hero" class="flex items-center gap-3.5 shrink-0">
+  <header class="sticky top-0 z-30 w-full max-w-full liquid-glass-nav">
+    <div class="site-container max-w-7xl mx-auto px-3 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <a href="#sec-hero" class="flex items-center gap-2 sm:gap-3.5 min-w-0 shrink">
         <div id="nav-logo-wrap" class="flex items-center justify-center shrink-0 bg-transparent border-0 shadow-none p-0">
           <!-- Minimalist Geometric Arabic Calligraphic SVG Logo for عمر الرفاعي -->
-          <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M22 20C16.5 20 12 24.5 12 30C12 35.5 16.5 40 22 40H45C49 40 52 37 52 33V19" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M28 29H40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
             <circle cx="22" cy="49" r="3.2" fill="currentColor"/>
             <circle cx="31" cy="49" r="3.2" fill="currentColor"/>
           </svg>
         </div>
-        <div class="leading-tight">
-          <div id="nav-brand-name" class="font-display font-bold text-base sm:text-lg text-main">عمر الرفاعي</div>
-          <div id="nav-brand-sub" class="text-xs text-muted hidden sm:block">مصمم جرافيك ومدير فني</div>
+        <div class="leading-tight min-w-0">
+          <div id="nav-brand-name" class="font-display font-bold text-sm sm:text-lg text-main truncate">عمر الرفاعي</div>
+          <div id="nav-brand-sub" class="text-xs text-muted hidden sm:block truncate">مصمم جرافيك ومدير فني</div>
         </div>
       </a>
 
       <nav id="desktop-nav" class="hidden lg:flex items-center gap-1.5 text-sm font-semibold"></nav>
 
-      <div class="flex items-center gap-2 sm:gap-2.5">
-        <a id="nav-behance-btn" href="https://www.behance.net" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary px-3 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 transition-all duration-200" aria-label="Behance Portfolio" title="Behance">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <a id="nav-behance-btn" href="https://www.behance.net" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-extrabold shrink-0 transition-all duration-200" aria-label="Behance Portfolio" title="Behance">
+          <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M22 7h-7V5h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"/>
           </svg>
           <span id="nav-behance-label" class="hidden sm:inline">Behance</span>
         </a>
-        <button id="lang-toggle" type="button" class="liquid-btn px-3.5 py-2 rounded-xl text-xs font-bold" aria-label="Toggle Language">EN</button>
-        <button id="theme-toggle" type="button" class="liquid-btn p-2.5 rounded-xl" aria-label="Toggle Theme">
+        <button id="lang-toggle" type="button" class="liquid-btn px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold shrink-0" aria-label="Toggle Language">EN</button>
+        <button id="theme-toggle" type="button" class="liquid-btn p-2 sm:p-2.5 rounded-xl shrink-0" aria-label="Toggle Theme">
           <svg id="theme-icon-sun" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="5"></circle>
             <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
@@ -765,7 +799,7 @@
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
           </svg>
         </button>
-        <button id="mobile-menu-btn" type="button" class="lg:hidden liquid-btn p-2.5 rounded-xl" aria-label="Menu">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden liquid-btn p-2 sm:p-2.5 rounded-xl shrink-0" aria-label="Menu">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line>
           </svg>
@@ -787,11 +821,11 @@
         <img id="hero-bg-img" class="hero-bg-img hidden" alt="Hero Cover" />
         <div class="hero-scrim"></div>
 
-        <div class="hero-content-layer relative z-10 w-full site-container max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 sm:py-16 lg:py-20">
+        <div class="hero-content-layer relative z-10 w-full site-container max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-16 lg:py-20">
           <div class="max-w-4xl">
-            <div class="sec-anim anim-hero-rise inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-[#FFDFD2] mb-5" style="--anim-delay: 40ms;">
-              <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse"></span>
-              <span id="hero-badge">متاح لمشاريع جديدة وإدارة فنية</span>
+            <div class="sec-anim anim-hero-rise inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-medium text-[#FFDFD2] mb-4 sm:mb-5 max-w-full" style="--anim-delay: 40ms;">
+              <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse shrink-0"></span>
+              <span id="hero-badge" class="truncate">متاح لمشاريع جديدة وإدارة فنية</span>
             </div>
 
             <h1 id="hero-title" class="sec-anim anim-hero-rise font-display font-extrabold text-[#FFF7F2] tracking-tight" style="--anim-delay: 120ms;">
@@ -804,11 +838,11 @@
               أحوّل الأفكار الطموحة إلى هويات بصرية خالدة، حملات إعلانية مؤثرة، وتجارب تصميم عصرية تمزج بين الإبداع الدقيق وأحدث أدوات الذكاء الاصطناعي.
             </p>
 
-            <div class="sec-anim anim-hero-rise mt-7 sm:mt-9 flex flex-wrap items-center gap-3.5" style="--anim-delay: 360ms;">
-              <a href="#sec-projects" id="hero-cta-work" class="liquid-btn-primary px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base">
+            <div class="sec-anim anim-hero-rise mt-6 sm:mt-9 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5" style="--anim-delay: 360ms;">
+              <a href="#sec-projects" id="hero-cta-work" class="liquid-btn-primary w-full sm:w-auto px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base">
                 استكشف أعمالي
               </a>
-              <a href="#sec-contact" id="hero-cta-contact" class="px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-white/10 hover:bg-white/20 text-[#FFF7F2] border border-white/25 backdrop-blur-md transition">
+              <a href="#sec-contact" id="hero-cta-contact" class="w-full sm:w-auto text-center px-6 sm:px-7 py-3.5 rounded-2xl text-sm sm:text-base font-semibold bg-white/10 hover:bg-white/20 text-[#FFF7F2] border border-white/25 backdrop-blur-md transition">
                 ابدأ مشروعك الآن
               </a>
             </div>
@@ -2190,10 +2224,10 @@
         const logoWrap = $('nav-logo-wrap');
         if (logoWrap) {
           if (state.logoImg) {
-            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="h-10 sm:h-12 w-auto max-w-[180px] sm:max-w-[230px] object-contain block" />`;
+            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="h-8 sm:h-11 w-auto max-w-[110px] sm:max-w-[220px] object-contain block" />`;
           } else {
             logoWrap.innerHTML = `
-              <svg class="w-9 h-9 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M22 20C16.5 20 12 24.5 12 30C12 35.5 16.5 40 22 40H45C49 40 52 37 52 33V19" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <path d="M28 29H40" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>
                 <circle cx="22" cy="49" r="3.2" fill="currentColor"/>
@@ -2294,7 +2328,8 @@
           if (stageEl && cards.length) {
             const w = stageEl.clientWidth || 360;
             const h = stageEl.clientHeight || 440;
-            const rx = Math.min(w * 0.41, 190);
+            const isNarrow = window.innerWidth < 640;
+            const rx = Math.min(w * (isNarrow ? 0.34 : 0.41), 190);
             const ry = Math.min(h * 0.35, 158);
             if (!orbitPaused) orbitAngle += 0.0055;
 
