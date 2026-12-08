@@ -832,6 +832,12 @@
     }
     .gate-shake { animation: gateShake 0.38s ease; }
 
+    /* Gallery Drag & Drop Reorder Feedback */
+    .gal-drag-item { cursor: grab; transition: transform 0.18s ease, border-color 0.18s ease, opacity 0.18s ease; }
+    .gal-drag-item:active { cursor: grabbing; }
+    .gal-drag-item.is-dragging { opacity: 0.45; transform: scale(0.96); }
+    .gal-drag-item.gal-drag-over { border-color: var(--brand-orange) !important; box-shadow: 0 0 0 2px rgba(255, 85, 0, 0.45); transform: scale(1.02); }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(255, 85, 0, 0.38); border-radius: 9999px; }
@@ -1059,6 +1065,9 @@
         <!-- Secondary Category Filters (Dynamically Switches Based on Selected Scope) -->
         <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2 sec-anim anim-shutter-zoom" style="--anim-delay: 180ms;"></div>
 
+        <!-- Optional Toggleable Portfolio Updating Note (Visible in Personal & Collaborations) -->
+        <div id="projects-update-note" class="hidden max-w-3xl mx-auto"></div>
+
         <!-- Projects Grid -->
         <div id="projects-grid" class="projects-behance-grid"></div>
       </div>
@@ -1187,9 +1196,9 @@
       <div class="flex-1 overflow-y-auto p-5 space-y-5">
         <!-- Cover Image Customization -->
         <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/40 space-y-3">
-          <div class="flex items-center justify-between">
+          <div class="flex items-center justify-between gap-2">
             <h4 class="text-xs sm:text-sm font-bold text-accent">غلاف المشروع الخارجي (عرضي 4:3 — مقاس بيهانس)</h4>
-            <span class="text-[10px] text-muted">يظهر في كارت المشروع من الخارج</span>
+            <span class="text-[10px] text-muted">مستقل عن الصور الداخلية للمشروع</span>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
             <div class="sm:col-span-5 aspect-[4/3] rounded-xl overflow-hidden border border-glass bg-black/40">
@@ -1253,17 +1262,34 @@
           </div>
         </div>
 
-        <!-- Gallery Images Manager (Add / Remove / Reorder / Promote to Cover) -->
+        <!-- Gallery Images Manager (Add / Remove / Reorder / Natural Sort / Copy to Cover) -->
         <div class="p-4 rounded-2xl liquid-glass space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="text-xs sm:text-sm font-bold text-accent">صور المشروع الداخلية (<span id="ed-pr-gallery-count">0</span> صورة)</h4>
-              <p class="text-[11px] text-muted">يمكنك حذف أي صورة، ترتيبها، تعيينها كغلاف، أو إضافة صور جديدة</p>
+              <p class="text-[11px] text-muted">تُرتَّب الصور المرفوعة تلقائياً أبجدياً ورقمياً (1، 2... 10)، ويمكنك سحبها أو كتابة رقم الترتيب مباشرة (مثلاً 38 ← 3)</p>
             </div>
-            <label class="liquid-btn-primary px-3 py-1.5 rounded-xl text-xs cursor-pointer">
-              + رفع صور إضافية
-              <input id="ed-pr-add-files" type="file" accept="image/*" multiple class="hidden" />
-            </label>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-ed-pr-sort-alpha" type="button" class="liquid-btn px-3 py-1.5 rounded-xl text-xs font-bold" title="ترتيب الصور حسب الاسم والرقم تصاعدياً">🔤 ترتيب أبجدي ورقمي</button>
+              <label class="liquid-btn-primary px-3 py-1.5 rounded-xl text-xs cursor-pointer">
+                + رفع صور إضافية
+                <input id="ed-pr-add-files" type="file" accept="image/*" multiple class="hidden" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Gallery Presentation Style (Spaced vs Seamless Strip) -->
+          <div class="p-3 rounded-xl bg-black/25 border border-glass grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-center">
+            <div>
+              <label class="text-[11px] font-bold text-main block mb-1">طريقة عرض الصور عند فتح المشروع</label>
+              <select id="ed-pr-gallery-mode" class="glass-input w-full px-3 py-2 rounded-xl text-xs">
+                <option value="spaced">صور منفصلة بمسافات (افتراضي)</option>
+                <option value="seamless">شريط عرض متصل بدون فواصل (Seamless)</option>
+              </select>
+            </div>
+            <div class="text-[11px] text-soft leading-relaxed sm:pt-3">
+              <span class="text-accent font-bold">✦ الغلاف مستقل:</span> اختيار أي صورة كغلاف يأخذ نسخة منها للغلاف الخارجي فقط دون حذفها من صور المشروع.
+            </div>
           </div>
 
           <div class="flex gap-2">
@@ -1589,6 +1615,19 @@
 
         <!-- TAB 4: PROJECTS (PERSONAL vs COLLABS) & UPGRADED BEHANCE IMPORTER -->
         <div id="tab-projects" class="dash-panel hidden space-y-5">
+          <!-- Toggleable Professional "Portfolio Updating" Note -->
+          <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-accent">ملاحظة تحديث المعرض (تظهر في الخاصة والمشتركة)</h3>
+                <p class="text-[11px] text-muted">ملاحظة احترافية بسيطة تُعلم الزائر أن المعرض قيد التحديث ورفع المزيد من الأعمال</p>
+              </div>
+              <input id="chk-proj-update-note" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)] shrink-0" />
+            </div>
+            <input id="inp-proj-note-ar" type="text" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="النص بالعربية..." />
+            <input id="inp-proj-note-en" type="text" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="English note..." />
+          </div>
+
           <div class="grid grid-cols-3 gap-2">
             <button type="button" class="proj-subtab active py-2.5 px-2 rounded-xl text-[11px] sm:text-xs border border-glass" data-ptab="behance">1. سحب من بيهانس</button>
             <button type="button" class="proj-subtab py-2.5 px-2 rounded-xl text-[11px] sm:text-xs border border-glass" data-ptab="urls">2. روابط الصور (0 KB)</button>
@@ -1654,7 +1693,7 @@
 
           <!-- Sub-tab C: Local Upload with Auto WebP Compression -->
           <div id="ptab-manual" class="hidden p-4 rounded-2xl liquid-glass space-y-3">
-            <p class="text-xs text-soft">تُضغط الصور تلقائياً بصيغة <strong>WebP</strong> عالية الجودة وخفيفة الحجم (بحد أقصى 1400px).</p>
+            <p class="text-xs text-soft">تُضغط الصور تلقائياً بصيغة <strong>WebP</strong> وتُرتَّب تلقائياً بالترتيب <strong>الأبجدي والرقمي</strong> (1، 2... 10) قبل الحفظ، ويمكنك بعدها تعديل ترتيبها بحرية.</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <input id="man-title-ar" type="text" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="اسم المشروع (عربي)" />
               <input id="man-title-en" type="text" dir="ltr" class="glass-input px-3 py-2 rounded-xl text-xs" placeholder="Project Title (EN)" />
@@ -1831,6 +1870,20 @@
       const $ = id => document.getElementById(id);
       const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
       const ARROW_UP_RIGHT_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>';
+      const naturalCollator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+      function naturalSortStrings(a, b) {
+        return naturalCollator.compare(String(a || ''), String(b || ''));
+      }
+      function extractFileNameFromUrl(src, fallbackIdx) {
+        if (!src || src.startsWith('data:')) return `image_${String((fallbackIdx || 0) + 1).padStart(3, '0')}`;
+        try {
+          const clean = src.split('?')[0].split('#')[0];
+          const seg = clean.substring(clean.lastIndexOf('/') + 1);
+          return decodeURIComponent(seg) || `image_${String((fallbackIdx || 0) + 1).padStart(3, '0')}`;
+        } catch (e) {
+          return `image_${String((fallbackIdx || 0) + 1).padStart(3, '0')}`;
+        }
+      }
       const detectedTheme = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
       const detectedLang = (navigator.language || 'ar').toLowerCase().startsWith('ar') ? 'ar' : 'en';
 
@@ -2027,6 +2080,11 @@
           arDesc: 'نعمل حالياً على تجهيز باقات موك أبز احترافية، قوالب هوية بصرية، وأدوات تصميم حصرية. ترقّبوا الإطلاق قريباً!',
           enDesc: 'We are currently crafting exclusive mockup packs, brand presentation decks, and design resources. Stay tuned for the launch!'
         },
+        projectsSettings: {
+          showUpdateNote: true,
+          noteAr: 'المعرض قيد التحديث المستمر — يجري حالياً رفع وتنسيق المزيد من المشاريع الجديدة، ويمكنك تصفّح كامل الأرشيف عبر Behance.',
+          noteEn: 'Portfolio Actively Updating — More recent projects and case studies are currently being uploaded. Full archive is available on Behance.'
+        },
         socials: {
           whatsapp: '201000000000',
           email: 'omar@alrefaey.com',
@@ -2043,6 +2101,7 @@
       let activeScope = 'personal';
       let activeCat = 'all';
       let manualUploadBuffer = [];
+      let manualUploadNames = [];
       let editingProjectIndex = -1;
       let editingProjectDraft = null;
       let orbitRafId = null;
@@ -2074,6 +2133,7 @@
         merged.avatar = Object.assign({}, base.avatar, saved.avatar || {});
         merged.integratedCard = Object.assign({}, base.integratedCard, saved.integratedCard || {});
         merged.shopSettings = Object.assign({}, base.shopSettings, saved.shopSettings || {});
+        merged.projectsSettings = Object.assign({}, base.projectsSettings, saved.projectsSettings || {});
         merged.socials = Object.assign({}, base.socials, saved.socials || {});
         if (keepDetected) {
           merged.theme = detectedTheme;
@@ -2689,6 +2749,29 @@
           });
         });
 
+        // Toggleable "Portfolio Updating" Note (Shown in both Personal & Collaborations)
+        const noteEl = $('projects-update-note');
+        const projCfg = state.projectsSettings || {};
+        if (noteEl) {
+          const noteText = isAr ? (projCfg.noteAr || '') : (projCfg.noteEn || projCfg.noteAr || '');
+          if (projCfg.showUpdateNote && noteText.trim()) {
+            const bhHref = ((state.socials && state.socials.behance) || '').trim();
+            noteEl.classList.remove('hidden');
+            noteEl.innerHTML = `
+              <div class="liquid-glass rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 border border-[var(--brand-orange)]/35 flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-start">
+                <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse shrink-0"></span>
+                  <p class="text-xs sm:text-sm text-soft leading-relaxed">${noteText}</p>
+                </div>
+                ${bhHref ? `<a href="${bhHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-[11px] font-bold hover:bg-[var(--brand-orange)] hover:text-white transition shrink-0"><span>Behance</span>${ARROW_UP_RIGHT_SVG}</a>` : ''}
+              </div>
+            `;
+          } else {
+            noteEl.classList.add('hidden');
+            noteEl.innerHTML = '';
+          }
+        }
+
         const scopedProjects = allProjects.filter(p => (p.scope || 'personal') === activeScope);
         const filtered = scopedProjects.filter(p => activeCat === 'all' || p.cat === activeCat);
 
@@ -2705,19 +2788,21 @@
 
         $('projects-grid').innerHTML = filtered.map((p, idx) => {
           const catObj = findCategoryObj(p.cat, p.scope || 'personal');
-          const metaLine = [p.client, p.year].filter(Boolean).join(' • ');
+          const fullTitle = isAr ? p.titleAr : (p.titleEn || p.titleAr);
+          const safeTitleAttr = (fullTitle || '').replace(/"/g, '&quot;');
           return `
-            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card sec-anim anim-shutter-zoom sm:aspect-square rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col" style="--anim-delay: ${(idx % 8) * 60}ms;">
-              <!-- Wide 4:3 Cover Image (Classic Behance Ratio) Inside a Balanced Square Card -->
+            <article data-open-proj="${p.id}" class="liquid-glass spotlight-card sec-anim anim-shutter-zoom rounded-2xl overflow-hidden cursor-pointer group hover:-translate-y-1 flex flex-col h-full" style="--anim-delay: ${(idx % 8) * 60}ms;">
+              <!-- Wide 4:3 Cover Image (Classic Behance Ratio) -->
               <div class="w-full aspect-[4/3] overflow-hidden bg-black/30 shrink-0">
-                <img src="${p.cover || 'https://placehold.co/800x600/18181B/FF5500?text=Project'}" alt="${p.titleAr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+                <img src="${p.cover || 'https://placehold.co/800x600/18181B/FF5500?text=Project'}" alt="${safeTitleAttr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
               </div>
-              <div class="p-2.5 sm:p-3 flex-1 min-h-0 flex flex-col justify-between gap-1 overflow-hidden">
-                <div class="space-y-0.5 min-h-0">
-                  <span class="block text-[10px] sm:text-[11px] font-bold text-accent truncate">${isAr ? catObj.ar : catObj.en}</span>
-                  <h3 class="font-display font-bold text-xs sm:text-sm text-main line-clamp-2 leading-snug">${isAr ? p.titleAr : (p.titleEn || p.titleAr)}</h3>
+              <div class="p-2.5 sm:p-3.5 flex-1 flex flex-col justify-between gap-1.5 min-w-0">
+                <div class="flex items-center justify-between gap-2 min-w-0">
+                  <span class="text-[10px] sm:text-[11px] font-bold text-accent truncate">${isAr ? catObj.ar : catObj.en}</span>
+                  ${p.year ? `<span class="text-[10px] sm:text-[11px] text-muted font-semibold shrink-0" dir="ltr">${p.year}</span>` : ''}
                 </div>
-                ${metaLine ? `<div class="hidden sm:block text-[10px] text-muted pt-1 border-t border-glass truncate">${metaLine}</div>` : ''}
+                <h3 title="${safeTitleAttr}" class="font-display font-bold text-xs sm:text-sm text-main truncate leading-snug">${fullTitle}</h3>
+                ${p.client ? `<div class="hidden sm:block text-[10px] sm:text-[11px] text-muted truncate">${p.client}</div>` : ''}
               </div>
             </article>
           `;
@@ -2733,15 +2818,34 @@
         if (!p) return;
         const isAr = state.lang === 'ar';
         const catObj = findCategoryObj(p.cat, p.scope || 'personal');
-        $('pm-category').textContent = isAr ? catObj.ar : catObj.en;
+        const metaParts = [isAr ? catObj.ar : catObj.en, p.client, p.year].filter(Boolean);
+        $('pm-category').textContent = metaParts.join(' • ');
         $('pm-title').textContent = isAr ? p.titleAr : (p.titleEn || p.titleAr);
         $('pm-desc').textContent = isAr ? (p.descAr || '') : (p.descEn || p.descAr || '');
         const bh = $('pm-behance-link');
         if (p.behanceUrl) { bh.href = p.behanceUrl; bh.classList.remove('hidden'); }
         else bh.classList.add('hidden');
 
-        const imgs = [p.cover, ...(p.gallery || [])].filter(Boolean);
-        $('pm-gallery').innerHTML = imgs.map(src => `<img src="${src}" alt="Project Visual" class="w-full rounded-2xl border border-glass" />`).join('');
+        const rawGallery = Array.isArray(p.gallery) ? p.gallery.filter(Boolean) : [];
+        let imgs;
+        if (p.decoupledCover) {
+          imgs = rawGallery.length ? rawGallery : (p.cover ? [p.cover] : []);
+        } else if (p.hideCoverInModal && rawGallery.length) {
+          imgs = rawGallery;
+        } else if (p.cover && !rawGallery.includes(p.cover)) {
+          imgs = [p.cover, ...rawGallery];
+        } else {
+          imgs = rawGallery.length ? rawGallery : (p.cover ? [p.cover] : []);
+        }
+
+        const galEl = $('pm-gallery');
+        if (p.galleryMode === 'seamless') {
+          galEl.className = 'flex flex-col gap-0 rounded-2xl overflow-hidden border border-glass bg-black/20';
+          galEl.innerHTML = imgs.map(src => `<img src="${src}" alt="Project Visual" class="block w-full h-auto m-0 p-0 border-0 rounded-none" />`).join('');
+        } else {
+          galEl.className = 'space-y-4';
+          galEl.innerHTML = imgs.map(src => `<img src="${src}" alt="Project Visual" class="w-full rounded-2xl border border-glass" />`).join('');
+        }
         $('project-modal').classList.remove('hidden');
         document.body.style.overflow = 'hidden';
       }
@@ -2891,7 +2995,7 @@
       /* ----------------------------------------------------------------------
          UPGRADED BEHANCE BOOKMARKLET (STRICT PROJECT-ONLY IMAGES + OG:TITLE)
          ---------------------------------------------------------------------- */
-      const BEHANCE_EXTRACTOR_JS = `(function(){try{if(!/behance\\.net/i.test(location.hostname)){alert('افتح صفحة المشروع على موقع Behance.net أولاً ثم اضغط على هذا الزر من شريط المفضلة.');return;}var ogTitle=(document.querySelector('meta[property="og:title"]')||{}).content||'';var h1El=document.querySelector('#project-canvas h1, [class*="Project-title"], main h1, h1');var rawTitle=ogTitle||(h1El?h1El.innerText:'')||document.title;var cleanTitle=rawTitle.replace(/\\s*::\\s*Behance.*$/i,'').replace(/\\s*on Behance.*$/i,'').trim();if(!cleanTitle||/^Omar Alrefaey$/i.test(cleanTitle)){cleanTitle=(document.title||'').replace(/\\s*::\\s*Behance.*$/i,'').trim();}var ogDesc=(document.querySelector('meta[property="og:description"]')||document.querySelector('meta[name="description"]')||{}).content||'';var root=document.querySelector('#project-canvas, [class*="Project-projectModules"], [class*="project-modules"], [data-testid="project-modules"]')||document.querySelector('main')||document.body;var imgs=[];var seen={};function bestSrc(img){var ss=img.getAttribute('srcset')||'';if(ss){var parts=ss.split(',').map(function(s){return s.trim().split(/\\s+/);}).filter(function(p){return p[0];});if(parts.length){var last=parts[parts.length-1][0];if(last&&/behance\\.net/i.test(last))return last;}}return img.currentSrc||img.src||img.getAttribute('data-src')||'';}function isExcluded(el){return !!el.closest('footer, aside, nav, header, [class*="Footer"], [class*="Recommended"], [class*="MoreProjects"], [class*="Related"], [class*="Comments"], [class*="Owner"], [class*="Appreciation"], [class*="Profile"]');}[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src])return;if(!/behance\\.net\\/project_modules\\//i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/50\\/|\\/115\\/|\\/138\\/|\\/230\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<260)return;seen[src]=1;imgs.push(src);});if(!imgs.length){[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src]||!/behance\\.net/i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/projects\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<320)return;seen[src]=1;imgs.push(src);});}var payload=JSON.stringify({title:cleanTitle,desc:ogDesc,cover:imgs[0]||'',gallery:imgs.slice(1,30),behanceUrl:location.href},null,2);var old=document.getElementById('omar-bh-modal');if(old)old.remove();var box=document.createElement('div');box.id='omar-bh-modal';box.style.cssText='position:fixed;top:24px;right:24px;z-index:2147483647;width:390px;max-width:92vw;background:#09090B;color:#FAFAFA;border:2px solid #FF5500;border-radius:20px;padding:18px;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.78);direction:rtl;text-align:right;';box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#FF5500;font-size:15px;">⚡ تم استخراج المشروع ('+imgs.length+' صورة من المشروع فقط)</strong><button id="omar-bh-x" style="background:none;border:none;color:#FFF;cursor:pointer;font-size:18px;">✕</button></div><div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#FFDFD2;">'+cleanTitle+'</div><button id="omar-bh-copy" style="width:100%;padding:10px;border-radius:12px;border:none;background:#FF5500;color:#FFF;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;">📋 انسخ كود المشروع الآن</button><textarea id="omar-bh-ta" readonly style="width:100%;height:110px;background:#141418;color:#E4E4E7;border:1px solid rgba(255,85,0,.45);border-radius:10px;padding:8px;font-size:11px;direction:ltr;"></textarea>';document.body.appendChild(box);var ta=document.getElementById('omar-bh-ta');ta.value=payload;document.getElementById('omar-bh-x').onclick=function(){box.remove();};var copyBtn=document.getElementById('omar-bh-copy');copyBtn.onclick=function(){ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).catch(function(){});}copyBtn.textContent='✅ تم النسخ! ارجع لموقعك والصق الكود';copyBtn.style.background='#16A34A';};}catch(err){console.error(err);}})();`;
+      const BEHANCE_EXTRACTOR_JS = `(function(){try{if(!/behance\\.net/i.test(location.hostname)){alert('افتح صفحة المشروع على موقع Behance.net أولاً ثم اضغط على هذا الزر من شريط المفضلة.');return;}var ogTitle=(document.querySelector('meta[property="og:title"]')||{}).content||'';var h1El=document.querySelector('#project-canvas h1, [class*="Project-title"], main h1, h1');var rawTitle=ogTitle||(h1El?h1El.innerText:'')||document.title;var cleanTitle=rawTitle.replace(/\\s*::\\s*Behance.*$/i,'').replace(/\\s*on Behance.*$/i,'').trim();if(!cleanTitle||/^Omar Alrefaey$/i.test(cleanTitle)){cleanTitle=(document.title||'').replace(/\\s*::\\s*Behance.*$/i,'').trim();}var ogDesc=(document.querySelector('meta[property="og:description"]')||document.querySelector('meta[name="description"]')||{}).content||'';var root=document.querySelector('#project-canvas, [class*="Project-projectModules"], [class*="project-modules"], [data-testid="project-modules"]')||document.querySelector('main')||document.body;var imgs=[];var seen={};function bestSrc(img){var ss=img.getAttribute('srcset')||'';if(ss){var parts=ss.split(',').map(function(s){return s.trim().split(/\\s+/);}).filter(function(p){return p[0];});if(parts.length){var last=parts[parts.length-1][0];if(last&&/behance\\.net/i.test(last))return last;}}return img.currentSrc||img.src||img.getAttribute('data-src')||'';}function isExcluded(el){return !!el.closest('footer, aside, nav, header, [class*="Footer"], [class*="Recommended"], [class*="MoreProjects"], [class*="Related"], [class*="Comments"], [class*="Owner"], [class*="Appreciation"], [class*="Profile"]');}[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src])return;if(!/behance\\.net\\/project_modules\\//i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/50\\/|\\/115\\/|\\/138\\/|\\/230\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<260)return;seen[src]=1;imgs.push(src);});if(!imgs.length){[].slice.call(root.querySelectorAll('img')).forEach(function(img){if(isExcluded(img))return;var src=bestSrc(img);if(!src||seen[src]||!/behance\\.net/i.test(src))return;if(/avatar|profile|favicon|logo|user|\\/projects\\//i.test(src))return;var w=img.naturalWidth||img.width||0;if(w>0&&w<320)return;seen[src]=1;imgs.push(src);});}var payload=JSON.stringify({title:cleanTitle,desc:ogDesc,cover:imgs[0]||'',gallery:imgs.slice(1,60),behanceUrl:location.href},null,2);var old=document.getElementById('omar-bh-modal');if(old)old.remove();var box=document.createElement('div');box.id='omar-bh-modal';box.style.cssText='position:fixed;top:24px;right:24px;z-index:2147483647;width:390px;max-width:92vw;background:#09090B;color:#FAFAFA;border:2px solid #FF5500;border-radius:20px;padding:18px;font-family:sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.78);direction:rtl;text-align:right;';box.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong style="color:#FF5500;font-size:15px;">⚡ تم استخراج المشروع ('+imgs.length+' صورة من المشروع فقط)</strong><button id="omar-bh-x" style="background:none;border:none;color:#FFF;cursor:pointer;font-size:18px;">✕</button></div><div style="font-size:13px;font-weight:700;margin-bottom:8px;color:#FFDFD2;">'+cleanTitle+'</div><button id="omar-bh-copy" style="width:100%;padding:10px;border-radius:12px;border:none;background:#FF5500;color:#FFF;font-weight:700;font-size:13px;cursor:pointer;margin-bottom:10px;">📋 انسخ كود المشروع الآن</button><textarea id="omar-bh-ta" readonly style="width:100%;height:110px;background:#141418;color:#E4E4E7;border:1px solid rgba(255,85,0,.45);border-radius:10px;padding:8px;font-size:11px;direction:ltr;"></textarea>';document.body.appendChild(box);var ta=document.getElementById('omar-bh-ta');ta.value=payload;document.getElementById('omar-bh-x').onclick=function(){box.remove();};var copyBtn=document.getElementById('omar-bh-copy');copyBtn.onclick=function(){ta.focus();ta.select();try{document.execCommand('copy');}catch(e){}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).catch(function(){});}copyBtn.textContent='✅ تم النسخ! ارجع لموقعك والصق الكود';copyBtn.style.background='#16A34A';};}catch(err){console.error(err);}})();`;
 
       /* ----------------------------------------------------------------------
          GITHUB PAGES DIRECT PUBLISH LIVE ENGINE (PRESERVES CREDENTIALS)
@@ -3158,6 +3262,11 @@
         $('inp-shop-cs-ar-desc').value = shopCfg.arDesc || '';
         $('inp-shop-cs-en-desc').value = shopCfg.enDesc || '';
 
+        const projCfg = state.projectsSettings || {};
+        $('chk-proj-update-note').checked = !!projCfg.showUpdateNote;
+        $('inp-proj-note-ar').value = projCfg.noteAr || '';
+        $('inp-proj-note-en').value = projCfg.noteEn || '';
+
         $('soc-whatsapp').value = state.socials.whatsapp || '';
         $('soc-email').value = state.socials.email || '';
         $('soc-behance').value = state.socials.behance || '';
@@ -3333,7 +3442,8 @@
         $('dash-projects-list').innerHTML = (state.projects || []).map((p, i) => {
           const pScope = p.scope || 'personal';
           const catOpts = getCategoriesForScope(pScope).filter(c => c.id !== 'all');
-          const imgCount = (p.cover ? 1 : 0) + (Array.isArray(p.gallery) ? p.gallery.length : 0);
+          const rawGalLen = Array.isArray(p.gallery) ? p.gallery.length : 0;
+          const imgCount = p.decoupledCover ? rawGalLen : ((p.cover ? 1 : 0) + rawGalLen);
           return `
             <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-2 text-xs">
               <div class="flex items-center justify-between gap-2">
@@ -3518,68 +3628,177 @@
       }
 
       /* ----------------------------------------------------------------------
-         FULL PROJECT CUSTOMIZATION EDITOR (COVER + GALLERY + TEXTS)
+         FULL PROJECT CUSTOMIZATION EDITOR (COVER + GALLERY + TEXTS + DRAG/JUMP)
          ---------------------------------------------------------------------- */
-      function renderProjectEditorGallery() {
+      function ensureDraftGalleryNames() {
         if (!editingProjectDraft) return;
         const gal = editingProjectDraft.gallery || [];
+        if (!Array.isArray(editingProjectDraft.galleryNames) || editingProjectDraft.galleryNames.length !== gal.length) {
+          const prev = Array.isArray(editingProjectDraft.galleryNames) ? editingProjectDraft.galleryNames : [];
+          editingProjectDraft.galleryNames = gal.map((src, idx) => prev[idx] || extractFileNameFromUrl(src, idx));
+        }
+      }
+
+      function moveGalleryImage(fromIdx, toIdx) {
+        if (!editingProjectDraft || !Array.isArray(editingProjectDraft.gallery)) return;
+        ensureDraftGalleryNames();
+        const gal = editingProjectDraft.gallery;
+        const names = editingProjectDraft.galleryNames;
+        const clamped = Math.max(0, Math.min(gal.length - 1, toIdx));
+        if (fromIdx === clamped || fromIdx < 0 || fromIdx >= gal.length) return;
+        const [moved] = gal.splice(fromIdx, 1);
+        gal.splice(clamped, 0, moved);
+        const [movedName] = names.splice(fromIdx, 1);
+        names.splice(clamped, 0, movedName);
+        renderProjectEditorGallery();
+      }
+
+      function sortEditorGalleryNaturally() {
+        if (!editingProjectDraft || !Array.isArray(editingProjectDraft.gallery) || editingProjectDraft.gallery.length < 2) return;
+        ensureDraftGalleryNames();
+        const paired = editingProjectDraft.gallery.map((src, idx) => ({
+          src,
+          name: editingProjectDraft.galleryNames[idx] || extractFileNameFromUrl(src, idx)
+        }));
+        paired.sort((a, b) => naturalSortStrings(a.name, b.name));
+        editingProjectDraft.gallery = paired.map(x => x.src);
+        editingProjectDraft.galleryNames = paired.map(x => x.name);
+        renderProjectEditorGallery();
+        showToast('تم ترتيب صور المشروع أبجدياً ورقمياً (1، 2... 10)');
+      }
+
+      function renderProjectEditorGallery() {
+        if (!editingProjectDraft) return;
+        ensureDraftGalleryNames();
+        const gal = editingProjectDraft.gallery || [];
+        const names = editingProjectDraft.galleryNames || [];
         $('ed-pr-gallery-count').textContent = String(gal.length);
         $('ed-pr-cover-preview').src = editingProjectDraft.cover || 'https://placehold.co/800x600/18181B/FF5500?text=No+Cover';
 
         if (!gal.length) {
-          $('ed-pr-gallery-grid').innerHTML = `<div class="col-span-full text-center text-xs text-muted py-4 border border-dashed border-glass rounded-xl">لا توجد صور إضافية داخل المعرض — يمكنك رفع صور أو إضافة روابط أعلاه.</div>`;
+          $('ed-pr-gallery-grid').innerHTML = `<div class="col-span-full text-center text-xs text-muted py-4 border border-dashed border-glass rounded-xl">لا توجد صور داخل المعرض — يمكنك رفع صور أو إضافة روابط أعلاه.</div>`;
           return;
         }
 
-        $('ed-pr-gallery-grid').innerHTML = gal.map((src, idx) => `
-          <div class="rounded-xl overflow-hidden border border-glass bg-black/30 flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden bg-black/50">
-              <img src="${src}" alt="Gallery ${idx + 1}" class="w-full h-full object-cover" />
+        $('ed-pr-gallery-grid').innerHTML = gal.map((src, idx) => {
+          const isCurrentCover = !!editingProjectDraft.cover && src === editingProjectDraft.cover;
+          const imgLabel = (names[idx] || '').replace(/"/g, '&quot;');
+          return `
+          <div class="gal-drag-item rounded-xl overflow-hidden border ${isCurrentCover ? 'border-[var(--brand-orange)]' : 'border-glass'} bg-black/30 flex flex-col" draggable="true" data-ed-gal-idx="${idx}" title="${imgLabel}">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-black/50">
+              <img src="${src}" alt="Gallery ${idx + 1}" class="w-full h-full object-cover pointer-events-none select-none" />
+              <div class="absolute top-1.5 start-1.5 flex items-center gap-1 bg-black/80 backdrop-blur-md border border-[var(--brand-orange)]/60 rounded-lg px-1.5 py-0.5 text-[10px] text-white" title="اكتب رقم الترتيب الجديد واضغط Enter">
+                <span class="text-accent font-extrabold">#</span>
+                <input type="number" min="1" max="${gal.length}" value="${idx + 1}" data-ed-gal-pos="${idx}" dir="ltr" class="w-9 bg-transparent text-white font-bold text-center outline-none" />
+              </div>
+              <span class="absolute top-1.5 end-1.5 bg-black/70 text-white/80 rounded-md px-1.5 py-0.5 text-[10px] pointer-events-none" title="اسحب للترتيب">⠿</span>
+              ${imgLabel ? `<div class="absolute bottom-1 inset-x-1 px-1.5 py-0.5 rounded bg-black/70 text-[9px] text-white/85 truncate pointer-events-none" dir="ltr">${imgLabel}</div>` : ''}
             </div>
             <div class="p-1.5 flex items-center justify-between gap-1 bg-black/40 text-[10px]">
-              <button type="button" data-ed-gal-cover="${idx}" class="px-2 py-1 rounded-md bg-[var(--brand-orange)]/20 text-accent font-bold hover:bg-[var(--brand-orange)] hover:text-white transition">تعيين كغلاف</button>
+              <button type="button" data-ed-gal-cover="${idx}" class="px-2 py-1 rounded-md ${isCurrentCover ? 'bg-[var(--brand-orange)] text-white' : 'bg-[var(--brand-orange)]/20 text-accent'} font-bold hover:bg-[var(--brand-orange)] hover:text-white transition" title="أخذ نسخة كغلاف خارجي مع إبقاء الصورة داخل المشروع">${isCurrentCover ? '✓ الغلاف' : 'نسخ كغلاف'}</button>
               <div class="flex items-center gap-0.5">
-                <button type="button" data-ed-gal-up="${idx}" class="liquid-btn px-1.5 py-0.5 rounded">↑</button>
-                <button type="button" data-ed-gal-dn="${idx}" class="liquid-btn px-1.5 py-0.5 rounded">↓</button>
+                <button type="button" data-ed-gal-top="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="نقل للأول">⤒</button>
+                <button type="button" data-ed-gal-up="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="خطوة للأعلى">↑</button>
+                <button type="button" data-ed-gal-dn="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="خطوة للأسفل">↓</button>
                 <button type="button" data-ed-gal-del="${idx}" class="text-red-400 font-bold px-1.5 py-0.5" title="حذف الصورة">✕</button>
               </div>
             </div>
           </div>
-        `).join('');
+        `;
+        }).join('');
+
+        let dragFromIdx = -1;
+        document.querySelectorAll('.gal-drag-item').forEach(card => {
+          card.addEventListener('dragstart', e => {
+            if (e.target && e.target.tagName === 'INPUT') { e.preventDefault(); return; }
+            dragFromIdx = +card.dataset.edGalIdx;
+            card.classList.add('is-dragging');
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', String(dragFromIdx));
+            }
+          });
+          card.addEventListener('dragend', () => {
+            card.classList.remove('is-dragging');
+            document.querySelectorAll('.gal-drag-item').forEach(c => c.classList.remove('gal-drag-over'));
+            dragFromIdx = -1;
+          });
+          card.addEventListener('dragover', e => {
+            e.preventDefault();
+            if (dragFromIdx >= 0 && +card.dataset.edGalIdx !== dragFromIdx) {
+              card.classList.add('gal-drag-over');
+            }
+          });
+          card.addEventListener('dragleave', () => card.classList.remove('gal-drag-over'));
+          card.addEventListener('drop', e => {
+            e.preventDefault();
+            card.classList.remove('gal-drag-over');
+            const toIdx = +card.dataset.edGalIdx;
+            if (dragFromIdx >= 0 && toIdx !== dragFromIdx) {
+              moveGalleryImage(dragFromIdx, toIdx);
+              showToast(`تم نقل الصورة إلى الترتيب #${toIdx + 1}`);
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-ed-gal-pos]').forEach(inp => {
+          const commitJump = () => {
+            const fromIdx = +inp.dataset.edGalPos;
+            const rawNum = parseInt(inp.value, 10);
+            if (isNaN(rawNum)) { inp.value = String(fromIdx + 1); return; }
+            const targetIdx = Math.max(0, Math.min(editingProjectDraft.gallery.length - 1, rawNum - 1));
+            if (targetIdx !== fromIdx) {
+              moveGalleryImage(fromIdx, targetIdx);
+              showToast(`تم نقل الصورة مباشرة إلى رقم #${targetIdx + 1}`);
+            } else {
+              inp.value = String(fromIdx + 1);
+            }
+          };
+          inp.addEventListener('keydown', e => {
+            if (e.key === 'Enter') { e.preventDefault(); commitJump(); }
+          });
+          inp.addEventListener('change', commitJump);
+        });
+
+        document.querySelectorAll('[data-ed-gal-top]').forEach(btn => {
+          btn.onclick = () => {
+            const i = +btn.dataset.edGalTop;
+            if (i > 0) {
+              moveGalleryImage(i, 0);
+              showToast('تم نقل الصورة إلى المركز الأول (#1)');
+            }
+          };
+        });
 
         document.querySelectorAll('[data-ed-gal-cover]').forEach(btn => {
           btn.onclick = () => {
             const idx = +btn.dataset.edGalCover;
-            const prevCover = editingProjectDraft.cover;
+            // Copy image to external cover ONLY — keep the image untouched inside project gallery
             editingProjectDraft.cover = editingProjectDraft.gallery[idx];
-            if (prevCover) editingProjectDraft.gallery[idx] = prevCover;
-            else editingProjectDraft.gallery.splice(idx, 1);
             $('ed-pr-cover-url').value = editingProjectDraft.cover.startsWith('data:') ? '' : editingProjectDraft.cover;
             renderProjectEditorGallery();
-            showToast('تم تعيين الصورة كغلاف للمشروع');
+            showToast('تم أخذ نسخة من الصورة كغلاف خارجي مع إبقائها داخل المشروع');
           };
         });
         document.querySelectorAll('[data-ed-gal-up]').forEach(btn => {
           btn.onclick = () => {
             const i = +btn.dataset.edGalUp;
-            if (i > 0) {
-              [editingProjectDraft.gallery[i - 1], editingProjectDraft.gallery[i]] = [editingProjectDraft.gallery[i], editingProjectDraft.gallery[i - 1]];
-              renderProjectEditorGallery();
-            }
+            if (i > 0) moveGalleryImage(i, i - 1);
           };
         });
         document.querySelectorAll('[data-ed-gal-dn]').forEach(btn => {
           btn.onclick = () => {
             const i = +btn.dataset.edGalDn;
-            if (i < editingProjectDraft.gallery.length - 1) {
-              [editingProjectDraft.gallery[i + 1], editingProjectDraft.gallery[i]] = [editingProjectDraft.gallery[i], editingProjectDraft.gallery[i + 1]];
-              renderProjectEditorGallery();
-            }
+            if (i < editingProjectDraft.gallery.length - 1) moveGalleryImage(i, i + 1);
           };
         });
         document.querySelectorAll('[data-ed-gal-del]').forEach(btn => {
           btn.onclick = () => {
-            editingProjectDraft.gallery.splice(+btn.dataset.edGalDel, 1);
+            const idx = +btn.dataset.edGalDel;
+            editingProjectDraft.gallery.splice(idx, 1);
+            if (Array.isArray(editingProjectDraft.galleryNames)) {
+              editingProjectDraft.galleryNames.splice(idx, 1);
+            }
             renderProjectEditorGallery();
           };
         });
@@ -3590,7 +3809,19 @@
         if (!orig) return;
         editingProjectIndex = idx;
         editingProjectDraft = JSON.parse(JSON.stringify(orig));
-        editingProjectDraft.gallery = Array.isArray(editingProjectDraft.gallery) ? editingProjectDraft.gallery : [];
+        editingProjectDraft.gallery = Array.isArray(editingProjectDraft.gallery) ? editingProjectDraft.gallery.filter(Boolean) : [];
+
+        // Upgrade legacy projects cleanly so external cover and internal gallery are completely independent
+        if (!editingProjectDraft.decoupledCover) {
+          if (editingProjectDraft.cover && !editingProjectDraft.hideCoverInModal && !editingProjectDraft.gallery.includes(editingProjectDraft.cover)) {
+            editingProjectDraft.gallery.unshift(editingProjectDraft.cover);
+            if (Array.isArray(editingProjectDraft.galleryNames)) {
+              editingProjectDraft.galleryNames.unshift(extractFileNameFromUrl(editingProjectDraft.cover, 0));
+            }
+          }
+          editingProjectDraft.decoupledCover = true;
+        }
+        ensureDraftGalleryNames();
 
         const pScope = editingProjectDraft.scope || 'personal';
         $('ed-pr-scope').value = pScope;
@@ -3604,6 +3835,7 @@
         $('ed-pr-desc-ar').value = editingProjectDraft.descAr || '';
         $('ed-pr-desc-en').value = editingProjectDraft.descEn || '';
         $('ed-pr-cover-url').value = (editingProjectDraft.cover && !editingProjectDraft.cover.startsWith('data:')) ? editingProjectDraft.cover : '';
+        $('ed-pr-gallery-mode').value = editingProjectDraft.galleryMode || 'spaced';
         $('ed-pr-add-url-inp').value = '';
 
         renderProjectEditorGallery();
@@ -3710,26 +3942,32 @@
           $('ed-pr-cover-preview').src = val;
         }
       });
+      on('btn-ed-pr-sort-alpha', 'click', sortEditorGalleryNaturally);
       on('ed-pr-add-files', 'change', async e => {
-        const files = Array.from(e.target.files || []);
+        // Priority: natural alphabetical & numerical sorting (1, 2... 10, A, B...)
+        const files = Array.from(e.target.files || []).sort((a, b) => naturalSortStrings(a.name, b.name));
         if (!files.length || !editingProjectDraft) return;
+        ensureDraftGalleryNames();
         for (const f of files) {
           const compressed = await readFileCompressed(f, 1400, 0.82);
           if (compressed) {
+            editingProjectDraft.gallery.push(compressed);
+            editingProjectDraft.galleryNames.push(f.name);
             if (!editingProjectDraft.cover) editingProjectDraft.cover = compressed;
-            else editingProjectDraft.gallery.push(compressed);
           }
         }
         e.target.value = '';
         renderProjectEditorGallery();
-        showToast(`تمت إضافة ${files.length} صورة للمشروع`);
+        showToast(`تمت إضافة ${files.length} صورة مرتبة أبجدياً ورقمياً`);
       });
       on('btn-ed-pr-add-url', 'click', () => {
         if (!editingProjectDraft) return;
         const u = ($('ed-pr-add-url-inp').value || '').trim();
         if (!u) return;
+        ensureDraftGalleryNames();
+        editingProjectDraft.gallery.push(u);
+        editingProjectDraft.galleryNames.push(extractFileNameFromUrl(u, editingProjectDraft.gallery.length - 1));
         if (!editingProjectDraft.cover) editingProjectDraft.cover = u;
-        else editingProjectDraft.gallery.push(u);
         $('ed-pr-add-url-inp').value = '';
         renderProjectEditorGallery();
       });
@@ -3744,6 +3982,9 @@
         editingProjectDraft.behanceUrl = ($('ed-pr-url').value || '').trim();
         editingProjectDraft.descAr = ($('ed-pr-desc-ar').value || '').trim();
         editingProjectDraft.descEn = ($('ed-pr-desc-en').value || '').trim() || editingProjectDraft.descAr;
+        editingProjectDraft.galleryMode = $('ed-pr-gallery-mode').value || 'spaced';
+        editingProjectDraft.decoupledCover = true;
+        delete editingProjectDraft.hideCoverInModal;
 
         state.projects[editingProjectIndex] = editingProjectDraft;
         saveState();
@@ -4052,6 +4293,15 @@
       on('inp-shop-cs-ar-desc', 'input', e => { state.shopSettings.arDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
       on('inp-shop-cs-en-desc', 'input', e => { state.shopSettings.enDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
 
+      // Portfolio Updating Note Live Bindings
+      on('chk-proj-update-note', 'change', e => {
+        state.projectsSettings.showUpdateNote = e.target.checked;
+        saveState(); renderProjects();
+        showToast(e.target.checked ? 'تم إظهار ملاحظة تحديث المعرض' : 'تم إخفاء ملاحظة تحديث المعرض');
+      });
+      on('inp-proj-note-ar', 'input', e => { state.projectsSettings.noteAr = e.target.value; saveState(); renderProjects(); });
+      on('inp-proj-note-en', 'input', e => { state.projectsSettings.noteEn = e.target.value; saveState(); renderProjects(); });
+
       // Scope <-> Category Sync for Project Importers
       on('bh-scope', 'change', () => syncScopeCategorySelect('bh-scope', 'bh-cat'));
       on('url-scope', 'change', () => syncScopeCategorySelect('url-scope', 'url-cat'));
@@ -4108,7 +4358,9 @@
             descAr: data.desc || '',
             descEn: data.desc || '',
             cover: imgs[0] || '',
-            gallery: imgs.slice(1),
+            gallery: imgs.slice(),
+            galleryNames: imgs.map((u, idx) => extractFileNameFromUrl(u, idx)),
+            decoupledCover: true,
             behanceUrl: data.behanceUrl || ''
           });
           $('bh-paste-input').value = '';
@@ -4141,7 +4393,9 @@
           descAr: ($('url-desc-ar').value || '').trim(),
           descEn: ($('url-desc-ar').value || '').trim(),
           cover: urls[0],
-          gallery: urls.slice(1),
+          gallery: urls.slice(),
+          galleryNames: urls.map((u, idx) => extractFileNameFromUrl(u, idx)),
+          decoupledCover: true,
           behanceUrl: ($('url-behance-link').value || '').trim()
         });
         $('url-title-ar').value = ''; $('url-title-en').value = ''; $('url-desc-ar').value = ''; $('url-images-list').value = ''; $('url-behance-link').value = '';
@@ -4149,12 +4403,25 @@
         showToast('تم إضافة المشروع بالروابط بنجاح (0 KB)');
       });
 
-      // Projects: Local Upload
+      // Projects: Local Upload (Auto Natural Alphabetical & Numerical Sort)
       on('man-images-input', 'change', async e => {
-        const files = Array.from(e.target.files || []);
+        const files = Array.from(e.target.files || []).sort((a, b) => naturalSortStrings(a.name, b.name));
         manualUploadBuffer = [];
-        for (const f of files) manualUploadBuffer.push(await readFileCompressed(f, 1400, 0.82));
-        $('man-images-preview').innerHTML = manualUploadBuffer.map(src => `<img src="${src}" class="w-14 h-14 rounded-lg object-cover border border-glass" />`).join('');
+        manualUploadNames = [];
+        for (const f of files) {
+          const compressed = await readFileCompressed(f, 1400, 0.82);
+          if (compressed) {
+            manualUploadBuffer.push(compressed);
+            manualUploadNames.push(f.name);
+          }
+        }
+        $('man-images-preview').innerHTML = manualUploadBuffer.map((src, idx) => `
+          <div class="relative w-14 h-14 rounded-lg overflow-hidden border border-glass" title="${(manualUploadNames[idx] || '').replace(/"/g, '&quot;')}">
+            <img src="${src}" class="w-full h-full object-cover" />
+            <span class="absolute top-0.5 start-0.5 px-1 rounded bg-black/75 text-[9px] font-bold text-white" dir="ltr">#${idx + 1}</span>
+          </div>
+        `).join('');
+        if (files.length > 1) showToast(`تم ترتيب ${files.length} صورة تلقائياً بالترتيب الأبجدي والرقمي`);
       });
 
       on('btn-add-manual-proj', 'click', () => {
@@ -4174,10 +4441,13 @@
           descAr: ($('man-desc-ar').value || '').trim(),
           descEn: ($('man-desc-ar').value || '').trim(),
           cover: manualUploadBuffer[0],
-          gallery: manualUploadBuffer.slice(1),
+          gallery: manualUploadBuffer.slice(),
+          galleryNames: manualUploadNames.slice(),
+          decoupledCover: true,
           behanceUrl: ($('man-behance-url').value || '').trim()
         });
         manualUploadBuffer = [];
+        manualUploadNames = [];
         $('man-title-ar').value = ''; $('man-title-en').value = ''; $('man-desc-ar').value = ''; $('man-behance-url').value = ''; $('man-images-preview').innerHTML = '';
         saveState(); renderProjects(); buildOrbitCards(); renderDashLists(); initSectionMotion();
         showToast('تم حفظ وإضافة المشروع بنجاح!');
