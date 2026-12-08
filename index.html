@@ -153,7 +153,7 @@
       }
     }
 
-    main section h2, h2 {
+    main section h2 {
       font-size: calc(clamp(2.3rem, 4.2vw, 3.75rem) * var(--heading-scale)) !important;
       line-height: 1.26 !important;
       letter-spacing: -0.015em;
@@ -638,6 +638,37 @@
       box-shadow: 0 24px 55px -18px rgba(255, 85, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
+    /* Subtle Warm Orange-Tinted Portfolio Update Note (Below Projects) */
+    .projects-update-banner {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.14) 0%, rgba(255, 85, 0, 0.05) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 85, 0, 0.52);
+      box-shadow: 0 14px 36px -14px rgba(255, 85, 0, 0.28), inset 0 1px 0 rgba(255, 160, 110, 0.16);
+    }
+    html.light .projects-update-banner {
+      background: linear-gradient(135deg, rgba(255, 85, 0, 0.11) 0%, rgba(255, 237, 228, 0.88) 100%);
+      border-color: rgba(255, 85, 0, 0.45);
+      box-shadow: 0 12px 30px -14px rgba(255, 85, 0, 0.22);
+    }
+
+    /* Vibrant Orange Filter Guidance Card (Below Show More / Show Less) */
+    .projects-filter-tip-card {
+      background: linear-gradient(135deg, #FF5500 0%, #E84B00 60%, #CF3D00 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow: 0 18px 40px -14px rgba(255, 85, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    }
+
+    @keyframes filtersHighlightPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 85, 0, 0); }
+      35%, 65% { box-shadow: 0 0 0 6px rgba(255, 85, 0, 0.32); }
+    }
+    .filters-highlight-pulse {
+      border-radius: 1rem;
+      animation: filtersHighlightPulse 1.3s ease-out;
+    }
+
     /* ========================================================================
        TRUE SEAMLESS INFINITE PARTNERS MARQUEE (ZERO GAP, DUAL CLONED TRACKS)
        ======================================================================== */
@@ -1065,11 +1096,17 @@
         <!-- Secondary Category Filters (Dynamically Switches Based on Selected Scope) -->
         <div id="project-filters" class="flex flex-wrap items-center justify-center gap-2 sec-anim anim-shutter-zoom" style="--anim-delay: 180ms;"></div>
 
-        <!-- Optional Toggleable Portfolio Updating Note (Visible in Personal & Collaborations) -->
-        <div id="projects-update-note" class="hidden max-w-3xl mx-auto"></div>
-
         <!-- Projects Grid -->
         <div id="projects-grid" class="projects-behance-grid"></div>
+
+        <!-- Smart Show More / Show Less Pagination Bar -->
+        <div id="projects-pagination-bar" class="hidden flex flex-col items-center gap-2.5 pt-2"></div>
+
+        <!-- Optional Orange Filter Guidance Card (Directly Below Show More / Show Less) -->
+        <div id="projects-filter-tip" class="hidden max-w-3xl mx-auto"></div>
+
+        <!-- Optional Toggleable Portfolio Updating Note (Below Projects in Personal & Collaborations) -->
+        <div id="projects-update-note" class="hidden max-w-3xl mx-auto pt-1"></div>
       </div>
     </section>
 
@@ -1312,14 +1349,14 @@
   <div id="dashboard-overlay" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-md flex justify-end">
     <div class="w-full max-w-2xl h-full flex flex-col border-s border-glass shadow-2xl" style="background: var(--modal-bg);">
       <!-- Sticky Dashboard Header -->
-      <div class="px-5 py-4 border-b border-glass flex items-center justify-between gap-3 shrink-0">
-        <div>
-          <h2 class="font-display text-lg font-extrabold text-main">لوحة التحكم الكاملة</h2>
-          <p class="text-[11px] text-muted">اضغط «نشر مباشر» لتحديث الموقع لايف عبر GitHub Pages</p>
+      <div class="px-4 sm:px-5 py-3.5 border-b border-glass flex items-center justify-between gap-3 shrink-0">
+        <div class="min-w-0">
+          <h2 class="font-display text-base sm:text-lg font-extrabold text-main leading-snug truncate">لوحة التحكم الكاملة</h2>
+          <p class="text-[11px] text-muted truncate">اضغط «نشر مباشر» لتحديث الموقع لايف عبر GitHub Pages</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="btn-header-publish" type="button" class="liquid-btn-primary px-3.5 py-2 rounded-xl text-xs font-bold">🚀 نشر مباشر</button>
-          <button id="close-dashboard-btn" type="button" class="liquid-btn px-3.5 py-2 rounded-xl text-xs font-bold">إغلاق ✕</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="btn-header-publish" type="button" class="liquid-btn-primary h-9 px-3.5 sm:px-4 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 leading-none">🚀 نشر مباشر</button>
+          <button id="close-dashboard-btn" type="button" class="liquid-btn h-9 px-3 sm:px-3.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 leading-none"><span>إغلاق</span><span class="text-[11px] opacity-80">✕</span></button>
         </div>
       </div>
 
@@ -1615,6 +1652,23 @@
 
         <!-- TAB 4: PROJECTS (PERSONAL vs COLLABS) & UPGRADED BEHANCE IMPORTER -->
         <div id="tab-projects" class="dash-panel hidden space-y-5">
+          <!-- Toggleable Orange Filter Guidance Card -->
+          <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/60 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-accent">كارت توجيه الفلاتر (البرتقالي أسفل زر عرض المزيد)</h3>
+                <p class="text-[11px] text-muted">ينبّه الزائر لاستخدام الفلاتر لتنظيم المشاريع الكثيرة أو تصفّح Behance</p>
+              </div>
+              <input id="chk-proj-filter-tip" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)] shrink-0" />
+            </div>
+            <label class="flex items-center justify-between gap-2 text-[11px] text-soft cursor-pointer py-1 px-2.5 rounded-xl bg-black/20 border border-glass">
+              <span>إظهاره تلقائياً فقط عندما يتجاوز عدد المشاريع الحد الأولي (12 كمبيوتر / 10 موبايل)</span>
+              <input id="chk-proj-tip-only-many" type="checkbox" class="w-4 h-4 accent-[var(--brand-orange)] shrink-0" />
+            </label>
+            <textarea id="inp-proj-tip-ar" rows="2" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="نص التنويه بالعربية..."></textarea>
+            <textarea id="inp-proj-tip-en" rows="2" dir="ltr" class="glass-input w-full px-3 py-2 rounded-xl text-xs" placeholder="English guidance note..."></textarea>
+          </div>
+
           <!-- Toggleable Professional "Portfolio Updating" Note -->
           <div class="p-4 rounded-2xl liquid-glass border border-[var(--brand-orange)]/45 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -2070,8 +2124,8 @@
           { id: 'p8', scope: 'collab', cat: 'web', client: 'Qimma Group', year: '2025', titleAr: 'تصميم وتطوير موقع قمة العقارية', titleEn: 'Qimma Real Estate Web Design', descAr: 'تصميم واجهة وتجربة مستخدم بالتعاون مع استوديو تطوير ويب.', descEn: 'Web design and UI/UX experience built in collaboration with web developers.', cover: 'https://placehold.co/800x800/261710/FFDFD2?text=QIMMA+Web', gallery: [], behanceUrl: 'https://www.behance.net' }
         ],
         shopItems: [
-          { arTitle: 'باقة موك أبز الهوية البصرية', enTitle: 'Brand Identity Mockup Pack', price: '$29', descAr: '15 موك أب احترافي قابل للتعديل بضغطة زر.', descEn: '15 photorealistic PSD mockups ready in one click.', url: '' },
-          { arTitle: 'قوالب عرض الهوية للعملاء', enTitle: 'Client Presentation Deck', price: '$19', descAr: 'قالب عرض متكامل لبيع مشاريع الهوية باحترافية.', descEn: 'Complete presentation template to pitch branding projects.', url: '' }
+          { arTitle: 'باقة موك أبز الهوية البصرية', enTitle: 'Brand Identity Mockup Pack', price: '$29', descAr: '15 موك أب احترافي قابل للتعديل بضغطة زر.', descEn: '15 photorealistic PSD mockups ready in one click.', url: '', image: '' },
+          { arTitle: 'قوالب عرض الهوية للعملاء', enTitle: 'Client Presentation Deck', price: '$19', descAr: 'قالب عرض متكامل لبيع مشاريع الهوية باحترافية.', descEn: 'Complete presentation template to pitch branding projects.', url: '', image: '' }
         ],
         shopSettings: {
           comingSoon: false,
@@ -2083,7 +2137,11 @@
         projectsSettings: {
           showUpdateNote: true,
           noteAr: 'المعرض قيد التحديث المستمر — يجري حالياً رفع وتنسيق المزيد من المشاريع الجديدة، ويمكنك تصفّح كامل الأرشيف عبر Behance.',
-          noteEn: 'Portfolio Actively Updating — More recent projects and case studies are currently being uploaded. Full archive is available on Behance.'
+          noteEn: 'Portfolio Actively Updating — More recent projects and case studies are currently being uploaded. Full archive is available on Behance.',
+          showFilterTip: true,
+          filterTipOnlyWhenMany: false,
+          filterTipAr: 'عشان متتوهش بين المشاريع، تقدر تستخدم الفلاتر فوق لتنظيم الأعمال والوصول للي محتاجه بسهولة — أو تتصفّح كل الأعمال على Behance.',
+          filterTipEn: 'To easily navigate through projects, use the filters above to narrow down what you need — or explore the full archive on Behance.'
         },
         socials: {
           whatsapp: '201000000000',
@@ -2100,6 +2158,15 @@
       const GH_CONFIG_KEY = 'omar_gh_config';
       let activeScope = 'personal';
       let activeCat = 'all';
+      let lastIsMobileProj = window.innerWidth < 768;
+      function getProjPaginationConfig() {
+        const isMob = window.innerWidth < 768;
+        return isMob ? { initial: 10, step: 4, isMob: true } : { initial: 12, step: 6, isMob: false };
+      }
+      let visibleProjectsLimit = getProjPaginationConfig().initial;
+      function resetProjectsPagination() {
+        visibleProjectsLimit = getProjPaginationConfig().initial;
+      }
       let manualUploadBuffer = [];
       let manualUploadNames = [];
       let editingProjectIndex = -1;
@@ -2298,18 +2365,25 @@
             }
           }
         }
+        if (Array.isArray(obj.shopItems)) {
+          for (const item of obj.shopItems) {
+            if (item.image) item.image = await compressDataUrl(item.image, 960, 0.82);
+          }
+        }
       }
 
       /* ----------------------------------------------------------------------
-         SECTION ENTRANCE CHOREOGRAPHY OBSERVER
+         TAILORED SECTION-BY-SECTION ENTRANCE MOTION (INTERSECTION OBSERVER)
          ---------------------------------------------------------------------- */
       function initSectionMotion() {
-        const targets = document.querySelectorAll('.sec-anim');
-        if (state.motion.sectionReveal === false || !('IntersectionObserver' in window)) {
-          targets.forEach(el => el.classList.add('in-view'));
+        const els = document.querySelectorAll('.sec-anim');
+        if (!els.length) return;
+        const enabled = state.motion && state.motion.sectionReveal !== false;
+        document.body.classList.toggle('section-motion-off', !enabled);
+        if (!enabled || !('IntersectionObserver' in window)) {
+          els.forEach(el => el.classList.add('in-view'));
           return;
         }
-
         if (sectionObserver) sectionObserver.disconnect();
         sectionObserver = new IntersectionObserver(entries => {
           entries.forEach(entry => {
@@ -2320,10 +2394,11 @@
           });
         }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
 
-        targets.forEach(el => {
+        els.forEach(el => {
+          if (el.classList.contains('in-view')) return;
           const rect = el.getBoundingClientRect();
-          if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-            requestAnimationFrame(() => el.classList.add('in-view'));
+          if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+            el.classList.add('in-view');
           } else {
             sectionObserver.observe(el);
           }
@@ -2383,10 +2458,11 @@
 
         applyFavicon();
 
+        // Clean borderless logo without background box
         const logoWrap = $('nav-logo-wrap');
         if (logoWrap) {
           if (state.logoImg) {
-            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="h-8 sm:h-11 w-auto max-w-[110px] sm:max-w-[220px] object-contain block" />`;
+            logoWrap.innerHTML = `<img src="${state.logoImg}" alt="Logo" class="h-9 sm:h-11 w-auto max-w-[140px] object-contain block" />`;
           } else {
             logoWrap.innerHTML = `
               <svg class="w-8 h-8 sm:w-10 sm:h-10 text-[#FF5500]" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -2399,19 +2475,19 @@
           }
         }
 
-        $('nav-brand-name').textContent = isAr ? state.profile.nameAr : state.profile.nameEn;
-        $('nav-brand-sub').textContent = isAr ? state.profile.roleAr : state.profile.roleEn;
-
-        const navBh = $('nav-behance-btn');
-        if (navBh) {
+        const bhBtn = $('nav-behance-btn');
+        if (bhBtn) {
           const bhUrl = ((state.socials && state.socials.behance) || '').trim();
           if (bhUrl) {
-            navBh.href = bhUrl;
-            navBh.classList.remove('hidden');
+            bhBtn.href = bhUrl;
+            bhBtn.classList.remove('hidden');
           } else {
-            navBh.classList.add('hidden');
+            bhBtn.classList.add('hidden');
           }
         }
+
+        $('nav-brand-name').textContent = isAr ? state.profile.nameAr : state.profile.nameEn;
+        $('nav-brand-sub').textContent = isAr ? state.profile.roleAr : state.profile.roleEn;
 
         const navItems = [
           { id: 'about', ar: 'من أنا', en: 'About' },
@@ -2491,8 +2567,8 @@
             const w = stageEl.clientWidth || 360;
             const h = stageEl.clientHeight || 440;
             const isNarrow = window.innerWidth < 640;
-            const rx = Math.min(w * (isNarrow ? 0.34 : 0.41), 190);
-            const ry = Math.min(h * 0.35, 158);
+            const rx = isNarrow ? Math.min(w * 0.34, 128) : Math.min(w * 0.41, 190);
+            const ry = isNarrow ? Math.min(h * 0.31, 118) : Math.min(h * 0.35, 158);
             if (!orbitPaused) orbitAngle += 0.0055;
 
             cards.forEach((card, i) => {
@@ -2523,8 +2599,8 @@
         $('about-avatar-img').src = state.avatar.image || DEFAULT_AVATAR_SVG;
         buildOrbitCards();
 
-        $('about-stats-grid').innerHTML = (state.stats || []).map((st, idx) => `
-          <div class="liquid-glass sec-anim anim-spring-pop rounded-2xl p-3.5 text-center" style="--anim-delay: ${180 + idx * 70}ms;">
+        $('about-stats-grid').innerHTML = (state.stats || []).map(st => `
+          <div class="liquid-glass rounded-2xl p-3.5 text-center">
             <div class="font-display text-xl sm:text-2xl font-extrabold text-accent" dir="ltr">${st.val}</div>
             <div class="text-xs text-soft mt-0.5">${isAr ? st.ar : st.en}</div>
           </div>
@@ -2557,7 +2633,7 @@
       }
 
       /* ----------------------------------------------------------------------
-         SERVICES (WITH CUSTOM ICONS), SEAMLESS INFINITE PARTNERS MARQUEE & NETWORK
+         SERVICES (WITH CUSTOM ICONS), PARTNERS MARQUEE & ADAPTIVE NETWORK
          ---------------------------------------------------------------------- */
       function renderServicesPartnersNetwork() {
         const isAr = state.lang === 'ar';
@@ -2566,14 +2642,12 @@
         $('services-sub').textContent = isAr ? 'حلول تصميم استراتيجية تبني حضوراً بصرياً قوياً ومتميزاً لعلامتك التجارية.' : 'Strategic design solutions crafted to elevate your brand presence.';
 
         $('services-grid').innerHTML = (state.services || []).map((sv, idx) => {
-          const iconVisual = sv.iconImg
-            ? `<img src="${sv.iconImg}" alt="${isAr ? sv.arTitle : sv.enTitle}" class="w-7 h-7 object-contain" />`
+          const iconHtml = sv.iconImg
+            ? `<img src="${sv.iconImg}" alt="${isAr ? sv.arTitle : (sv.enTitle || sv.arTitle)}" class="w-7 h-7 object-contain" />`
             : `<span>${sv.icon || '✦'}</span>`;
           return `
             <div class="liquid-glass spotlight-card sec-anim anim-flip-up rounded-3xl p-6 space-y-3 hover:-translate-y-1" style="--anim-delay: ${80 + idx * 80}ms;">
-              <div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center overflow-hidden p-2">
-                ${iconVisual}
-              </div>
+              <div class="w-12 h-12 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-xl flex items-center justify-center overflow-hidden p-2 shrink-0">${iconHtml}</div>
               <h3 class="font-display text-lg font-bold text-main">${isAr ? sv.arTitle : (sv.enTitle || sv.arTitle)}</h3>
               <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? sv.arDesc : (sv.enDesc || sv.arDesc)}</p>
             </div>
@@ -2616,73 +2690,75 @@
         $('partners-group-1').innerHTML = partnerCardsHtml;
         $('partners-group-2').innerHTML = partnerCardsHtml;
 
-        // Creative Network (Adaptive: Centered Static Grid <= 6 | Slow Opposite Dual-Row Marquee > 6)
+        // Creative Network (Centered Static <= 6, Slow Opposite Dual-Row Marquee > 6)
         $('network-kicker').textContent = isAr ? 'شركاء التنفيذ' : 'Execution Partners';
         $('network-heading').textContent = isAr ? 'شبكة المبدعين' : 'Creative Network';
         $('network-sub').textContent = isAr ? 'مصورون ومطورو ويب واستوديوهات إنتاج أتعاون معهم شخصياً لتقديم تجربة متكاملة.' : 'Photographers, web developers, and studios I personally partner with.';
 
-        const netItems = state.network || [];
+        const netList = state.network || [];
         const netContainer = $('network-grid');
+        if (!netContainer) return;
 
-        const buildNetworkCard = (n, idx, isMarquee) => {
+        const buildNetCard = (n, idx, isMarquee) => {
           const displayName = isAr ? n.name : (n.nameEn || n.name);
+          const displayRole = isAr ? n.roleAr : (n.roleEn || n.roleAr);
+          const displayCountry = isAr ? n.countryAr : (n.countryEn || n.countryAr);
           const avatarHtml = n.photo
-            ? `<img src="${n.photo}" alt="${displayName}" class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl object-cover border border-[var(--brand-orange)]/45 shrink-0" />`
-            : `<div class="w-11 h-11 sm:w-14 sm:h-14 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent font-display font-bold text-base sm:text-lg flex items-center justify-center shrink-0">${n.icon || displayName.slice(0, 2)}</div>`;
+            ? `<img src="${n.photo}" alt="${displayName}" class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl object-cover border border-[var(--brand-orange)]/45 shrink-0" />`
+            : `<div class="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent font-display font-bold text-lg sm:text-2xl flex items-center justify-center shrink-0">${n.icon || displayName.slice(0, 2)}</div>`;
           const sizeClasses = isMarquee
-            ? 'w-[10rem] min-h-[11rem] sm:w-[13.5rem] sm:h-[13.5rem] lg:w-[14.25rem] lg:h-[14.25rem] shrink-0'
-            : 'w-[calc(50%-0.35rem)] max-w-[11rem] min-h-[11rem] sm:w-[13.5rem] sm:max-w-none sm:h-[13.5rem] lg:w-[14.25rem] lg:h-[14.25rem] sec-anim anim-spring-pop';
-          const animStyle = isMarquee ? '' : `style="--anim-delay: ${80 + idx * 70}ms;"`;
+            ? 'w-[10.25rem] sm:w-[13.5rem] lg:w-[14.25rem] aspect-square shrink-0'
+            : 'w-[calc(50%-0.375rem)] sm:w-[13.5rem] lg:w-[14.25rem] aspect-square shrink-0';
+          const animAttr = isMarquee ? '' : 'sec-anim anim-spring-pop';
+          const delayStyle = isMarquee ? '' : `style="--anim-delay: ${80 + (idx % 6) * 75}ms;"`;
           return `
-            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" dir="${isAr ? 'rtl' : 'ltr'}" class="liquid-glass spotlight-card ${sizeClasses} rounded-2xl p-3 sm:p-5 flex flex-col items-center justify-between text-center hover:border-[var(--brand-orange)] hover:-translate-y-1 group relative" ${animStyle}>
-              <span class="!absolute top-2.5 end-2.5 sm:top-3 sm:end-3 z-10 text-muted group-hover:text-accent transition">${ARROW_UP_RIGHT_SVG}</span>
-              ${avatarHtml}
-              <div class="w-full min-w-0 flex-1 flex flex-col items-center justify-center gap-1 py-1.5">
-                <h3 class="font-display font-bold text-xs sm:text-sm text-main line-clamp-2 leading-snug">${displayName}</h3>
-                <p class="text-[10px] sm:text-xs text-soft line-clamp-2 leading-snug">${isAr ? n.roleAr : (n.roleEn || n.roleAr)}</p>
+            <a href="${n.url || '#'}" target="_blank" rel="noopener noreferrer" dir="${isAr ? 'rtl' : 'ltr'}" class="liquid-glass spotlight-card ${animAttr} ${sizeClasses} rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between text-center hover:border-[var(--brand-orange)] hover:-translate-y-1 group relative" ${delayStyle}>
+              <span class="!absolute top-2.5 end-2.5 text-muted group-hover:text-accent transition">${ARROW_UP_RIGHT_SVG}</span>
+              <div class="pt-0.5 shrink-0">${avatarHtml}</div>
+              <div class="flex-1 flex flex-col items-center justify-center w-full min-w-0 px-0.5 my-1">
+                <h3 class="font-display font-bold text-xs sm:text-sm md:text-base text-main line-clamp-2 leading-snug w-full">${displayName}</h3>
+                <p class="text-[10px] sm:text-xs text-soft line-clamp-2 leading-snug mt-0.5 w-full">${displayRole}</p>
               </div>
-              <span class="shrink-0 inline-block px-2.5 py-0.5 rounded-full bg-white/5 border border-glass text-[10px] sm:text-[11px] text-muted truncate max-w-full">${isAr ? n.countryAr : (n.countryEn || n.countryAr)}</span>
+              <div class="shrink-0 w-full flex justify-center">
+                ${displayCountry ? `<span class="inline-block max-w-full truncate px-2.5 py-0.5 rounded-full bg-white/5 border border-glass text-[10px] sm:text-[11px] text-muted">${displayCountry}</span>` : '<span class="h-4"></span>'}
+              </div>
             </a>
           `;
         };
 
-        if (netItems.length <= 6) {
-          netContainer.innerHTML = `
-            <div class="flex flex-wrap justify-center gap-2.5 sm:gap-4">
-              ${netItems.map((n, idx) => buildNetworkCard(n, idx, false)).join('')}
-            </div>
-          `;
+        if (netList.length <= 6) {
+          netContainer.innerHTML = `<div class="flex flex-wrap justify-center gap-3 sm:gap-4">${netList.map((n, idx) => buildNetCard(n, idx, false)).join('')}</div>`;
         } else {
-          const mid = Math.ceil(netItems.length / 2);
-          const topHalf = netItems.slice(0, mid);
-          const bottomHalf = netItems.slice(mid);
-
-          const buildMarqueeRow = (list, rowClass) => {
-            const minCount = Math.max(10, list.length * 2);
-            const expanded = [];
-            while (expanded.length < minCount) expanded.push(...list);
-            const cardsHtml = expanded.map((n, idx) => buildNetworkCard(n, idx, true)).join('');
-            return `
-              <div class="network-marquee-viewport ${rowClass} py-1.5">
-                <div class="network-marquee-scroller">
-                  <div class="network-marquee-group">${cardsHtml}</div>
-                  <div class="network-marquee-group" aria-hidden="true">${cardsHtml}</div>
-                </div>
-              </div>
-            `;
+          const mid = Math.ceil(netList.length / 2);
+          const topSource = netList.slice(0, mid);
+          const botSource = netList.slice(mid);
+          const expandRow = arr => {
+            const out = [];
+            const minLen = Math.max(8, arr.length * 2);
+            while (out.length < minLen) out.push(...arr);
+            return out;
           };
-
+          const topHtml = expandRow(topSource).map((n, idx) => buildNetCard(n, idx, true)).join('');
+          const botHtml = expandRow(botSource).map((n, idx) => buildNetCard(n, idx, true)).join('');
           netContainer.innerHTML = `
             <div class="space-y-3 sm:space-y-4">
-              ${buildMarqueeRow(topHalf, 'network-row-top')}
-              ${buildMarqueeRow(bottomHalf, 'network-row-bottom')}
+              <div class="network-marquee-viewport network-row-top py-1">
+                <div class="network-marquee-scroller">
+                  <div class="network-marquee-group">${topHtml}</div>
+                  <div class="network-marquee-group" aria-hidden="true">${topHtml}</div>
+                </div>
+              </div>
+              <div class="network-marquee-viewport network-row-bottom py-1">
+                <div class="network-marquee-scroller">
+                  <div class="network-marquee-group">${botHtml}</div>
+                  <div class="network-marquee-group" aria-hidden="true">${botHtml}</div>
+                </div>
+              </div>
             </div>
           `;
-
           netContainer.querySelectorAll('.network-marquee-viewport').forEach(vp => {
             vp.addEventListener('touchstart', () => vp.classList.add('is-paused'), { passive: true });
-            vp.addEventListener('touchend', () => setTimeout(() => vp.classList.remove('is-paused'), 350), { passive: true });
-            vp.addEventListener('touchcancel', () => vp.classList.remove('is-paused'), { passive: true });
+            vp.addEventListener('touchend', () => setTimeout(() => vp.classList.remove('is-paused'), 1200), { passive: true });
           });
         }
       }
@@ -2724,6 +2800,7 @@
             if (activeScope !== btn.dataset.scope) {
               activeScope = btn.dataset.scope;
               activeCat = 'all';
+              resetProjectsPagination();
               renderProjects();
               bindSpotlights();
               initSectionMotion();
@@ -2743,27 +2820,125 @@
         document.querySelectorAll('.filter-pill').forEach(btn => {
           btn.addEventListener('click', () => {
             activeCat = btn.dataset.cat;
+            resetProjectsPagination();
             renderProjects();
             bindSpotlights();
             initSectionMotion();
           });
         });
 
-        // Toggleable "Portfolio Updating" Note (Shown in both Personal & Collaborations)
-        const noteEl = $('projects-update-note');
+        const scopedProjects = allProjects.filter(p => (p.scope || 'personal') === activeScope);
+        const filtered = scopedProjects.filter(p => activeCat === 'all' || p.cat === activeCat);
+        const pgCfg = getProjPaginationConfig();
+        if (!visibleProjectsLimit || visibleProjectsLimit < pgCfg.initial) {
+          visibleProjectsLimit = pgCfg.initial;
+        }
+        const totalFiltered = filtered.length;
+        const shownProjects = filtered.slice(0, visibleProjectsLimit);
+        const remainingCount = Math.max(0, totalFiltered - shownProjects.length);
+        const canShowLess = totalFiltered > pgCfg.initial && shownProjects.length > pgCfg.initial;
+
         const projCfg = state.projectsSettings || {};
+        const bhHref = ((state.socials && state.socials.behance) || '').trim();
+
+        // Smart Show More / Show Less Pagination Bar
+        const pagBar = $('projects-pagination-bar');
+        if (pagBar) {
+          if (totalFiltered > pgCfg.initial) {
+            const nextBatch = Math.min(pgCfg.step, remainingCount);
+            const prevBatch = Math.min(pgCfg.step, shownProjects.length - pgCfg.initial);
+            const progressTxt = isAr
+              ? `يتم عرض ${shownProjects.length} من أصل ${totalFiltered} مشروع`
+              : `Showing ${shownProjects.length} of ${totalFiltered} projects`;
+            pagBar.classList.remove('hidden');
+            pagBar.innerHTML = `
+              <div class="text-xs text-muted font-medium">${progressTxt}</div>
+              <div class="flex flex-wrap items-center justify-center gap-2.5">
+                ${remainingCount > 0 ? `
+                  <button id="btn-proj-show-more" type="button" class="liquid-btn-primary px-6 py-3 rounded-2xl text-xs sm:text-sm font-bold">
+                    <span>${isAr ? `عرض المزيد (+${nextBatch})` : `Show More (+${nextBatch})`}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                ` : ''}
+                ${canShowLess ? `
+                  <button id="btn-proj-show-less" type="button" class="liquid-btn px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold">
+                    <span>${isAr ? `عرض أقل (-${prevBatch})` : `Show Less (-${prevBatch})`}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+                  </button>
+                ` : ''}
+              </div>
+            `;
+            on('btn-proj-show-more', 'click', () => {
+              visibleProjectsLimit = Math.min(totalFiltered, visibleProjectsLimit + pgCfg.step);
+              renderProjects();
+              bindSpotlights();
+              initSectionMotion();
+            });
+            on('btn-proj-show-less', 'click', () => {
+              visibleProjectsLimit = Math.max(pgCfg.initial, visibleProjectsLimit - pgCfg.step);
+              renderProjects();
+              bindSpotlights();
+              initSectionMotion();
+            });
+          } else {
+            pagBar.classList.add('hidden');
+            pagBar.innerHTML = '';
+          }
+        }
+
+        // Toggleable Orange Filter Guidance Card (Directly Below Show More / Show Less)
+        const tipEl = $('projects-filter-tip');
+        if (tipEl) {
+          const tipText = isAr ? (projCfg.filterTipAr || '') : (projCfg.filterTipEn || projCfg.filterTipAr || '');
+          const passesCountRule = !projCfg.filterTipOnlyWhenMany || totalFiltered > pgCfg.initial;
+          if (projCfg.showFilterTip && passesCountRule && tipText.trim()) {
+            tipEl.classList.remove('hidden');
+            tipEl.innerHTML = `
+              <div class="projects-filter-tip-card rounded-2xl px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-start">
+                <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+                  </span>
+                  <p class="text-xs sm:text-sm text-white font-semibold leading-relaxed">${tipText}</p>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button id="btn-jump-to-filters" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1E0800] text-[#FFF6F1] text-[11px] font-bold hover:scale-[1.03] transition cursor-pointer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+                    <span>${isAr ? 'استخدم الفلاتر' : 'Use Filters'}</span>
+                  </button>
+                  ${bhHref ? `<a href="${bhHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-[11px] font-bold transition"><span>Behance</span>${ARROW_UP_RIGHT_SVG}</a>` : ''}
+                </div>
+              </div>
+            `;
+            on('btn-jump-to-filters', 'click', () => {
+              const target = $('project-scope-switcher') || $('project-filters');
+              if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              const filtersEl = $('project-filters');
+              if (filtersEl) {
+                filtersEl.classList.remove('filters-highlight-pulse');
+                void filtersEl.offsetWidth;
+                filtersEl.classList.add('filters-highlight-pulse');
+              }
+            });
+          } else {
+            tipEl.classList.add('hidden');
+            tipEl.innerHTML = '';
+          }
+        }
+
+        // Toggleable "Portfolio Updating" Note (Shown below projects in both Personal & Collaborations)
+        const noteEl = $('projects-update-note');
         if (noteEl) {
           const noteText = isAr ? (projCfg.noteAr || '') : (projCfg.noteEn || projCfg.noteAr || '');
           if (projCfg.showUpdateNote && noteText.trim()) {
-            const bhHref = ((state.socials && state.socials.behance) || '').trim();
             noteEl.classList.remove('hidden');
             noteEl.innerHTML = `
-              <div class="liquid-glass rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 border border-[var(--brand-orange)]/35 flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-start">
+              <div class="projects-update-banner rounded-2xl px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-2.5 text-center sm:text-start">
                 <div class="flex items-center justify-center sm:justify-start gap-2.5 min-w-0">
-                  <span class="w-2 h-2 rounded-full bg-[#FF5500] animate-pulse shrink-0"></span>
-                  <p class="text-xs sm:text-sm text-soft leading-relaxed">${noteText}</p>
+                  <span class="w-2.5 h-2.5 rounded-full bg-[#FF5500] animate-pulse shrink-0"></span>
+                  <p class="text-xs sm:text-sm text-main font-medium leading-relaxed">${noteText}</p>
                 </div>
-                ${bhHref ? `<a href="${bhHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/35 text-accent text-[11px] font-bold hover:bg-[var(--brand-orange)] hover:text-white transition shrink-0"><span>Behance</span>${ARROW_UP_RIGHT_SVG}</a>` : ''}
+                ${bhHref ? `<a href="${bhHref}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-xl bg-[var(--brand-orange)]/15 border border-[var(--brand-orange)]/55 text-accent text-[11px] font-bold hover:bg-[var(--brand-orange)] hover:text-white transition shrink-0"><span>Behance</span>${ARROW_UP_RIGHT_SVG}</a>` : ''}
               </div>
             `;
           } else {
@@ -2771,9 +2946,6 @@
             noteEl.innerHTML = '';
           }
         }
-
-        const scopedProjects = allProjects.filter(p => (p.scope || 'personal') === activeScope);
-        const filtered = scopedProjects.filter(p => activeCat === 'all' || p.cat === activeCat);
 
         if (!filtered.length) {
           $('projects-grid').innerHTML = `
@@ -2786,7 +2958,7 @@
           return;
         }
 
-        $('projects-grid').innerHTML = filtered.map((p, idx) => {
+        $('projects-grid').innerHTML = shownProjects.map((p, idx) => {
           const catObj = findCategoryObj(p.cat, p.scope || 'personal');
           const fullTitle = isAr ? p.titleAr : (p.titleEn || p.titleAr);
           const safeTitleAttr = (fullTitle || '').replace(/"/g, '&quot;');
@@ -2886,17 +3058,25 @@
             shopGrid.classList.remove('hidden');
             shopGrid.innerHTML = (state.shopItems || []).map((item, idx) => {
               const title = isAr ? item.arTitle : (item.enTitle || item.arTitle);
+              const safeTitleAttr = (title || '').replace(/"/g, '&quot;');
               const href = item.url || (waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent((isAr ? 'أرغب في طلب: ' : 'I want to order: ') + title)}` : '#sec-contact');
               return `
-                <div class="liquid-glass spotlight-card sec-anim anim-tilt-lift rounded-3xl p-6 flex flex-col justify-between gap-4" style="--anim-delay: ${80 + idx * 90}ms;">
-                  <div class="space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                      <h3 class="font-display font-bold text-lg text-main">${title}</h3>
-                      <span class="px-3 py-1 rounded-full bg-[var(--brand-orange)]/15 text-accent font-display font-extrabold text-xs">${item.price}</span>
+                <div class="liquid-glass spotlight-card sec-anim anim-tilt-lift rounded-3xl overflow-hidden flex flex-col justify-between group hover:-translate-y-1" style="--anim-delay: ${80 + idx * 90}ms;">
+                  ${item.image ? `
+                    <div class="w-full aspect-[4/3] overflow-hidden bg-black/30 border-b border-glass shrink-0">
+                      <img src="${item.image}" alt="${safeTitleAttr}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
                     </div>
-                    <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? item.descAr : (item.descEn || item.descAr)}</p>
+                  ` : ''}
+                  <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-display font-bold text-lg text-main">${title}</h3>
+                        <span class="px-3 py-1 rounded-full bg-[var(--brand-orange)]/15 text-accent font-display font-extrabold text-xs shrink-0">${item.price}</span>
+                      </div>
+                      <p class="text-xs sm:text-sm text-soft leading-relaxed">${isAr ? item.descAr : (item.descEn || item.descAr)}</p>
+                    </div>
+                    <a href="${href}" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary w-full py-3 rounded-xl text-xs font-bold">${isAr ? 'اطلب الآن' : 'Order Now'}</a>
                   </div>
-                  <a href="${href}" target="_blank" rel="noopener noreferrer" class="liquid-btn-primary w-full py-3 rounded-xl text-xs font-bold">${isAr ? 'اطلب الآن' : 'Order Now'}</a>
                 </div>
               `;
             }).join('');
@@ -3266,6 +3446,10 @@
         $('chk-proj-update-note').checked = !!projCfg.showUpdateNote;
         $('inp-proj-note-ar').value = projCfg.noteAr || '';
         $('inp-proj-note-en').value = projCfg.noteEn || '';
+        $('chk-proj-filter-tip').checked = !!projCfg.showFilterTip;
+        $('chk-proj-tip-only-many').checked = !!projCfg.filterTipOnlyWhenMany;
+        $('inp-proj-tip-ar').value = projCfg.filterTipAr || '';
+        $('inp-proj-tip-en').value = projCfg.filterTipEn || '';
 
         $('soc-whatsapp').value = state.socials.whatsapp || '';
         $('soc-email').value = state.socials.email || '';
@@ -3458,31 +3642,47 @@
                   <button type="button" data-pr-edit="${i}" class="liquid-btn-primary px-2.5 py-1 rounded-lg text-[11px]">✏️ تعديل</button>
                   <button type="button" data-pr-up="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↑</button>
                   <button type="button" data-pr-dn="${i}" class="liquid-btn px-2 py-1 rounded-lg text-[10px]">↓</button>
-                  <button type="button" data-pr-del="${i}" class="text-red-400 px-2 py-1 text-xs font-bold">✕</button>
+                  <button type="button" data-pr-del="${i}" class="text-red-400 px-2 py-1 text-xs font-bold" title="حذف المشروع">✕</button>
                 </div>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
-                <select data-pr-scope="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px]">
+                <select data-pr-scope="${i}" class="glass-input px-2 py-1 rounded-lg text-[11px]">
                   <option value="personal" ${pScope === 'personal' ? 'selected' : ''}>مشاريعي الخاصة</option>
                   <option value="collab" ${pScope === 'collab' ? 'selected' : ''}>مشاريع مشتركة (Collabs)</option>
                 </select>
-                <select data-pr-cat="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-[11px]">
-                  ${catOpts.map(c => `<option value="${c.id}" ${p.cat === c.id ? 'selected' : ''}>${c.ar}</option>`).join('')}
+                <select data-pr-cat="${i}" class="glass-input px-2 py-1 rounded-lg text-[11px]">
+                  ${catOpts.map(c => `<option value="${c.id}" ${c.id === p.cat ? 'selected' : ''}>${c.ar} / ${c.en}</option>`).join('')}
                 </select>
               </div>
             </div>
           `;
         }).join('');
 
-        // Shop
+        // Shop (with Product Image Upload / URL / Clear + AR/EN Fields)
         $('dash-shop-list').innerHTML = (state.shopItems || []).map((s, i) => `
-          <div class="p-2.5 rounded-xl bg-black/20 border border-glass space-y-1.5">
-            <div class="grid grid-cols-3 gap-1.5">
-              <input type="text" value="${s.arTitle}" data-sh-f="arTitle" data-sh-i="${i}" class="col-span-2 glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="اسم المنتج" />
-              <input type="text" dir="ltr" value="${s.price}" data-sh-f="price" data-sh-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="$29" />
+          <div class="p-3 rounded-xl bg-black/20 border border-glass space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${s.image
+                  ? `<img src="${s.image}" alt="" class="w-14 aspect-[4/3] rounded-lg object-cover border border-[var(--brand-orange)]/45 shrink-0 bg-black/40" />`
+                  : `<div class="w-14 aspect-[4/3] rounded-lg bg-white/5 border border-dashed border-glass text-[10px] text-muted flex items-center justify-center shrink-0">بدون صورة</div>`}
+                <label class="liquid-btn px-2.5 py-1.5 rounded-lg text-[11px] cursor-pointer font-semibold">
+                  + رفع صورة المنتج
+                  <input type="file" accept="image/*" data-sh-file="${i}" class="hidden" />
+                </label>
+                ${s.image ? `<button type="button" data-sh-clear-img="${i}" class="text-[11px] text-muted hover:text-red-400">حذف الصورة</button>` : ''}
+              </div>
+              <button type="button" data-sh-del="${i}" class="text-[11px] text-red-400 font-semibold">حذف المنتج</button>
             </div>
-            <input type="text" value="${s.descAr}" data-sh-f="descAr" data-sh-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="وصف مختصر" />
-            <button type="button" data-sh-del="${i}" class="text-[11px] text-red-400 font-semibold">حذف المنتج</button>
+            <input type="url" dir="ltr" value="${s.image && !s.image.startsWith('data:') ? s.image : ''}" data-sh-img-url="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-[11px]" placeholder="أو الصق رابط صورة المنتج مباشرة (https://...)" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
+              <input type="text" value="${s.arTitle || ''}" data-sh-f="arTitle" data-sh-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="اسم المنتج (عربي)" />
+              <input type="text" dir="ltr" value="${s.enTitle || ''}" data-sh-f="enTitle" data-sh-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="Product Title (EN)" />
+              <input type="text" dir="ltr" value="${s.price || ''}" data-sh-f="price" data-sh-i="${i}" class="glass-input px-2.5 py-1.5 rounded-lg text-xs" placeholder="$29" />
+            </div>
+            <input type="text" value="${s.descAr || ''}" data-sh-f="descAr" data-sh-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="وصف مختصر (عربي)" />
+            <input type="text" dir="ltr" value="${s.descEn || ''}" data-sh-f="descEn" data-sh-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="Short description (EN)" />
+            <input type="url" dir="ltr" value="${s.url || ''}" data-sh-f="url" data-sh-i="${i}" class="glass-input w-full px-2.5 py-1.5 rounded-lg text-xs" placeholder="رابط الشراء المباشر (اختياري — يُفتح واتساب تلقائياً إن تُرك فارغاً)" />
           </div>
         `).join('');
 
@@ -3624,6 +3824,21 @@
         });
 
         document.querySelectorAll('[data-sh-f]').forEach(el => el.oninput = () => { state.shopItems[+el.dataset.shI][el.dataset.shF] = el.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+        document.querySelectorAll('[data-sh-file]').forEach(el => el.onchange = async () => {
+          const f = el.files[0]; if (!f) return;
+          const idx = +el.dataset.shFile;
+          state.shopItems[idx].image = await readFileCompressed(f, 960, 0.82);
+          saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion();
+          showToast('تم رفع صورة المنتج وضغطها بنجاح');
+        });
+        document.querySelectorAll('[data-sh-img-url]').forEach(el => el.oninput = () => {
+          state.shopItems[+el.dataset.shImgUrl].image = el.value.trim();
+          saveState(); renderShopAndContact(); initSectionMotion();
+        });
+        document.querySelectorAll('[data-sh-clear-img]').forEach(el => el.onclick = () => {
+          state.shopItems[+el.dataset.shClearImg].image = '';
+          saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion();
+        });
         document.querySelectorAll('[data-sh-del]').forEach(el => el.onclick = () => { state.shopItems.splice(+el.dataset.shDel, 1); saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion(); });
       }
 
@@ -3698,6 +3913,7 @@
               <button type="button" data-ed-gal-cover="${idx}" class="px-2 py-1 rounded-md ${isCurrentCover ? 'bg-[var(--brand-orange)] text-white' : 'bg-[var(--brand-orange)]/20 text-accent'} font-bold hover:bg-[var(--brand-orange)] hover:text-white transition" title="أخذ نسخة كغلاف خارجي مع إبقاء الصورة داخل المشروع">${isCurrentCover ? '✓ الغلاف' : 'نسخ كغلاف'}</button>
               <div class="flex items-center gap-0.5">
                 <button type="button" data-ed-gal-top="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="نقل للأول">⤒</button>
+                <button type="button" data-ed-gal-bottom="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="نقل للآخر">⤓</button>
                 <button type="button" data-ed-gal-up="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="خطوة للأعلى">↑</button>
                 <button type="button" data-ed-gal-dn="${idx}" class="liquid-btn px-1.5 py-0.5 rounded" title="خطوة للأسفل">↓</button>
                 <button type="button" data-ed-gal-del="${idx}" class="text-red-400 font-bold px-1.5 py-0.5" title="حذف الصورة">✕</button>
@@ -3766,6 +3982,17 @@
             if (i > 0) {
               moveGalleryImage(i, 0);
               showToast('تم نقل الصورة إلى المركز الأول (#1)');
+            }
+          };
+        });
+
+        document.querySelectorAll('[data-ed-gal-bottom]').forEach(btn => {
+          btn.onclick = () => {
+            const i = +btn.dataset.edGalBottom;
+            const lastIdx = editingProjectDraft.gallery.length - 1;
+            if (i < lastIdx) {
+              moveGalleryImage(i, lastIdx);
+              showToast(`تم نقل الصورة إلى المركز الأخير (#${lastIdx + 1})`);
             }
           };
         });
@@ -4279,21 +4506,21 @@
         saveState(); renderServicesPartnersNetwork(); renderDashLists(); initSectionMotion();
       });
       on('btn-add-shop', 'click', () => {
-        state.shopItems.push({ arTitle: 'منتج رقمي جديد', enTitle: 'New Product', price: '$15', descAr: 'وصف مختصر للمنتج.', descEn: 'Short product description.', url: '' });
+        state.shopItems.push({ arTitle: 'منتج رقمي جديد', enTitle: 'New Product', price: '$15', descAr: 'وصف مختصر للمنتج.', descEn: 'Short product description.', url: '', image: '' });
         saveState(); renderShopAndContact(); renderDashLists(); initSectionMotion();
       });
 
       on('chk-shop-coming-soon', 'change', e => {
         state.shopSettings.comingSoon = e.target.checked;
-        saveState(); renderShopAndContact(); bindSpotlights(); initSectionMotion();
-        showToast(e.target.checked ? 'تم تفعيل وضع «قادم قريباً» للمتجر' : 'تم إعادة فتح المتجر وعرض المنتجات');
+        saveState(); renderShopAndContact(); initSectionMotion();
+        showToast(e.target.checked ? 'تم تفعيل وضع قادم قريباً للمتجر' : 'تم إعادة فتح المتجر وعرض المنتجات');
       });
-      on('inp-shop-cs-ar-title', 'input', e => { state.shopSettings.arTitle = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
-      on('inp-shop-cs-en-title', 'input', e => { state.shopSettings.enTitle = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
-      on('inp-shop-cs-ar-desc', 'input', e => { state.shopSettings.arDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
-      on('inp-shop-cs-en-desc', 'input', e => { state.shopSettings.enDesc = e.target.value; saveState(); renderShopAndContact(); initSectionMotion(); });
+      on('inp-shop-cs-ar-title', 'input', e => { state.shopSettings.arTitle = e.target.value; saveState(); renderShopAndContact(); });
+      on('inp-shop-cs-en-title', 'input', e => { state.shopSettings.enTitle = e.target.value; saveState(); renderShopAndContact(); });
+      on('inp-shop-cs-ar-desc', 'input', e => { state.shopSettings.arDesc = e.target.value; saveState(); renderShopAndContact(); });
+      on('inp-shop-cs-en-desc', 'input', e => { state.shopSettings.enDesc = e.target.value; saveState(); renderShopAndContact(); });
 
-      // Portfolio Updating Note Live Bindings
+      // Portfolio Updating Note & Orange Filter Guidance Card Live Bindings
       on('chk-proj-update-note', 'change', e => {
         state.projectsSettings.showUpdateNote = e.target.checked;
         saveState(); renderProjects();
@@ -4301,6 +4528,29 @@
       });
       on('inp-proj-note-ar', 'input', e => { state.projectsSettings.noteAr = e.target.value; saveState(); renderProjects(); });
       on('inp-proj-note-en', 'input', e => { state.projectsSettings.noteEn = e.target.value; saveState(); renderProjects(); });
+
+      on('chk-proj-filter-tip', 'change', e => {
+        state.projectsSettings.showFilterTip = e.target.checked;
+        saveState(); renderProjects();
+        showToast(e.target.checked ? 'تم إظهار كارت توجيه الفلاتر البرتقالي' : 'تم إخفاء كارت توجيه الفلاتر');
+      });
+      on('chk-proj-tip-only-many', 'change', e => {
+        state.projectsSettings.filterTipOnlyWhenMany = e.target.checked;
+        saveState(); renderProjects();
+      });
+      on('inp-proj-tip-ar', 'input', e => { state.projectsSettings.filterTipAr = e.target.value; saveState(); renderProjects(); });
+      on('inp-proj-tip-en', 'input', e => { state.projectsSettings.filterTipEn = e.target.value; saveState(); renderProjects(); });
+
+      window.addEventListener('resize', () => {
+        const nowMob = window.innerWidth < 768;
+        if (nowMob !== lastIsMobileProj) {
+          lastIsMobileProj = nowMob;
+          resetProjectsPagination();
+          renderProjects();
+          bindSpotlights();
+          initSectionMotion();
+        }
+      });
 
       // Scope <-> Category Sync for Project Importers
       on('bh-scope', 'change', () => syncScopeCategorySelect('bh-scope', 'bh-cat'));
